@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<ruleset name="weclapp-php-api">
+    <description>PSR-12, with two narrowings that are explained where they are made.</description>
+
+    <file>src</file>
+    <file>tests</file>
+    <file>bin</file>
+
+    <arg name="colors"/>
+    <arg name="basepath" value="."/>
+    <arg value="p"/>
+
+    <!--
+        Warnings are printed but do not fail the run. The only warning left is the soft
+        line-length limit below, and a gate that failed on it would mean either hiding
+        those 308 lines or rewrapping every docblock in one go. They stay visible and get
+        wrapped as the files are touched; an error still fails.
+    -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+
+    <rule ref="PSR12">
+        <!--
+            Line endings are not checked. Git normalises them on commit, so what is
+            committed is LF and that is what CI reads, while a Windows working tree with
+            core.autocrlf on is CRLF. Enforcing the sniff locally would fail on every file
+            while CI passed on the same content.
+        -->
+        <exclude name="Generic.Files.LineEndings"/>
+    </rule>
+
+    <!--
+        PSR-12 gives 120 characters as a soft limit and PHP_CodeSniffer reports it as a
+        warning. It is left as a warning rather than raised or switched off, so new code
+        stays under it and the existing long lines stay visible.
+    -->
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="120"/>
+            <property name="absoluteLineLimit" value="0"/>
+        </properties>
+    </rule>
+
+    <!--
+        PHPUnit test methods are named in snake_case here, which reads better in a failure
+        report than a run-on camel case name. PSR-1 asks for camel case and src/ follows it
+        without exception, verified: the sniff reports nothing there. This applies to the
+        test suite only, and only to the method name sniff.
+    -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName">
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
+</ruleset>
