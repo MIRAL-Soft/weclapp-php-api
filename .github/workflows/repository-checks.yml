@@ -1,0 +1,297 @@
+# Repository checks: no secrets in any file, and for the maintainers' own commits no AI credited,
+# the declared identities, and no em-dash added to prose.
+#
+# Contributions from outside are checked for secrets like everything else and are otherwise left
+# alone: what an outside contributor writes is reviewed in the pull request. A commit counts as the
+# maintainers' own when its author or committer is one of the identities listed in MAINTAINERS, or
+# carries a listed name or a listed address.
+#
+# Language-neutral: git, grep, sed and awk. The build, the tests and the linters belong in the
+# project's own workflow. Add "Repository checks" to the required status checks of the default
+# branch, or this workflow reports and blocks nothing.
+
+name: Repository checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: repository-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-24.04
+    env:
+      # One identity per line, `Name <email>`. A GitHub noreply address is recommended.
+      MAINTAINERS: |
+        MIRAL Soft <20637644+miralsoft@users.noreply.github.com>
+      # Space-separated globs of prose files in which the maintainers add no em-dash. Empty skips
+      # the check. `*` also spans a slash, so `*.md` reaches every depth.
+      STYLE_GLOBS: '*.md *.php'
+      # Space-separated globs of files written by somebody else (an upstream specification), left
+      # out of the API-key and password patterns. Exact paths are preferred.
+      SECRET_EXCLUDE: ''
+      # Space-separated prefixes of keys this project issues. Such a key fails in every file.
+      SECRET_PREFIXES: ''
+    steps:
+      # Pinned to an immutable digest, not to a tag. Update the digest and the version comment
+      # together. fetch-depth 0 because the commit check reads a range of commits.
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          fetch-depth: 0
+
+      # Every tracked file. The private-key check and the key prefixes read every file; the
+      # API-key and password patterns skip SECRET_EXCLUDE, and every skipped file is named. Only
+      # file names reach the log, never the value that matched. The detectors are tested on planted
+      # files before they read anything real.
+      - name: No secrets
+        run: |
+          set -euf
+          excludes=$SECRET_EXCLUDE
+          prefixes=$SECRET_PREFIXES
+
+          private_key_pattern='BEGIN [A-Z ]*PRIVATE KEY'
+          api_key_pattern='(api[_-]?key|secret|token)["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9_-]{16,}'
+          password_pattern='password["'"'"' ]*[:=]["'"'"' ]*[^[:space:]"'"'"']+'
+          # A .NET public key token (16 hex digits after `PublicKeyToken=`, as in every .resx
+          # header) is public and removed before the key pattern applies.
+          public_key_token='[Pp][Uu][Bb][Ll][Ii][Cc][Kk][Ee][Yy][Tt][Oo][Kk][Ee][Nn]=[0-9A-Fa-f]{16}([^0-9A-Za-z_-]|$)'
+
+          prefix_pattern=""
+          for p in $prefixes; do
+            case "$p" in
+            *[!A-Za-z0-9_-]* | ? | ??)
+              echo "SECRET_PREFIXES holds an unusable prefix: $p (letters, digits, '_' and '-', at least three)." >&2
+              exit 1
+              ;;
+            esac
+            prefix_pattern="${prefix_pattern:+$prefix_pattern|}$p"
+          done
+          [ -n "$prefix_pattern" ] && prefix_pattern="(^|[^A-Za-z0-9_-])($prefix_pattern)[A-Za-z0-9_-]{16,}"
+
+          # $1 globs, $2 path; globbing is off (set -f), so a glob is never expanded.
+          excluded() {
+            for e in $1; do
+              case "$2" in $e) return 0 ;; esac
+            done
+            return 1
+          }
+          # $1 file, $2 its exclusion globs, $3 the prefix pattern. One line per kind of finding.
+          findings() {
+            if grep -E "$private_key_pattern" "$1" >/dev/null; then echo private-key; fi
+            if [ -n "$3" ] && grep -E "$3" "$1" >/dev/null; then echo key-prefix; fi
+            if excluded "$2" "$1"; then return 0; fi
+            if sed -E "s/$public_key_token/\1/g" "$1" | grep -Ei "$api_key_pattern" >/dev/null; then
+              echo api-key
+            fi
+            if grep -Ei "$password_pattern" "$1" >/dev/null; then echo password; fi
+            return 0
+          }
+
+          # Planted files, assembled from pieces so this workflow does not trip its own scan.
+          probe=$(mktemp -d)
+          mkdir -p "$probe/planted/upstream" "$probe/planted/own"
+          printf '"%s": {\n"access_%s": "%s"\n' 'password' 'token' 'abcdefghij1234567890' > "$probe/planted/upstream/spec.json"
+          printf -- '-----%s %s %s %s-----\n' 'BEGIN' 'RSA' 'PRIVATE' 'KEY' > "$probe/planted/upstream/key.json"
+          printf '%s: %s\n' 'password' 'hunter2' > "$probe/planted/own/config.yml"
+          printf 'key=%s_%s_%s\n' 'tst' 'pat' 'abcdefghij1234567890' > "$probe/planted/upstream/fixture.txt"
+          printf 'keys start with %s_%s_ and end with the key\n' 'tst' 'pat' > "$probe/planted/own/prose.md"
+          probe_prefix="(^|[^A-Za-z0-9_-])($(printf '%s_%s_' 'tst' 'pat'))[A-Za-z0-9_-]{16,}"
+          probe_glob='planted/upstream/*'
+          selftest=0
+          (
+            cd "$probe"
+            [ "$(findings planted/own/config.yml "$probe_glob" "$probe_prefix")" = password ] \
+              || { echo "password detector misses a password outside the exclusion" >&2; exit 1; }
+            [ -z "$(findings planted/upstream/spec.json "$probe_glob" "$probe_prefix")" ] \
+              || { echo "SECRET_EXCLUDE does not take a file out of the key and password patterns" >&2; exit 1; }
+            [ "$(findings planted/upstream/spec.json '' "$probe_prefix" | tr '\n' ' ')" = "api-key password " ] \
+              || { echo "key and password detectors miss the planted file when nothing is excluded" >&2; exit 1; }
+            [ "$(findings planted/upstream/key.json "$probe_glob" "$probe_prefix")" = private-key ] \
+              || { echo "an excluded file escapes the private-key check" >&2; exit 1; }
+            [ "$(findings planted/upstream/fixture.txt "$probe_glob" "$probe_prefix")" = key-prefix ] \
+              || { echo "an excluded file escapes the key-prefix check" >&2; exit 1; }
+            [ -z "$(findings planted/own/prose.md "$probe_glob" "$probe_prefix")" ] \
+              || { echo "the key-prefix check matches the prefix named in prose" >&2; exit 1; }
+            excluded "$probe_glob" planted/upstream/deeper/x.json \
+              || { echo "an exclusion glob does not span a slash" >&2; exit 1; }
+          ) || selftest=1
+          rm -rf "$probe"
+          if [ "$selftest" -ne 0 ]; then
+            echo "The secret detectors failed their self-test; nothing below can be trusted." >&2
+            exit 1
+          fi
+          echo "Secret detectors: planted findings caught, exclusions applied, never-excluded checks kept."
+
+          hits=$(git ls-files | while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            if excluded "$excludes" "$f"; then
+              echo "skipped by SECRET_EXCLUDE for the key and password patterns: $f" >&2
+            fi
+            for kind in $(findings "$f" "$excludes" "$prefix_pattern"); do
+              printf '%s: %s\n' "$kind" "$f"
+            done
+          done)
+          if [ -n "$hits" ]; then
+            printf '%s\n' "$hits"
+            echo "Secret patterns were found; the kind and the file are listed above." >&2
+            exit 1
+          fi
+          echo "No secret patterns found."
+
+      # The maintainers' own commits of a push or pull request. Refused: a line of the message
+      # that credits the work to an AI (a trailer such as Co-Authored-By, or a phrase such as
+      # "Generated with", naming an AI), an AI as author or committer, an identity that carries a
+      # listed name or address without being listed exactly, and, where a maintainer is the
+      # author, an em-dash added to a file of STYLE_GLOBS. A human co-author passes, and so does an
+      # AI named in ordinary prose. Commits from outside are not checked here.
+      - name: Maintainer commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euf
+          empty='0000000000000000000000000000000000000000'
+          declared=$(printf '%s\n' "$MAINTAINERS" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//; /^$/d')
+          [ -n "$declared" ] || { echo "MAINTAINERS is empty, so no commit would count as own." >&2; exit 1; }
+          emdash=$(printf '\342\200\224')
+
+          attribution='co-authored-by|assisted-by|generated[ -](with|by)|(created|written|made|built) (with|by)|ai-generated'
+          markers='claude|anthropic|openai|gpt|copilot|gemini|codex'
+          ai_word='(^|[^[:alnum:]])ai([^[:alnum:]]|$)'
+          # Reads a message on stdin. Names of instruction files such as CLAUDE.md are removed
+          # first: naming a file is not attribution. One awk reads the whole message.
+          attributes_ai() {
+            sed -E 's#[A-Za-z0-9_./-]*(CLAUDE|GEMINI|AGENTS)\.md#<instruction-file>#g' \
+              | awk -v a="$attribution" -v m="$markers|$ai_word" \
+                'BEGIN { r = 1 } { l = tolower($0) } l ~ a && l ~ m { r = 0 } END { exit r }'
+          }
+          is_ai_identity() { printf '%s\n' "$1" | grep -Eiq "$markers"; }
+          # exact, partial (a listed name or address in an unlisted identity) or foreign.
+          own_state() {
+            if printf '%s\n' "$declared" | grep -Fxq -- "$1"; then echo exact; return; fi
+            name=${1% <*}
+            email=${1##*<}
+            email=$(printf '%s\n' "${email%>}" | tr '[:upper:]' '[:lower:]')
+            if printf '%s\n' "$declared" | sed -n 's/ <.*//p' | grep -Fxq -- "$name" \
+              || printf '%s\n' "$declared" | sed -n 's/.*<//; s/>$//p' \
+                | tr '[:upper:]' '[:lower:]' | grep -Fxq -- "$email"; then
+              echo partial
+            else
+              echo foreign
+            fi
+          }
+          # Reads a diff on stdin and prints the files of STYLE_GLOBS whose added lines hold an
+          # em-dash. A file header is taken only between `diff --git` and the first hunk, so an
+          # added line that starts like a header is never read as one.
+          emdash_files() {
+            awk -v d="$emdash" '
+              /^diff --git / { header = 1; file = ""; next }
+              header && /^\+\+\+ b\// { file = substr($0, 7); next }
+              /^@@/ { header = 0; next }
+              header { next }
+              /^\+/ && index($0, d) { print file }
+            ' | sort -u | while IFS= read -r f; do
+              for g in $STYLE_GLOBS; do
+                case "$f" in $g) printf '%s\n' "$f"; break ;; esac
+              done
+            done
+          }
+
+          # Self-test: every function fires on a planted case and stays quiet on a clean one.
+          probe() {
+            if printf '%s\n' "$2" | attributes_ai; then got=reject; else got=accept; fi
+            [ "$got" = "$1" ] || { echo "self-test: expected to $1 '$2', would $got it" >&2; exit 1; }
+          }
+          probe reject 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          probe reject 'Generated with Claude Code'
+          probe reject 'Assisted-by: GitHub Copilot'
+          probe reject 'AI-generated'
+          probe accept 'Co-Authored-By: Jane Doe <123+jane@users.noreply.github.com>'
+          probe accept 'Fix the Claude Code settings parser'
+          probe accept 'Add docs/CLAUDE.md and AGENTS.md'
+          is_ai_identity 'Claude <noreply@anthropic.com>' \
+            || { echo "self-test: AI identity not recognised" >&2; exit 1; }
+          is_ai_identity 'Jane Doe <123+jane@users.noreply.github.com>' \
+            && { echo "self-test: human identity taken for an AI" >&2; exit 1; }
+          first=$(printf '%s\n' "$declared" | head -n 1)
+          [ "$(own_state "$first")" = exact ] \
+            || { echo "self-test: listed identity not recognised" >&2; exit 1; }
+          [ "$(own_state "${first% <*} <someone@example.com>")" = partial ] \
+            || { echo "self-test: listed name with another address not caught" >&2; exit 1; }
+          [ "$(own_state 'Jane Doe <123+jane@users.noreply.github.com>')" = foreign ] \
+            || { echo "self-test: outside contributor taken for own" >&2; exit 1; }
+          planted_diff=$(printf 'diff --git a/docs/a.md b/docs/a.md\n+++ b/docs/a.md\n@@ -0,0 +1,2 @@\n+one %s two\n+++ b/docs/b.md\n+clean\ndiff --git a/src/c.php b/src/c.php\n+++ b/src/c.php\n@@ -0,0 +1 @@\n+// three %s four\n' "$emdash" "$emdash")
+          if [ -n "$STYLE_GLOBS" ]; then
+            got=$(STYLE_GLOBS='*.md' && printf '%s\n' "$planted_diff" | emdash_files)
+            [ "$got" = docs/a.md ] \
+              || { echo "self-test: em-dash detector answered '$got' instead of docs/a.md" >&2; exit 1; }
+          fi
+
+          if [ -n "${BASE_SHA:-}" ] && [ "${BASE_SHA}" != "$empty" ] \
+            && git rev-parse -q --verify "${BASE_SHA}^{commit}" >/dev/null 2>&1; then
+            echo "Checking ${BASE_SHA}..${HEAD_SHA}"
+            commits=$(git rev-list "${BASE_SHA}..${HEAD_SHA}")
+          else
+            echo "No usable base, checking the head commit only."
+            commits=$(git rev-parse "${HEAD_SHA}")
+          fi
+          if [ -z "$commits" ]; then
+            echo "No commits in range."
+            exit 0
+          fi
+
+          fail=0
+          own=0
+          foreign=0
+          for c in $commits; do
+            author=$(git log -1 --format='%an <%ae>' "$c")
+            committer=$(git log -1 --format='%cn <%ce>' "$c")
+            a=$(own_state "$author")
+            k=$(own_state "$committer")
+            if [ "$a" = foreign ] && [ "$k" = foreign ]; then
+              foreign=$((foreign + 1))
+              continue
+            fi
+            own=$((own + 1))
+            if git log -1 --format='%B' "$c" | attributes_ai; then
+              echo "$c: a line of the message credits the work to an AI." >&2
+              fail=1
+            fi
+            for who in "$author" "$committer"; do
+              if is_ai_identity "$who"; then
+                echo "$c: AI identity as author or committer: $who" >&2
+                fail=1
+              fi
+            done
+            if [ "$a" = partial ]; then
+              echo "$c: author is not exactly a listed identity: $author" >&2
+              fail=1
+            fi
+            if [ "$k" = partial ]; then
+              echo "$c: committer is not exactly a listed identity: $committer" >&2
+              fail=1
+            fi
+            # The text of a merge commit is the text of the commits it joins, checked there.
+            if [ -n "$STYLE_GLOBS" ] && [ "$a" != foreign ] \
+              && [ "$(git rev-list --parents -n 1 "$c" | wc -w)" -le 2 ]; then
+              dashed=$(git show --format= --no-color -U0 "$c" | emdash_files)
+              if [ -n "$dashed" ]; then
+                printf '%s\n' "$dashed" | sed "s/^/$c: em-dash added to /" >&2
+                fail=1
+              fi
+            fi
+          done
+          if [ "$fail" -ne 0 ]; then
+            echo "Listed identities:" >&2
+            printf '%s\n' "$declared" | sed 's/^/  /' >&2
+            exit 1
+          fi
+          echo "$own own commit(s) checked, $foreign from outside not checked."
