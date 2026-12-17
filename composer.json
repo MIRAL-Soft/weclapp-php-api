@@ -34,7 +34,7 @@
     }
   },
   "scripts": {
-    "test": "phpunit --testsuite Unit",
+    "test": "phpunit --testsuite Unit --fail-on-skipped",
     "analyse": "phpstan analyse",
     "lint": "phpcs",
     "gates": [

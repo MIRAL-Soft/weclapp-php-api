@@ -1,4 +1,5 @@
-# Build gates: coding standard, unit tests and static analysis.
+# Build gates: coding standard, unit tests and static analysis against the committed lock file,
+# plus a second job that resolves dependencies the way a consumer would.
 # The repository checks that do not depend on the language live in repository-checks.yml.
 
 name: CI
@@ -43,9 +44,59 @@ jobs:
           coverage: none
           tools: composer:v2
 
-      - name: Install dependencies
+      # Fails if composer.json and composer.lock have drifted apart, which would mean the
+      # job below installed something other than what the manifest asks for.
+      - name: Check the manifest against the lock file
+        run: composer validate --strict
+
+      # From the lock file, so this job runs the same tool versions a contributor runs.
+      - name: Install the locked dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 
       # The same command a contributor runs locally, so the two cannot drift apart.
       - name: Run the gates
         run: composer gates
+
+      - name: Audit the locked dependencies for advisories
+        run: composer audit --locked
+
+  dependencies:
+    # Composer ignores a library's lock file when it resolves the library for a consumer, so
+    # the job above says nothing about what a consumer ends up installing. This one does:
+    # the oldest and the newest versions the constraints in composer.json allow. The gates
+    # are deliberately not repeated here. A newer static analyser finding something new is a
+    # change in the tool, not a regression in the library, and it is dealt with by updating
+    # the lock file in a commit rather than by a build that turns red on its own.
+    name: Unit tests (PHP ${{ matrix.php }}, ${{ matrix.deps }} dependencies)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.3'
+            deps: lowest
+          - php: '8.4'
+            deps: highest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Setup PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Resolve the ${{ matrix.deps }} dependencies
+        run: >
+          composer update --no-interaction --no-progress --prefer-dist
+          ${{ matrix.deps == 'lowest' && '--prefer-lowest' || '' }}
+
+      # Offline and mocked. The integration suite needs live credentials and never runs here.
+      - name: Unit tests
+        run: composer test
+
+      - name: Audit the resolved dependencies for advisories
+        run: composer audit

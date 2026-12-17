@@ -24,6 +24,18 @@ composer test      # PHPUnit, unit suite
 composer analyse   # PHPStan
 ```
 
+### Dependencies
+
+`composer.lock` is committed. Composer ignores a library's lock file when it resolves this package
+for a consumer, so the lock constrains nobody downstream; what it pins is the toolchain this
+repository's own checks run on, which is the only way a working copy and CI can agree on a result.
+Update it deliberately, in a commit of its own, rather than as a side effect of something else.
+
+CI does not stop at the lock file. A second job resolves the oldest and the newest versions the
+constraints in `composer.json` allow and runs the unit suite against both, because that range is
+what a consumer can actually end up installing. Both jobs run `composer audit`, so a dependency
+with a published advisory fails the build.
+
 ## The coding standard
 
 PSR-12, configured in `phpcs.xml`. Two narrowings are written into that file with their reasons:

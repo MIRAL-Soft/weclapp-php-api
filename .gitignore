@@ -459,9 +459,9 @@ gradle-app.setting
 ##### Composer
 composer.phar
 
-# Commit your application's lock file https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control
-# You may choose to ignore a library lock file http://getcomposer.org/doc/02-libraries.md#lock-file
-composer.lock
+# The lock file is committed. Composer ignores a library's lock file when resolving it for a
+# consumer, so it does not constrain anybody downstream; it pins what this repository's own
+# checks and contributors run, which is the only way CI and a working copy agree.
 
 ##### PHP CodeSniffer
 # gitignore for the PHP Codesniffer framework
