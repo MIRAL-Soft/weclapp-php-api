@@ -28,7 +28,7 @@ use Psr\Log\NullLogger;
  */
 final class HttpClient
 {
-    private readonly GuzzleClient   $guzzle;
+    private readonly GuzzleClient $guzzle;
     private readonly LoggerInterface $logger;
 
     /**
@@ -40,8 +40,8 @@ final class HttpClient
      */
     public function __construct(
         private readonly WeclappConfig $config,
-        ?GuzzleClient                  $guzzle = null,
-        ?LoggerInterface               $logger = null,
+        ?GuzzleClient $guzzle = null,
+        ?LoggerInterface $logger = null,
     ) {
         $this->logger = $logger ?? new NullLogger();
         $this->guzzle = $guzzle ?? new GuzzleClient([
@@ -115,7 +115,7 @@ final class HttpClient
      *
      * @param string               $path    API endpoint path.
      * @param array<string, mixed> $data    Request body payload.
-     * @param bool                 $dryRun  When true, appends ?dryRun=true — weclapp validates
+     * @param bool                 $dryRun  When true, appends ?dryRun=true: weclapp validates
      *                                      the request and runs business logic but does not persist.
      *                                      Returns HTTP 200 instead of 201 on success.
      *
@@ -133,7 +133,7 @@ final class HttpClient
      *
      * @param string               $path    API endpoint path.
      * @param array<string, mixed> $data    Request body payload.
-     * @param bool                 $dryRun  When true, appends ?dryRun=true — weclapp validates
+     * @param bool                 $dryRun  When true, appends ?dryRun=true: weclapp validates
      *                                      the request and runs business logic but does not persist.
      *                                      Returns HTTP 200 instead of the usual 200 on success.
      *
@@ -206,7 +206,7 @@ final class HttpClient
      * Perform a DELETE request.
      *
      * @param string $path    API endpoint path including the resource ID, e.g. "customer/123".
-     * @param bool   $dryRun  When true, appends ?dryRun=true — weclapp validates the delete
+     * @param bool   $dryRun  When true, appends ?dryRun=true: weclapp validates the delete
      *                        without actually removing the record. Returns HTTP 200 on success
      *                        (instead of 204); the response body is silently ignored.
      *
@@ -279,10 +279,10 @@ final class HttpClient
      * @return array<string, mixed>
      */
     private function request(
-        string  $method,
-        string  $path,
-        string  $queryString = '',
-        ?array  $body = null,
+        string $method,
+        string $path,
+        string $queryString = '',
+        ?array $body = null,
     ): array {
         $url     = $this->buildUrl($path, $queryString);
         $options = [];

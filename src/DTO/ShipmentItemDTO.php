@@ -48,20 +48,20 @@ final class ShipmentItemDTO extends AbstractDTO
      * @param list<CustomAttributeDTO> $customAttributes   Custom attribute values.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-        public readonly bool    $addPageBreakBefore,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
+        public readonly bool $addPageBreakBefore,
         public readonly ?string $articleId,
         public readonly ?string $description,
-        public readonly bool    $descriptionFixed,
+        public readonly bool $descriptionFixed,
         public readonly ?string $groupName,
         public readonly ?string $itemType,
-        public readonly bool    $manualQuantity,
+        public readonly bool $manualQuantity,
         public readonly ?string $note,
         public readonly ?string $parentItemId,
-        public readonly int     $positionNumber,
+        public readonly int $positionNumber,
         public readonly ?string $purchaseOrderItemId,
         public readonly ?string $quantity,
         public readonly ?string $returnAssessmentId,
@@ -72,13 +72,14 @@ final class ShipmentItemDTO extends AbstractDTO
         public readonly ?string $salesOrderItemId,
         public readonly ?string $title,
         public readonly ?string $unitId,
-        public readonly array   $picks,
-        public readonly array   $returnAssessments,
-        public readonly array   $returnErrors,
-        public readonly array   $returnReasons,
-        public readonly array   $returnRectifications,
-        public readonly array   $customAttributes,
-    ) {}
+        public readonly array $picks,
+        public readonly array $returnAssessments,
+        public readonly array $returnErrors,
+        public readonly array $returnReasons,
+        public readonly array $returnRectifications,
+        public readonly array $customAttributes,
+    ) {
+    }
 
     /**
      * Create a ShipmentItemDTO from a raw weclapp API response array.

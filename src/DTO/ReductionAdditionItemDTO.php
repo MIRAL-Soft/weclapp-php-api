@@ -22,13 +22,14 @@ final class ReductionAdditionItemDTO extends AbstractDTO
      * @param string|null $value                  Monetary value or percentage as a decimal string (readOnly).
      */
     public function __construct(
-        public readonly int     $position,
+        public readonly int $position,
         public readonly ?string $source,
-        public readonly bool    $specialPriceReduction,
+        public readonly bool $specialPriceReduction,
         public readonly ?string $title,
         public readonly ?string $type,
         public readonly ?string $value,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a ReductionAdditionItemDTO from a raw weclapp API response array.

@@ -26,7 +26,7 @@ class RateLimitException extends WeclappApiException
     public function __construct(
         string $message,
         private readonly int $retryAfter = 60,
-        string $requestUrl   = '',
+        string $requestUrl = '',
         string $responseBody = '',
         ?\Throwable $previous = null,
     ) {

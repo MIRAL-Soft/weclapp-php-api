@@ -82,7 +82,7 @@ class NumberRangeValueDTOTest extends TestCase
     {
         $data                  = $this->sampleData();
         $data['validFromDate'] = 1000000000000; // year 2001
-        $data['validToDate']   = 1100000000000; // year 2004 — expired
+        $data['validToDate']   = 1100000000000; // year 2004, expired
 
         $dto = NumberRangeValueDTO::fromArray($data);
 

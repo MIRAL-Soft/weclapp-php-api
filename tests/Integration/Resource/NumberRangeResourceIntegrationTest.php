@@ -12,7 +12,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
 /**
  * Live integration tests for NumberRangeResource and NumberRangeValueResource.
  *
- * All tests are read-only — no data is created or modified.
+ * All tests are read-only: no data is created or modified.
  */
 class NumberRangeResourceIntegrationTest extends IntegrationTestCase
 {
@@ -36,11 +36,11 @@ class NumberRangeResourceIntegrationTest extends IntegrationTestCase
             self::assertNotEmpty($range->type);
             self::assertNotEmpty($range->id);
 
-            // getType() returns null for types not yet in the enum — that's a hint to update it
+            // getType() returns null for types not yet in the enum: that's a hint to update it
             $typed = $range->getType();
             if ($typed === null) {
                 $this->addWarning(
-                    "Unknown numberRangeType '{$range->type}' — consider adding it to NumberRangeType enum.",
+                    "Unknown numberRangeType '{$range->type}', consider adding it to NumberRangeType enum.",
                 );
             }
         }
@@ -125,7 +125,7 @@ class NumberRangeResourceIntegrationTest extends IntegrationTestCase
             $values = $this->client()->numberRangeValues()->findByNumberRange($range->id);
 
             foreach ($values as $value) {
-                // isCurrentlyActive() must not throw — it is a pure boolean computation
+                // isCurrentlyActive() must not throw: it is a pure boolean computation
                 $active = $value->isCurrentlyActive();
                 self::assertIsBool($active);
             }

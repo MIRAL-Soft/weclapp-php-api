@@ -120,7 +120,8 @@ abstract class AbstractDTO
         }
 
         foreach ($attributes as $attribute) {
-            if ($attribute instanceof CustomAttributeDTO
+            if (
+                $attribute instanceof CustomAttributeDTO
                 && $attribute->attributeDefinitionId === $definitionId
             ) {
                 return $attribute;
@@ -231,7 +232,7 @@ abstract class AbstractDTO
      *
      * Returns null if the value is missing, null, or zero.
      * Epoch zero (1970-01-01) is treated as absent because weclapp never
-     * uses it as a real business date — it indicates a field that was not set.
+     * uses it as a real business date: it indicates a field that was not set.
      *
      * @param array<string, mixed> $data
      */

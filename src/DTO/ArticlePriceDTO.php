@@ -31,7 +31,7 @@ final class ArticlePriceDTO extends AbstractDTO
      * @param string|null  $currencyId           ID of the currency for this price.
      * @param string|null  $customerId           ID of the customer this price is specific to (null = all customers).
      * @param string|null  $salesChannel         Sales channel this price applies to (null = all channels).
-     * @param string|null  $priceScaleType       Scale type — e.g. QUANTITY_BASED or SALES_VALUE_BASED.
+     * @param string|null  $priceScaleType       Scale type: e.g. QUANTITY_BASED or SALES_VALUE_BASED.
      * @param string|null  $priceScaleValue      Threshold value for scale pricing (decimal string).
      * @param string|null  $description          Optional description for this price entry.
      * @param int|null     $startDate            Valid-from date in epoch milliseconds.
@@ -39,10 +39,10 @@ final class ArticlePriceDTO extends AbstractDTO
      * @param list<array>  $reductionAdditions   Surcharge/discount modifiers applied to this price (raw).
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $lastModifiedByUserId,
         public readonly ?string $price,
         public readonly ?string $currencyId,
@@ -51,10 +51,11 @@ final class ArticlePriceDTO extends AbstractDTO
         public readonly ?string $priceScaleType,
         public readonly ?string $priceScaleValue,
         public readonly ?string $description,
-        public readonly ?int    $startDate,
-        public readonly ?int    $endDate,
-        public readonly array   $reductionAdditions,
-    ) {}
+        public readonly ?int $startDate,
+        public readonly ?int $endDate,
+        public readonly array $reductionAdditions,
+    ) {
+    }
 
     /**
      * Create an ArticlePriceDTO from a raw weclapp API response array.

@@ -63,7 +63,7 @@ class WeclappConfigTest extends TestCase
     public function test_throws_on_tenant_with_host_breaking_characters(): void
     {
         // A tenant like "evil.com/" would change the request host in the base URL
-        // (https://{tenant}.weclapp.com/...) — must be rejected.
+        // (https://{tenant}.weclapp.com/...), must be rejected.
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('tenant');
 
@@ -108,11 +108,11 @@ class WeclappConfigTest extends TestCase
 
     public function test_debug_info_redacts_token(): void
     {
-        $config    = new WeclappConfig(tenant: 'miralsoft', token: 'super-secret-token');
+        $config    = new WeclappConfig(tenant: 'miralsoft', token: 'test-token');
         $debugInfo = $config->__debugInfo();
 
         self::assertSame('***REDACTED***', $debugInfo['token']);
-        self::assertArrayNotHasKey('super-secret-token', $debugInfo);
+        self::assertArrayNotHasKey('test-token', $debugInfo);
     }
 
     public function test_allows_zero_max_retries(): void

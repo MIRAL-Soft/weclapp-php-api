@@ -17,7 +17,7 @@ use miralsoft\weclapp\api\Enum\WebhookEventAction;
  * ```
  *
  * weclapp POSTs this JSON body to the subscribed URL. **The requests are NOT
- * signed** — the delivery carried no signature/HMAC header of any kind (only
+ * signed**: the delivery carried no signature/HMAC header of any kind (only
  * User-Agent "weclapp/<n> (weclapp webhook sender)", Content-Type and proxy
  * headers). Treat webhook payloads as untrusted triggers:
  *
@@ -26,7 +26,7 @@ use miralsoft\weclapp\api\Enum\WebhookEventAction;
  *      `$client->...()->find($event->entityId)`.
  *   3. Optionally embed a random token in the subscribed URL
  *      (e.g. `https://app.example.com/hooks/weclapp/{random}`) and reject
- *      requests to other paths — the only available spoofing hurdle.
+ *      requests to other paths: the only available spoofing hurdle.
  *
  * @example In your webhook endpoint:
  * ```php
@@ -52,7 +52,8 @@ final class WebhookEventDTO extends AbstractDTO
         public readonly string $entityId,
         public readonly string $entityName,
         public readonly string $type,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a WebhookEventDTO from a decoded webhook payload array.
@@ -71,7 +72,7 @@ final class WebhookEventDTO extends AbstractDTO
     /**
      * Parse a raw webhook request body (JSON string) into a WebhookEventDTO.
      *
-     * Returns null when the body is not valid JSON or carries no entityId —
+     * Returns null when the body is not valid JSON or carries no entityId,
      * callers should treat that as "not a weclapp webhook" and respond 400.
      *
      * @example

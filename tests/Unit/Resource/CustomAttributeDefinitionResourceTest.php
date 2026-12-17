@@ -39,7 +39,7 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
         string $id = '998852',
         string $key = 'docbeeTicketId',
         string $type = 'STRING',
-        array  $entities = ['salesOrder'],
+        array $entities = ['salesOrder'],
     ): array {
         return [
             'id'                    => $id,

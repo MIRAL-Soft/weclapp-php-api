@@ -15,7 +15,7 @@ use miralsoft\weclapp\api\Enum\NumberRangeType;
  * entity type; the actual prefix, suffix and current counter are stored
  * in associated NumberRangeValue records.
  *
- * Maps to the numberRange schema — /api/v2/numberRange (read-only).
+ * Maps to the numberRange schema: /api/v2/numberRange (read-only).
  *
  * @see \miralsoft\weclapp\api\DTO\NumberRangeValueDTO
  * @see \miralsoft\weclapp\api\Resource\NumberRangeResource
@@ -33,10 +33,11 @@ final class NumberRangeDTO extends AbstractDTO
     public function __construct(
         public readonly string $id,
         public readonly string $version,
-        public readonly int    $createdDate,
-        public readonly int    $lastModifiedDate,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly string $type,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a NumberRangeDTO from a raw weclapp API response array.

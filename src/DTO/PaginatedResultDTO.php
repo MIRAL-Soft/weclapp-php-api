@@ -35,11 +35,12 @@ final class PaginatedResultDTO
      */
     public function __construct(
         public readonly array $items,
-        public readonly int   $total,
-        public readonly int   $page,
-        public readonly int   $pageSize,
-        public readonly bool  $hasMore,
-    ) {}
+        public readonly int $total,
+        public readonly int $page,
+        public readonly int $pageSize,
+        public readonly bool $hasMore,
+    ) {
+    }
 
     /**
      * Returns the number of items in the current page.

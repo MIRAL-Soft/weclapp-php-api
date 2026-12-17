@@ -13,7 +13,7 @@ namespace miralsoft\weclapp\api\Enum;
  *
  * **Confirmed live against the miralsoft tenant:** `MONTHLY`, `YEARLY`.
  * The remaining cases reflect weclapp's documented interval set and are mapped
- * defensively — {@see \miralsoft\weclapp\api\DTO\RecurringInvoiceDTO::getIntervalType()}
+ * defensively: {@see \miralsoft\weclapp\api\DTO\RecurringInvoiceDTO::getIntervalType()}
  * uses `tryFrom()` and returns null for any value not listed here, while the raw
  * `intervalType` string is always available on the DTO.
  *

@@ -27,7 +27,7 @@ class SalesOrderResource extends AbstractResource
     /**
      * Build the browser (web UI) detail-page URL for a sales order.
      *
-     * Pure URL builder — no HTTP call, no auth. Useful for storing a clickable
+     * Pure URL builder: no HTTP call, no auth. Useful for storing a clickable
      * cross-link in an external system.
      *
      * @param string $id The weclapp sales order id (`SalesOrderDTO::id`).
@@ -133,11 +133,11 @@ class SalesOrderResource extends AbstractResource
      * Uses a Read-Modify-Write pattern: the order is fetched first to obtain the
      * current version and full item list, then re-submitted via PUT with the new
      * item appended. The current version is included automatically for optimistic
-     * locking — if another process modified the order concurrently, an
+     * locking. If another process modified the order concurrently, an
      * OptimisticLockException is thrown and the caller must re-fetch and retry.
      *
      * At least one of "articleId" or "title" must be present in $data.
-     * All other fields (quantity, unitPrice, taxId, etc.) are optional — weclapp
+     * All other fields (quantity, unitPrice, taxId, etc.) are optional: weclapp
      * fills defaults from the article master record when articleId is given.
      *
      * @param string               $orderId The weclapp UUID of the sales order.

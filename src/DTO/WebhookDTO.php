@@ -36,19 +36,20 @@ final class WebhookDTO extends AbstractDTO
      * @param string      $url              The URL that receives the webhook payload (max 1000 chars).
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-        public readonly bool    $atCreate,
-        public readonly bool    $atDelete,
-        public readonly bool    $atUpdate,
-        public readonly ?int    $deactivatedDate,
-        public readonly string  $entityName,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
+        public readonly bool $atCreate,
+        public readonly bool $atDelete,
+        public readonly bool $atUpdate,
+        public readonly ?int $deactivatedDate,
+        public readonly string $entityName,
         public readonly ?string $errorMessage,
-        public readonly string  $requestMethod,
-        public readonly string  $url,
-    ) {}
+        public readonly string $requestMethod,
+        public readonly string $url,
+    ) {
+    }
 
     /**
      * Create a WebhookDTO from a raw weclapp API response array.

@@ -14,7 +14,7 @@ use DateTimeImmutable;
  * period. Multiple values can exist for one NumberRange to support different
  * prefixes per sales channel or time period.
  *
- * Maps to the numberRangeValue schema — /api/v2/numberRangeValue (read-only).
+ * Maps to the numberRangeValue schema: /api/v2/numberRangeValue (read-only).
  *
  * Typical DATEV use case:
  *   Fetch the proforma number range value to obtain the tenant-specific
@@ -47,23 +47,24 @@ final class NumberRangeValueDTO extends AbstractDTO
      * @param list<array>  $articleCategories    Article category restrictions (raw onlyId objects, may be empty).
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-        public readonly string  $numberRangeId,
-        public readonly int     $interval,
-        public readonly int     $lastValue,
-        public readonly ?int    $length,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
+        public readonly string $numberRangeId,
+        public readonly int $interval,
+        public readonly int $lastValue,
+        public readonly ?int $length,
         public readonly ?string $prefix,
         public readonly ?string $suffix,
-        public readonly ?int    $validFromDate,
-        public readonly ?int    $validToDate,
-        public readonly array   $salesInvoiceTypes,
-        public readonly array   $creditNoteInvoiceTypes,
-        public readonly array   $salesChannels,
-        public readonly array   $articleCategories,
-    ) {}
+        public readonly ?int $validFromDate,
+        public readonly ?int $validToDate,
+        public readonly array $salesInvoiceTypes,
+        public readonly array $creditNoteInvoiceTypes,
+        public readonly array $salesChannels,
+        public readonly array $articleCategories,
+    ) {
+    }
 
     /**
      * Create a NumberRangeValueDTO from a raw weclapp API response array.

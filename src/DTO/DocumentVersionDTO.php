@@ -27,15 +27,16 @@ final class DocumentVersionDTO extends AbstractDTO
      * @param string|null $userId          ID of the user who uploaded this version.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $comment,
-        public readonly ?int    $documentSize,
+        public readonly ?int $documentSize,
         public readonly ?string $documentVersion,
         public readonly ?string $userId,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a DocumentVersionDTO from a raw weclapp API response array.

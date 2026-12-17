@@ -91,9 +91,9 @@ final class CustomAttributeValueIntegrationTest extends TestCase
         $captured = null;
 
         $client = $this->makeClient([
-            // GET (findRaw) — no custom attributes yet
+            // GET (findRaw): no custom attributes yet
             new Response(200, [], json_encode($this->orderPayload([]))),
-            // PUT (update) — echo back what was sent (captured via the next read)
+            // PUT (update): echo back what was sent (captured via the next read)
             new Response(200, [], json_encode($this->orderPayload([
                 ['attributeDefinitionId' => '998852', 'stringValue' => 'TICKET-4711'],
             ]))),
@@ -110,12 +110,12 @@ final class CustomAttributeValueIntegrationTest extends TestCase
     public function test_set_custom_attribute_replaces_existing(): void
     {
         $client = $this->makeClient([
-            // GET (findRaw) — existing value
+            // GET (findRaw): existing value
             new Response(200, [], json_encode($this->orderPayload([
                 ['attributeDefinitionId' => '998852', 'stringValue' => 'OLD'],
                 ['attributeDefinitionId' => 'other', 'stringValue' => 'KEEP'],
             ]))),
-            // PUT (update) — server returns the merged record
+            // PUT (update): server returns the merged record
             new Response(200, [], json_encode($this->orderPayload([
                 ['attributeDefinitionId' => '998852', 'stringValue' => 'NEW'],
                 ['attributeDefinitionId' => 'other', 'stringValue' => 'KEEP'],

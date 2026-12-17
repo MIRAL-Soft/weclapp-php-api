@@ -2,9 +2,9 @@
 
 A professional PHP client library for the **weclapp REST API v2**.
 Provides a clean, typed and modular interface to work with customers, contacts, suppliers,
-articles, sales orders, invoices, quotations and webhooks — without writing a single raw HTTP call.
+articles, sales orders, invoices, quotations and webhooks, without writing a single raw HTTP call.
 
-> **Version 2.0** — migrated from weclapp API v1 to v2.
+> **Version 2.0**, migrated from weclapp API v1 to v2.
 > Legacy v1 classes are retained as deprecated wrappers for backward compatibility.
 
 ---
@@ -33,10 +33,10 @@ composer require miralsoft/weclapp-api
 use miralsoft\weclapp\api\Client\WeclappClient;
 use miralsoft\weclapp\api\Config\WeclappConfig;
 
-// 1. Configure — replace with your own tenant and token
+// 1. Configure: replace with your own tenant and token
 $config = new WeclappConfig(
     tenant: 'miralsoft',   // your subdomain: https://miralsoft.weclapp.com
-    token:  'your-api-token-here'
+    token:  'your-token'
 );
 
 // 2. Create the client
@@ -46,7 +46,7 @@ $client = new WeclappClient($config);
 $customers = $client->customers()->listAll();
 
 foreach ($customers as $customer) {
-    echo $customer->customerNumber . ' — ' . $customer->getDisplayName() . PHP_EOL;
+    echo $customer->customerNumber . ' - ' . $customer->getDisplayName() . PHP_EOL;
 }
 ```
 
@@ -64,10 +64,10 @@ use miralsoft\weclapp\api\Config\WeclappConfig;
 $config = new WeclappConfig(
     tenant:         'miralsoft',  // Subdomain of your weclapp instance
     token:          'your-token', // API token from weclapp user settings
-    version:        'v2',         // API version — default: 'v2'
-    timeout:        30,           // HTTP request timeout in seconds — default: 30
-    connectTimeout: 10,           // TCP connect timeout in seconds — default: 10
-    maxRetries:     3,            // Retries on HTTP 429 / 5xx errors — default: 3
+    version:        'v2',         // API version, default: 'v2'
+    timeout:        30,           // HTTP request timeout in seconds, default: 30
+    connectTimeout: 10,           // TCP connect timeout in seconds, default: 10
+    maxRetries:     3,            // Retries on HTTP 429 / 5xx errors, default: 3
 );
 
 // Generated base URL:
@@ -104,24 +104,24 @@ $config = WeclappConfig::fromArray([
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `$client->customers()` | `/party` (filtered) | Customers — parties with a customerNumber |
+| `$client->customers()` | `/party` (filtered) | Customers, parties with a customerNumber |
 | `$client->contacts()` | `/party` (filtered) | Contact persons linked to a parent organisation |
-| `$client->suppliers()` | `/party` (filtered) | Suppliers — parties with a supplierNumber |
+| `$client->suppliers()` | `/party` (filtered) | Suppliers, parties with a supplierNumber |
 | `$client->parties()` | `/party` | Party identity lookup (resolves partyId to name/number) |
 | `$client->articles()` | `/article` | Products / articles |
 | `$client->articleCategories()` | `/articleCategory` | Article category tree |
 | `$client->quantityUnits()` | `/unit` | Units of measure incl. time-based units (`timeUnitAmount`) |
 | `$client->salesOrders()` | `/salesOrder` | Sales orders + PDF download |
 | `$client->salesInvoices()` | `/salesInvoice` | Sales invoices + PDF download |
-| `$client->recurringInvoices()` | `/recurringInvoice` | Recurring invoices (billing cadence) — read-only |
+| `$client->recurringInvoices()` | `/recurringInvoice` | Recurring invoices (billing cadence), read-only |
 | `$client->quotations()` | `/quotation` | Quotations + PDF + order conversion |
 | `$client->purchaseOrders()` | `/purchaseOrder` | Purchase orders + PDF download |
 | `$client->shipments()` | `/shipment` | Shipments + delivery note / label PDFs |
 | `$client->tickets()` | `/ticket` | Support tickets |
-| `$client->documents()` | `/document` | File attachments on any entity — query, download, upload |
+| `$client->documents()` | `/document` | File attachments on any entity: query, download, upload |
 | `$client->customAttributeDefinitions()` | `/customAttributeDefinition` | User-defined field schema (ensure/find/order) |
-| `$client->numberRanges()` | `/numberRange` | Number range config — read-only |
-| `$client->numberRangeValues()` | `/numberRangeValue` | Number range counters and prefixes — read-only |
+| `$client->numberRanges()` | `/numberRange` | Number range config, read-only |
+| `$client->numberRangeValues()` | `/numberRangeValue` | Number range counters and prefixes, read-only |
 | `$client->webhooks()` | `/webhook` | Event-driven webhook subscriptions |
 
 ---
@@ -226,7 +226,7 @@ do {
 
 ---
 
-## Delta Sync — Fetch Only Changed Records
+## Delta Sync: Fetch Only Changed Records
 
 A key feature for integrating weclapp with external systems (e.g. ticket systems, CRMs, shops).
 Instead of loading all records on every run, fetch only what changed since the last sync:
@@ -298,11 +298,11 @@ $customer = $customers->findByCustomerNumber('K-10042');
 $results  = $customers->findByCompany('Acme');       // case-insensitive search
 $results  = $customers->findByEmail('info@acme.de');
 
-// Search by name — works for both ORGANIZATION (company name) and PERSON (last name)
+// Search by name: works for both ORGANIZATION (company name) and PERSON (last name)
 $results  = $customers->findByName('Smith');
 // → matches "Smith Ltd." (company) and "John Smith" (person)
 
-// Display name — uses partyType, not the company field, to distinguish cases:
+// Display name, uses partyType, not the company field, to distinguish cases:
 // ORGANIZATION → company ?? customerNumber; PERSON → "firstName lastName" ?? customerNumber
 echo $customer->getDisplayName();
 
@@ -325,36 +325,36 @@ foreach ($customer->bankAccounts as $bank) {       // list<BankAccountDTO>
 
 ### Contacts
 
-weclapp embeds contacts in a customer response as stubs — `[{"id": "975300"}]` — with no
+weclapp embeds contacts in a customer response as stubs (`[{"id": "975300"}]`) with no
 other fields populated. Use `loadFromStubs()` to resolve them to full `ContactDTO` objects:
 
 ```php
-// Load a customer — contacts come back as stubs [{"id": "..."}, ...]
+// Load a customer: contacts come back as stubs [{"id": "..."}, ...]
 $customer = $client->customers()->find($customerId);
 
 // Resolve stubs → full ContactDTO objects (one find() call per contact)
 $contacts = $client->contacts()->loadFromStubs($customer->contacts);
 
 foreach ($contacts as $contact) {
-    echo $contact->getDisplayName();    // "Max Mustermann" — consistent with other party DTOs
-    echo $contact->getFullName();       // identical — alias kept for backward compatibility
+    echo $contact->getDisplayName();    // "Max Mustermann", consistent with other party DTOs
+    echo $contact->getFullName();       // identical, alias kept for backward compatibility
     echo $contact->email;
     echo $contact->mobilePhone1;        // mobile (API key: mobilePhone1)
     echo $contact->personRoleId;        // job role ID
     echo $contact->personDepartmentId;  // department ID
 }
 
-// Find by email (server-side filter — works independently of stubs)
+// Find by email (server-side filter: works independently of stubs)
 $byEmail = $client->contacts()->findByEmail('max@acme.de');
 ```
 
 > **Why not filter by parentPartyId?**
 > The weclapp API returns contact objects with `parentPartyId: null` even for linked
-> contacts — the `parentPartyId-eq` filter always returns zero results. `loadFromStubs()`
+> contacts, the `parentPartyId-eq` filter always returns zero results. `loadFromStubs()`
 > using the IDs from the customer's embedded `contacts` array is the only reliable way
 > to load a customer's contacts.
 
-> **Deprecated methods:** `findByParentPartyId()` (broken — see above) and
+> **Deprecated methods:** `findByParentPartyId()` (broken, see above) and
 > `findByCustomer()` (wrong filter field) are both `@deprecated` and will be removed
 > in a future major release.
 
@@ -401,7 +401,7 @@ foreach ($article->articlePrices as $price) {
 
 // ── Full raw backup (findRaw) ─────────────────────────────────────────────────
 //
-// findRaw() returns the complete, unfiltered API response as a plain array —
+// findRaw() returns the complete, unfiltered API response as a plain array,
 // every field including read-only system fields not covered by the DTO.
 // Use it to take a snapshot before a write operation.
 
@@ -418,7 +418,7 @@ $client->articles()->update($article->id, array_merge($backup, ['version' => $cu
 // via an internal Read-Modify-Write (GET → merge → PUT).
 //
 // Use this instead of update() whenever you only need to touch one or a few
-// fields — update() sends exactly what you provide and weclapp treats absent
+// fields: update() sends exactly what you provide and weclapp treats absent
 // fields as "reset to null".
 
 // Rename an article without touching anything else
@@ -478,7 +478,7 @@ echo $order->getOrderDate()?->format('d.m.Y');
 echo $order->getDeliveryDate()?->format('d.m.Y');
 echo $order->getShippingDate()?->format('d.m.Y');
 
-// Line items — orderItems is a typed list<SalesOrderItemDTO>
+// Line items: orderItems is a typed list<SalesOrderItemDTO>
 foreach ($order->orderItems as $item) {
     echo $item->positionNumber . '. ' . $item->title . PHP_EOL;
     echo '   Article ID : ' . $item->articleId . PHP_EOL;
@@ -488,13 +488,13 @@ foreach ($order->orderItems as $item) {
     echo '   Shipped    : ' . ($item->shipped ? 'yes' : 'no') . PHP_EOL;
 }
 
-// Mutate line items (Read-Modify-Write — version is handled automatically)
+// Mutate line items (Read-Modify-Write: version is handled automatically)
 //
 // weclapp has no dedicated item endpoint: items are embedded in the order
 // and written back via PUT. All three methods fetch the order first, mutate
 // the item list, then PUT the order back with its current version to satisfy
 // optimistic locking. If another process modified the order concurrently,
-// an OptimisticLockException is thrown — re-fetch and retry.
+// an OptimisticLockException is thrown: re-fetch and retry.
 
 // Add a new item (requires at least "articleId" or "title")
 $updated = $client->salesOrders()->addOrderItem($orderId, [
@@ -531,13 +531,13 @@ $forOrder    = $invoices->findBySalesOrder($salesOrderId); // empty list if none
 // NOTE on findBySalesOrder(): the salesOrderId field is NOT filterable in weclapp
 // (salesOrderId-eq → HTTP 400). The library filters server-side via the relation
 // salesOrders.id (one request, returns only the matching invoices) and verifies the
-// match client-side. You don't need to know the quirk — just call the method.
+// match client-side. You don't need to know the quirk: just call the method.
 
 // Download invoice PDF
 $pdf = $invoices->getPdf($invoiceId);
 file_put_contents('invoice.pdf', $pdf);
 
-// Amounts — stored as decimal strings to preserve API precision; use helpers for float
+// Amounts: stored as decimal strings to preserve API precision; use helpers for float
 echo $invoice->netAmount;          // e.g. "1234.56" (?string)
 echo $invoice->getNetAmount();     // 1234.56 (?float)
 echo $invoice->getGrossAmount();   // 1469.13 (?float)
@@ -552,7 +552,7 @@ if ($invoice->isCreditNote()) {
     echo 'Cancellation of: ' . $invoice->precedingSalesInvoiceId;
 }
 
-// Line items — salesInvoiceItems is a typed list<SalesInvoiceItemDTO>
+// Line items: salesInvoiceItems is a typed list<SalesInvoiceItemDTO>
 foreach ($invoice->salesInvoiceItems as $item) {
     echo $item->positionNumber . '. ' . $item->title . PHP_EOL;
     echo '   Net amount : ' . $item->getNetAmount() . PHP_EOL;
@@ -567,7 +567,7 @@ foreach ($invoice->salesInvoiceItems as $item) {
 ### Recurring Invoices (read-only)
 
 Recurring invoices (wiederkehrende Rechnungen) are the templates weclapp uses to
-auto-generate sales invoices at a fixed interval — the authoritative source for a
+auto-generate sales invoices at a fixed interval, the authoritative source for a
 managed-service contract's **billing cadence** and its billed positions per customer.
 
 ```php
@@ -603,7 +603,7 @@ foreach ($one->recurringInvoiceItems as $item) {
 ```
 
 > **Read-only by design (verified live):** the weclapp `recurringInvoice` endpoint
-> returns `Allow: GET, HEAD, OPTIONS` — POST/PUT/DELETE yield HTTP 405. The resource
+> returns `Allow: GET, HEAD, OPTIONS`, POST/PUT/DELETE yield HTTP 405. The resource
 > therefore exposes no create/update/delete; the inherited write methods throw a
 > `\LogicException` instead of issuing a doomed request.
 
@@ -623,7 +623,7 @@ foreach ($one->recurringInvoiceItems as $item) {
 | `interval` | `?int` | Numeric repeat factor |
 | `intervalType` | `?string` | Period (MONTHLY, YEARLY, …) |
 | `intervalDayOfMonth` | `?int` | Day of month for generation |
-| `nextInvoiceDate` | `?int` | Next run (epoch ms) — use `getNextInvoiceDate()` |
+| `nextInvoiceDate` | `?int` | Next run (epoch ms), use `getNextInvoiceDate()` |
 | `desiredInvoiceStatus` | `?string` | Target status of generated invoices |
 | `servicePeriodFromKey` / `servicePeriodToKey` | `?string` | Service-period rule keys |
 | `netAmount` / `grossAmount` | `?string` | Totals per generated invoice (decimal strings) |
@@ -633,7 +633,7 @@ foreach ($one->recurringInvoiceItems as $item) {
 ### Documents
 
 Documents are file attachments that belong to weclapp entities (invoices, orders, customers, etc.).
-They are **not** embedded inside those entities — they must be queried separately using `entityId` + `entityName`.
+They are **not** embedded inside those entities, they must be queried separately using `entityId` + `entityName`.
 
 ```php
 $docs = $client->documents();
@@ -641,7 +641,7 @@ $docs = $client->documents();
 // List all documents attached to an invoice
 $attachments = $docs->findByEntity($invoiceId, 'salesInvoice');
 foreach ($attachments as $doc) {
-    echo $doc->documentType . ' — ' . $doc->name . ' (' . $doc->documentSize . ' bytes)' . PHP_EOL;
+    echo $doc->documentType . ' - ' . $doc->name . ' (' . $doc->documentSize . ' bytes)' . PHP_EOL;
 }
 
 // Filter by document type
@@ -692,10 +692,10 @@ $docs->delete($doc->id);
 
 Cancellation invoices are **not** separate `salesInvoice` records in weclapp.
 They exist as a **document attachment** (`SALES_INVOICE_CANCELLATION`) on the original cancelled invoice.
-The document filename contains the CLX-number (e.g. `Storno-CLX1061-R-RE26767-Kdnr-12070.pdf` — weclapp-generated).
+The document filename contains the CLX-number (e.g. `Storno-CLX1061-R-RE26767-Kdnr-12070.pdf`, weclapp-generated).
 
 ```php
-// Recommended approach: via salesInvoices() — encapsulates the document lookup internally
+// Recommended approach: via salesInvoices(), encapsulates the document lookup internally
 $invoices = $client->salesInvoices();
 
 // Fetch all cancelled invoices
@@ -745,10 +745,10 @@ enables automated time-tracking sync workflows.
 ```php
 $units = $client->quantityUnits();
 
-// All units — useful for generic dropdowns
+// All units: useful for generic dropdowns
 $all = $units->listAll();
 
-// Only time-based units (those with a timeUnitAmount) — ideal for setup-UI dropdowns
+// Only time-based units (those with a timeUnitAmount): ideal for setup-UI dropdowns
 // that power time-tracking reverse-sync (Docbee → Weclapp)
 $timeUnits = $units->findTimeUnits();
 foreach ($timeUnits as $unit) {
@@ -767,11 +767,11 @@ echo $hour->timeUnitAmount; // 3600
 $unit = $units->find('2221');
 ```
 
-> **`timeUnitAmount` unit is seconds, not milliseconds** — verified against the
+> **`timeUnitAmount` unit is seconds, not milliseconds**, verified against the
 > live weclapp API: `Stunde` returns `3600` (not `3600000`). Use
 > `getMilliseconds()` or multiply by 1000 for `msPerUnit` config fields.
 
-> **Jahr / Monat do not have `timeUnitAmount`** — even though they are
+> **Jahr / Monat do not have `timeUnitAmount`**, even though they are
 > time-related, weclapp does not set this field for them. `findTimeUnits()`
 > therefore excludes them. This is intentional: monthly/yearly billing cycles
 > are not compatible with automated per-minute time rounding.
@@ -813,7 +813,7 @@ $def = $client->customAttributeDefinitions()->ensure(
     'Docbee Ticket ID',       // human-readable label
     CustomAttributeType::String,
 );
-// Second call returns the SAME definition — never duplicates.
+// Second call returns the SAME definition: never duplicates.
 $definitionId = $def->id;
 
 // Build a setup-UI dropdown of all custom fields on an entity:
@@ -838,7 +838,7 @@ $value  = $order->getCustomAttributeValue($definitionId);          // best-effor
 ```
 
 **Typed payload builders** on `CustomAttributeDTO` (the library picks the correct
-value field per type — you never assemble raw payloads):
+value field per type, you never assemble raw payloads):
 
 | Builder | For attribute type |
 |---|---|
@@ -858,11 +858,11 @@ maps `customAttributes` and return `null` when the attribute (or the property) i
 
 > **Definition management notes (live-verified):**
 > - Entity scope is set via the `entities` array (`["salesOrder"]`), **not** an
->   `attributeEntityType` field — `ensure()` handles this for you.
+>   `attributeEntityType` field, `ensure()` handles this for you.
 > - `entities` is not server-side filterable, so `findByEntity()` / `findByKey()`
 >   filter the entity scope client-side.
 > - `attributeKey` is freely choosable and is the stable idempotency handle.
-> - `customAttributes` are returned in both `find()` and list responses by default —
+> - `customAttributes` are returned in both `find()` and list responses by default,
 >   no field-selector needed.
 
 > **`getCustomAttributeValue()` caveat:** a value object does not carry its own type,
@@ -870,7 +870,7 @@ maps `customAttributes` and return `null` when the attribute (or the property) i
 > (string → number → date → selectedValueId → boolean). For known-type fields prefer
 > the typed property, e.g. `getCustomAttribute($id)?->stringValue`.
 
-**Full definition management** — the resource covers the complete
+**Full definition management**, the resource covers the complete
 `/customAttributeDefinition` endpoint:
 
 ```php
@@ -881,8 +881,8 @@ $defs->listAll();                 // GET (query)
 $defs->count();                   // GET /count
 $defs->create($data);             // POST
 $defs->update($id, $data);        // PUT /id/{id}
-$defs->delete($id);               // DELETE /id/{id}  — see warning below
-$defs->readOrder($entity);        // GET /readOrder    — UI display order
+$defs->delete($id);               // DELETE /id/{id} , see warning below
+$defs->readOrder($entity);        // GET /readOrder   , UI display order
 $defs->updateOrder($entity, $order); // POST /updateOrder
 ```
 
@@ -898,7 +898,7 @@ credit notes, `PR-` for proforma invoices). These prefixes are **tenant-configur
 `/numberRange` and `/numberRangeValue` endpoints.
 
 **Important:** Proforma invoices have **no dedicated `salesInvoiceType` value** in the weclapp API.
-The `salesInvoiceType` enum only contains `STANDARD_INVOICE`, `CREDIT_NOTE`, etc. — never
+The `salesInvoiceType` enum only contains `STANDARD_INVOICE`, `CREDIT_NOTE`, etc., never
 `PROFORMA_INVOICE`. Proforma invoices are identified solely by their `invoiceNumber` prefix,
 which comes from the `PROFORMA_INVOICE` number range configuration.
 
@@ -931,7 +931,7 @@ foreach ($values as $value) {
 }
 ```
 
-> Cache `getProformaInvoicePrefix()` — the prefix almost never changes and the two API
+> Cache `getProformaInvoicePrefix()`, the prefix almost never changes and the two API
 > calls add unnecessary latency on every sync run.
 
 ### Parties
@@ -972,7 +972,7 @@ echo $order->orderNumber; // e.g. "SO-10042"
 
 ### Webhooks
 
-Webhooks let weclapp notify your application in real time when data changes —
+Webhooks let weclapp notify your application in real time when data changes,
 no polling required.
 
 ```php
@@ -983,7 +983,7 @@ $webhooks = $client->webhooks();
 // ── Idempotent setup ─────────────────────────────────────────────────────────
 //
 // ensureSubscription() is the recommended setup method. Call it on every
-// application start — it creates the subscription only if it does not yet exist,
+// application start: it creates the subscription only if it does not yet exist,
 // returns the existing one unchanged if all flags are already set, or merges
 // flags additively if a new event type needs to be added.
 // No duplicate subscriptions are ever created.
@@ -996,7 +996,7 @@ $client->webhooks()->ensureSubscription(
 );
 
 $client->webhooks()->ensureSubscription(
-    entityName: WebhookEntityName::Customer->value,   // 'customer' — distinct from 'party'
+    entityName: WebhookEntityName::Customer->value,   // 'customer', distinct from 'party'
     url:        'https://my-app.example.com/webhooks/weclapp',
     atCreate:   true,
     atUpdate:   true,
@@ -1032,7 +1032,7 @@ $orderHooks = $webhooks->findByEntityName(WebhookEntityName::SalesOrder->value);
 // Soft-deactivate (preserves the subscription; weclapp stops delivering events)
 $webhooks->deactivate($webhook->id);
 
-// Reactivate (clears deactivatedDate — see method docblock for caveats)
+// Reactivate (clears deactivatedDate: see method docblock for caveats)
 $webhooks->reactivate($webhook->id);
 
 // Permanent deletion
@@ -1043,8 +1043,8 @@ $all = $webhooks->all();
 ```
 
 > **Note on entityName values:**
-> `customer`, `contact` and `party` are **distinct** entityNames — all three exist in parallel.
-> There is **no** `salesOrderItem` — item changes fire as `salesOrder` update events
+> `customer`, `contact` and `party` are **distinct** entityNames, all three exist in parallel.
+> There is **no** `salesOrderItem`, item changes fire as `salesOrder` update events
 > containing the full order state with all items.
 > See the `WebhookEntityName` enum for all 117+ verified values with `@beta` annotations.
 
@@ -1052,7 +1052,7 @@ $all = $webhooks->all();
 
 ## Web UI Deep Links
 
-Build the canonical **browser** detail-page URL for an entity — e.g. to store a
+Build the canonical **browser** detail-page URL for an entity, e.g. to store a
 clickable cross-link in another system. Pure URL builder: no HTTP call, no auth
 parameters.
 
@@ -1067,7 +1067,7 @@ $client->webUrl('salesOrder', $id);
 $config->getWebBaseUrl(); // https://{tenant}.weclapp.com/
 ```
 
-The `{id}` is the weclapp entity id (`SalesOrderDTO::id` / `SalesInvoiceDTO::id`) —
+The `{id}` is the weclapp entity id (`SalesOrderDTO::id` / `SalesInvoiceDTO::id`),
 the same number that appears in the browser address bar. Verified live against the
 weclapp UI.
 
@@ -1076,7 +1076,7 @@ weclapp UI.
 > link is therefore built client-side from the tenant + a verified path mapping.
 
 **Supported entities:** `salesOrder`, `salesInvoice` (the mapping in
-`WebUrlBuilder` is an explicit allow-list — extend it only with UI segments
+`WebUrlBuilder` is an explicit allow-list, extend it only with UI segments
 verified against the real frontend). An unknown entity name or empty id throws
 `InvalidArgumentException`:
 
@@ -1107,21 +1107,21 @@ try {
     $customer = $client->customers()->find('non-existent-id');
 
 } catch (AuthenticationException $e) {
-    // HTTP 401 — invalid or missing API token
+    // HTTP 401: invalid or missing API token
     echo 'Auth error: ' . $e->getMessage();
 
 } catch (NotFoundException $e) {
-    // HTTP 404 — record does not exist
+    // HTTP 404: record does not exist
     echo 'Not found: ' . $e->getMessage();
 
 } catch (ValidationException $e) {
-    // HTTP 400 — weclapp v2 strict validation failed
+    // HTTP 400: weclapp v2 strict validation failed
     foreach ($e->getErrors() as $error) {
         echo $error['field'] . ': ' . $error['message'] . PHP_EOL;
     }
 
 } catch (OptimisticLockException $e) {
-    // HTTP 409 — version conflict: record was changed by another process
+    // HTTP 409: version conflict: record was changed by another process
     // Re-fetch the latest version and retry the update
     $fresh = $client->customers()->find($customerId);
     $client->customers()->update($customerId, [
@@ -1130,11 +1130,11 @@ try {
     ]);
 
 } catch (RateLimitException $e) {
-    // HTTP 429 — retries exhausted (automatic retry with backoff is built-in)
+    // HTTP 429: retries exhausted (automatic retry with backoff is built-in)
     echo 'Rate limited. Retry after: ' . $e->getRetryAfter() . 's';
 
 } catch (ServerException $e) {
-    // HTTP 5xx — weclapp server error (also auto-retried, see below)
+    // HTTP 5xx: weclapp server error (also auto-retried, see below)
     echo 'weclapp server error (HTTP ' . $e->getStatusCode() . ')';
 
 } catch (WeclappApiException $e) {
@@ -1168,7 +1168,7 @@ $config = new WeclappConfig(tenant: 'miralsoft', token: 'token', maxRetries: 5);
 ## Dry-Run Mode
 
 Every resource supports weclapp's built-in dry-run mechanism: append `?dryRun=true`
-to a write request and weclapp validates the payload and runs business logic —
+to a write request and weclapp validates the payload and runs business logic,
 but **does not save anything**. Ideal for pre-flight validation before actually
 committing data.
 
@@ -1203,7 +1203,7 @@ try {
 
 | Aspect | Detail |
 |---|---|
-| **Trigger** | `->withDryRun()` on any resource — returns a clone, never mutates the original |
+| **Trigger** | `->withDryRun()` on any resource, returns a clone, never mutates the original |
 | **Affected methods** | `create()`, `update()`, `delete()` |
 | **Unaffected methods** | All read operations (`find`, `list`, `listAll`, `cursor`, …) |
 | **create / update** | HTTP 200 returned; DTO populated minus `id` / `version` / dates |
@@ -1270,7 +1270,7 @@ $client = new WeclappClient($config, logger: $logger);
 ## Memory-Efficient Streaming with `cursor()`
 
 For very large datasets, use `cursor()` instead of `listAll()`.
-It yields DTOs one by one using a PHP Generator — only one page is in memory at a time:
+It yields DTOs one by one using a PHP Generator, only one page is in memory at a time:
 
 ```php
 foreach ($client->customers()->cursor() as $customer) {
@@ -1330,7 +1330,7 @@ $client->webhooks()->register(
 | `DocumentCreated` | `DOCUMENT_CREATED` | Invoice document has been generated |
 | `OpenItemCreated` | `OPEN_ITEM_CREATED` | Posted to the accounts receivable open-item list |
 | `EntryCompleted` | `ENTRY_COMPLETED` | Fully completed and booked |
-| `Cancelled` | `CANCELLED` | Cancelled — a cancellation invoice was created |
+| `Cancelled` | `CANCELLED` | Cancelled, a cancellation invoice was created |
 
 ### `SalesInvoiceType`
 
@@ -1406,7 +1406,7 @@ $range = $client->numberRanges()->findByType(NumberRangeType::ProformaInvoice);
 $range = $client->numberRanges()->findByType('PROFORMA_INVOICE');
 ```
 
-> All prefixes are tenant-configurable. Never hardcode `"PR-"` — always fetch via
+> All prefixes are tenant-configurable. Never hardcode `"PR-"`, always fetch via
 > `$client->numberRanges()->getProformaInvoicePrefix()`.
 
 ---
@@ -1414,7 +1414,7 @@ $range = $client->numberRanges()->findByType('PROFORMA_INVOICE');
 ## Receiving Webhooks (payload & security)
 
 **Live-confirmed (logged delivery, 2026-06-11):** weclapp POSTs exactly this JSON
-body to the subscribed URL — and the requests are **NOT signed** (no
+body to the subscribed URL, and the requests are **NOT signed** (no
 `X-Weclapp-Signature`, no HMAC header of any kind):
 
 ```json
@@ -1441,7 +1441,7 @@ if ($event === null) {
 if ($event->getEntityName() === WebhookEntityName::SalesOrder
     && $event->getAction() === WebhookEventAction::Update
 ) {
-    // SECURITY: never act on the payload itself — re-read via the authenticated API
+    // SECURITY: never act on the payload itself, re-read via the authenticated API
     $order = $client->salesOrders()->find($event->entityId);
     // ... process $order
 }
@@ -1455,7 +1455,7 @@ if ($event->getEntityName() === WebhookEntityName::SalesOrder
 >
 > The former `WebhookValidator` class has been **removed**: it implemented
 > verification of an `X-Weclapp-Signature` header that weclapp never sends
-> (live-verified) — keeping it would have suggested a security guarantee that
+> (live-verified), keeping it would have suggested a security guarantee that
 > does not exist.
 
 ---
@@ -1477,7 +1477,7 @@ $client->articles()->clearCache();
 
 The test suite is split into two independent layers that can be run separately.
 
-### Unit Tests (default — no credentials needed)
+### Unit Tests (default: no credentials needed)
 
 Unit tests use a Guzzle `MockHandler`. No network connection required, runs in ~1–2 s:
 
@@ -1489,7 +1489,7 @@ php vendor/bin/phpunit --testsuite Unit
 
 ### Static Analysis (PHPStan, level 6)
 
-The non-legacy source tree is analysed with PHPStan at level 6 — including full
+The non-legacy source tree is analysed with PHPStan at level 6, including full
 generics plumbing (`@extends AbstractResource<XxxDTO>` on every resource, generic
 `PaginatedResultDTO<T>`), so IDEs and PHPStan infer precise DTO types from
 `list()`/`listAll()`/`find()` automatically:
@@ -1518,7 +1518,7 @@ $client = new WeclappClient($config, guzzle: $guzzle);
 $result = $client->customers()->list(); // uses mocked response
 ```
 
-### Integration Tests (live API — run on demand)
+### Integration Tests (live API: run on demand)
 
 Integration tests call the real weclapp API and verify that responses are structured
 as expected.
@@ -1542,17 +1542,17 @@ WECLAPP_TOKEN=your-api-token
 
 When `WECLAPP_TEST_CUSTOMER_NUMBER` / `WECLAPP_TEST_SALES_ORDER_NUMBER` are set,
 all integration tests that need a customer ID or order ID use these anchors instead
-of falling back to the first entry from a `list()` call — more deterministic and
+of falling back to the first entry from a `list()` call, more deterministic and
 independent of list ordering changes.
 
-**Run (read-only + dry-run — safe against any tenant):**
+**Run (read-only + dry-run, safe against any tenant):**
 
 ```bash
 php vendor/bin/phpunit --testsuite Integration
 ```
 
 If `tests/.env.test` is missing or credentials are empty, all integration tests are
-automatically **skipped** (not failed) — so running the full suite without credentials is safe:
+automatically **skipped** (not failed), so running the full suite without credentials is safe:
 
 ```bash
 php vendor/bin/phpunit   # Unit: OK · Integration: S (skipped)
@@ -1575,9 +1575,9 @@ php vendor/bin/phpunit   # Unit: OK · Integration: S (skipped)
 | `CustomAttributeDTOTest` | **unit test** | `value()` reader, payload builders (`string`/`number`/`boolean`/`date` ms-precise/`selection`) |
 | `CustomAttributeValueIntegrationTest` | **unit test** | `setCustomAttribute()` Read-Modify-Write (append/replace), DTO `getCustomAttribute()`/`getCustomAttributeValue()` |
 | `WebhookResourceIntegrationTest` | read-only | list, count, required fields, `findByUrl`, `findByEntityName` |
-| `DryRunIntegrationTest` | **dry-run** | Customer, SalesOrder, Quotation, Article, SalesInvoice, Supplier, Contact — payloads validated; nothing persisted |
+| `DryRunIntegrationTest` | **dry-run** | Customer, SalesOrder, Quotation, Article, SalesInvoice, Supplier, Contact, payloads validated; nothing persisted |
 
-### Write Tests (live API — opt-in only)
+### Write Tests (live API: opt-in only)
 
 Write tests create, update and delete **real records** in the tenant.
 They are gated behind `WECLAPP_ALLOW_WRITES=true` and skipped if that variable is not set.
@@ -1597,8 +1597,8 @@ All write tests clean up after themselves (try/finally) so the tenant remains pr
 
 | Test class | Creates / Deletes |
 |---|---|
-| `WebhookWriteIntegrationTest` | Webhook records — full Create → Update → Delete lifecycle, `ensureSubscription` idempotency, `deactivate`, `reactivate` (live-verified), `findByUrl` after creation |
-| `ArticleWriteIntegrationTest` | No new records — mutates and restores an existing article. Verifies `patch()` round-trip, `findRaw()` backup/restore round-trip, and dry-run patch. |
+| `WebhookWriteIntegrationTest` | Webhook records, full Create → Update → Delete lifecycle, `ensureSubscription` idempotency, `deactivate`, `reactivate` (live-verified), `findByUrl` after creation |
+| `ArticleWriteIntegrationTest` | No new records, mutates and restores an existing article. Verifies `patch()` round-trip, `findRaw()` backup/restore round-trip, and dry-run patch. |
 
 ---
 
@@ -1814,7 +1814,7 @@ All 94 fields of the weclapp `article` schema are mapped. Key fields:
 | Field | Type | Description |
 |---|---|---|
 | `orderNumber` | `string` | Human-readable order number (e.g. `SO-10042`) |
-| `status` | `string` | Order status — see `SalesOrderStatus` enum |
+| `status` | `string` | Order status, see `SalesOrderStatus` enum |
 | `customerId` | `string` | ID of the linked customer |
 | `orderNumberAtCustomer` | `?string` | Customer's own reference / order number |
 | `orderDate` | `int` | Order date (epoch ms) |
@@ -1825,7 +1825,7 @@ All 94 fields of the weclapp `article` schema are mapped. Key fields:
 | `salesChannel` | `?string` | Assigned sales channel |
 | `responsibleUserId` | `?string` | ID of the responsible weclapp user |
 | `deliveryAddress`, `invoiceAddress`, `recordAddress` | `?RecordAddressDTO` | Embedded addresses |
-| `orderItems` | `list<SalesOrderItemDTO>` | Typed line items — see `SalesOrderItemDTO` |
+| `orderItems` | `list<SalesOrderItemDTO>` | Typed line items, see `SalesOrderItemDTO` |
 | `tags`, `customAttributes` | `array` | Tag and custom attribute objects |
 | `getOrderDate()` | `?DateTimeImmutable` | Order date as object |
 | `getDeliveryDate()` | `?DateTimeImmutable` | Delivery date as object |
@@ -1860,8 +1860,8 @@ Embedded in `SalesOrderDTO::$orderItems`. Maps the `salesOrderItem` schema.
 | `returnedQuantity` | `?string` | Returned quantity (readOnly) |
 | `shipped` | `bool` | `true` if fully shipped (readOnly) |
 | `positionNumber` | `int` | Display position (1-based) |
-| `itemType` | `?string` | Item type — see `ItemType` enum |
-| `invoicingType` | `?string` | Invoicing mode — see `InvoicingType` enum |
+| `itemType` | `?string` | Item type, see `ItemType` enum |
+| `invoicingType` | `?string` | Invoicing mode, see `InvoicingType` enum |
 | `note` | `?string` | Internal staff note |
 | `groupName` | `?string` | Group header |
 | `parentItemId` | `?string` | Parent item ID (sub-positions) |
@@ -1890,8 +1890,8 @@ Embedded in `SalesOrderDTO::$orderItems`. Maps the `salesOrderItem` schema.
 | Field | Type | Description |
 |---|---|---|
 | `invoiceNumber` | `string` | Human-readable invoice number (e.g. `RE-10042`, `CLX-1061`, `PR-0042`) |
-| `status` | `string` | Invoice status — see `SalesInvoiceStatus` enum |
-| `salesInvoiceType` | `string` | Invoice type — see `SalesInvoiceType` enum. `CREDIT_NOTE` = cancellation invoice |
+| `status` | `string` | Invoice status, see `SalesInvoiceStatus` enum |
+| `salesInvoiceType` | `string` | Invoice type, see `SalesInvoiceType` enum. `CREDIT_NOTE` = cancellation invoice |
 | `customerId` | `string` | ID of the linked customer |
 | `invoiceDate` | `int` | Invoice date (epoch ms) |
 | `dueDate` | `?int` | Payment due date (epoch ms) |
@@ -1907,7 +1907,7 @@ Embedded in `SalesOrderDTO::$orderItems`. Maps the `salesOrderItem` schema.
 | `cancellationNumber` | `?string` | For cancelled invoices: CLX-number of the associated credit note |
 | `orderNumberAtCustomer` | `?string` | Customer's own reference number |
 | `deliveryAddress`, `recordAddress` | `?RecordAddressDTO` | Embedded addresses |
-| `salesInvoiceItems` | `list<SalesInvoiceItemDTO>` | Typed line items — see `SalesInvoiceItemDTO` |
+| `salesInvoiceItems` | `list<SalesInvoiceItemDTO>` | Typed line items, see `SalesInvoiceItemDTO` |
 | `recordEmailAddresses` | `?EmailAddressesDTO` | E-mail address overrides |
 | `tags`, `customAttributes` | `array` | Tag and custom attribute objects |
 | `isCreditNote()` | `bool` | `true` if `salesInvoiceType === 'CREDIT_NOTE'` |
@@ -1917,7 +1917,7 @@ Embedded in `SalesOrderDTO::$orderItems`. Maps the `salesOrderItem` schema.
 | `getDueDate()` | `?DateTimeImmutable` | Due date as object |
 | `getBookingDate()` | `?DateTimeImmutable` | Booking date as object |
 
-> **Proforma invoices** are **not** identified by `salesInvoiceType` — that field never
+> **Proforma invoices** are **not** identified by `salesInvoiceType`, that field never
 > contains a proforma-specific value. Use `$client->numberRanges()->getProformaInvoicePrefix()`
 > to fetch the tenant-configured prefix and check `$invoice->invoiceNumber` against it.
 
@@ -1944,7 +1944,7 @@ Embedded in `SalesInvoiceDTO::$salesInvoiceItems`. Maps the `salesInvoiceItem` s
 | `netAmountForStatistics` | `?string` | Net amount for statistics (readOnly) |
 | `recommendedRetailPrice` | `?string` | Recommended retail price (readOnly) |
 | `positionNumber` | `int` | Display position (1-based) |
-| `itemType` | `?string` | Item type — see `ItemType` enum |
+| `itemType` | `?string` | Item type, see `ItemType` enum |
 | `note` | `?string` | Internal staff note |
 | `groupName` | `?string` | Group header |
 | `parentItemId` | `?string` | Parent item ID (sub-positions) |
@@ -1975,7 +1975,7 @@ Embedded in `SalesInvoiceDTO::$salesInvoiceItems`. Maps the `salesInvoiceItem` s
 | Field | Type | Description |
 |---|---|---|
 | `quotationNumber` | `string` | Human-readable quotation number |
-| `status` | `string` | Quotation status — see `QuotationStatus` enum |
+| `status` | `string` | Quotation status, see `QuotationStatus` enum |
 | `customerId` | `string` | ID of the linked customer |
 | `netAmount`, `grossAmount` | `?string` | Net / gross quotation amount (decimal strings) |
 | `recordCurrencyId` | `?string` | Document currency ID (resolve via `/currency/{id}`) |
@@ -1990,12 +1990,12 @@ Embedded in `SalesInvoiceDTO::$salesInvoiceItems`. Maps the `salesInvoiceItem` s
 ## Migration from v1
 
 The legacy v1 classes (`Customer`, `Article`, `SalesOrder`, `APICall`, `Config`,
-`Util`, `WeclappAPICall`, …) have been **removed** — the weclapp v1 API is being
+`Util`, `WeclappAPICall`, …) have been **removed**, the weclapp v1 API is being
 shut down in 2026 and this branch targets v2 exclusively. If your code still uses
 the v1 classes, migrate like this:
 
 ```php
-// ❌ Old (v1 — classes removed from this library)
+// ❌ Old (v1: classes removed from this library)
 use miralsoft\weclapp\api\Config;
 use miralsoft\weclapp\api\Customer;
 
@@ -2031,4 +2031,4 @@ vendor/bin/phpunit
 
 ## License
 
-Proprietary — © miralsoft, Michael Tosch
+MIT, see [LICENSE](LICENSE). © 2021 Michael Tosch.

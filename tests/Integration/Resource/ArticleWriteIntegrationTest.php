@@ -14,8 +14,8 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
  * Live write integration tests for ArticleResource::patch().
  *
  * These tests create NO new records; they mutate and restore an existing article.
- * The original field value is always restored in a finally block — even if an
- * assertion fails — leaving the tenant in a pristine state after each run.
+ * The original field value is always restored in a finally block: even if an
+ * assertion fails: leaving the tenant in a pristine state after each run.
  *
  * ⚠️  Opt-in required: set WECLAPP_ALLOW_WRITES=true in tests/.env.test.
  *
@@ -42,7 +42,7 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
         );
 
         if (empty($result->items)) {
-            $this->markTestSkipped('No articles in this tenant — cannot run patch round-trip test.');
+            $this->markTestSkipped('No articles in this tenant, cannot run patch round-trip test.');
         }
 
         $article     = $result->items[0];
@@ -50,7 +50,7 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
         $testName     = '[PATCH-TEST] ' . $originalName;
 
         try {
-            // ── Step 1: patch() — change only the name ─────────────────────────
+            // ── Step 1: patch(), change only the name ─────────────────────────
             $patched = $this->client()->articles()->patch($article->id, [
                 'name' => $testName,
             ]);
@@ -59,9 +59,9 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
             self::assertSame($testName, $patched->name, 'Patch response must reflect the new name.');
 
             // All other fields that the DTO maps must be unchanged in the response.
-            self::assertSame($article->id,            $patched->id,            'id must not change.');
+            self::assertSame($article->id, $patched->id, 'id must not change.');
             self::assertSame($article->articleNumber, $patched->articleNumber, 'articleNumber must not change.');
-            self::assertSame($article->active,        $patched->active,        'active flag must not change.');
+            self::assertSame($article->active, $patched->active, 'active flag must not change.');
             self::assertSame($article->articleCategoryId, $patched->articleCategoryId, 'category must not change.');
 
             // ── Step 2: re-fetch to confirm the change was persisted ────────────
@@ -86,9 +86,9 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
      * Round-trip: findRaw() backup → unchanged update() restore → verify no business field changed.
      *
      * This test documents and verifies the complete backup/restore workflow:
-     *   1. findRaw($id)          — obtain a complete snapshot of the article
-     *   2. update($id, $backup)  — write it back unchanged (simulates a restore)
-     *   3. find($id)             — re-fetch and assert all business fields are identical
+     *   1. findRaw($id): obtain a complete snapshot of the article
+     *   2. update($id, $backup): write it back unchanged (simulates a restore)
+     *   3. find($id): re-fetch and assert all business fields are identical
      *
      * Note on optimistic locking: after step 2, weclapp increments the `version`
      * and updates `lastModifiedDate`. A subsequent restore from the same `$backup`
@@ -103,7 +103,7 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
         );
 
         if (empty($result->items)) {
-            $this->markTestSkipped('No articles in this tenant — cannot run findRaw round-trip test.');
+            $this->markTestSkipped('No articles in this tenant, cannot run findRaw round-trip test.');
         }
 
         $before = $result->items[0];
@@ -120,20 +120,20 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
 
         // Step 3: assert all business fields survived the round-trip
         self::assertInstanceOf(ArticleDTO::class, $restored);
-        self::assertSame($before->articleNumber,    $restored->articleNumber,    'articleNumber must survive round-trip.');
-        self::assertSame($before->name,             $restored->name,             'name must survive round-trip.');
-        self::assertSame($before->active,           $restored->active,           'active must survive round-trip.');
+        self::assertSame($before->articleNumber, $restored->articleNumber, 'articleNumber must survive round-trip.');
+        self::assertSame($before->name, $restored->name, 'name must survive round-trip.');
+        self::assertSame($before->active, $restored->active, 'active must survive round-trip.');
         self::assertSame($before->articleCategoryId, $restored->articleCategoryId, 'category must survive round-trip.');
 
-        // version is expected to increment after a write — that is correct behaviour.
-        // lastModifiedDate will also change — also expected.
+        // version is expected to increment after a write: that is correct behaviour.
+        // lastModifiedDate will also change: also expected.
     }
 
     /**
      * Verify that findRaw() returns a complete, unfiltered API response.
      *
      * weclapp omits optional fields whose value is null or empty from GET
-     * responses — so the raw array may not contain every key the DTO maps
+     * responses, so the raw array may not contain every key the DTO maps
      * (the DTO fills those absent keys with empty-string/null defaults).
      * This does NOT make findRaw() lossy for backup/restore purposes: when the
      * same raw array is PUT back, weclapp treats those absent fields as
@@ -159,13 +159,13 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
         $article = $result->items[0];
         $raw     = $this->client()->articles()->findRaw($article->id);
 
-        // Required identity fields — weclapp always includes these.
-        self::assertArrayHasKey('id',               $raw);
-        self::assertArrayHasKey('version',          $raw);
-        self::assertArrayHasKey('createdDate',      $raw);
+        // Required identity fields: weclapp always includes these.
+        self::assertArrayHasKey('id', $raw);
+        self::assertArrayHasKey('version', $raw);
+        self::assertArrayHasKey('createdDate', $raw);
         self::assertArrayHasKey('lastModifiedDate', $raw);
-        self::assertArrayHasKey('articleNumber',    $raw);
-        self::assertArrayHasKey('active',           $raw);
+        self::assertArrayHasKey('articleNumber', $raw);
+        self::assertArrayHasKey('active', $raw);
 
         // The raw array must be richer than just the identity fields.
         self::assertGreaterThan(
@@ -175,18 +175,18 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
         );
 
         // For every field that IS present in the raw response AND mapped by the DTO,
-        // the values must match — findRaw() must not transform any data.
+        // the values must match: findRaw() must not transform any data.
         $dtoArray = (array) $article;
         foreach ($raw as $key => $rawValue) {
             if (!array_key_exists($key, $dtoArray)) {
-                continue; // Extra system fields not in the DTO are fine — expected.
+                continue; // Extra system fields not in the DTO are fine, expected.
             }
             // Only compare scalar (non-array) fields to avoid DTO/raw structural differences.
             if (!is_array($rawValue)) {
                 self::assertSame(
                     $dtoArray[$key],
                     $rawValue,
-                    "Field '{$key}' value differs between findRaw() and find() — findRaw() must not transform data.",
+                    "Field '{$key}' value differs between findRaw() and find(), findRaw() must not transform data.",
                 );
             }
         }
@@ -215,7 +215,7 @@ class ArticleWriteIntegrationTest extends IntegrationTestCase
                 'name' => '[DRY-RUN] ' . $originalName,
             ]);
 
-            // Dry-run response has no id/version — weclapp strips them.
+            // Dry-run response has no id/version: weclapp strips them.
             self::assertSame('', $preview->id, 'Dry-run response must have empty id.');
             self::assertSame('[DRY-RUN] ' . $originalName, $preview->name, 'Dry-run response must reflect the submitted name.');
         } catch (WeclappApiException | ValidationException $e) {

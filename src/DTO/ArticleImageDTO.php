@@ -29,11 +29,12 @@ final class ArticleImageDTO extends AbstractDTO
     public function __construct(
         public readonly string $id,
         public readonly string $version,
-        public readonly int    $createdDate,
-        public readonly int    $lastModifiedDate,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly string $fileName,
-        public readonly bool   $mainImage,
-    ) {}
+        public readonly bool $mainImage,
+    ) {
+    }
 
     /**
      * Create an ArticleImageDTO from a raw weclapp API response array.

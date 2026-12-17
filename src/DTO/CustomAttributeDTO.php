@@ -33,15 +33,16 @@ final class CustomAttributeDTO extends AbstractDTO
      */
     public function __construct(
         public readonly ?string $attributeDefinitionId,
-        public readonly bool    $booleanValue,
-        public readonly ?int    $dateValue,
+        public readonly bool $booleanValue,
+        public readonly ?int $dateValue,
         public readonly ?string $entityId,
         public readonly ?string $numberValue,
         public readonly ?string $selectedValueId,
         public readonly ?string $stringValue,
-        public readonly array   $entityReferences,
-        public readonly array   $selectedValues,
-    ) {}
+        public readonly array $entityReferences,
+        public readonly array $selectedValues,
+    ) {
+    }
 
     /**
      * Create a CustomAttributeDTO from a raw weclapp API response array.
@@ -95,7 +96,7 @@ final class CustomAttributeDTO extends AbstractDTO
     }
 
     // -------------------------------------------------------------------------
-    // Payload builders — produce the raw fragment for a customAttributes entry
+    // Payload builders: produce the raw fragment for a customAttributes entry
     // -------------------------------------------------------------------------
 
     /**

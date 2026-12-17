@@ -1,7 +1,7 @@
 composer.phar
 /vendor/
 
-# Local integration-test credentials — never commit real tokens
+# Local integration-test credentials: never commit real tokens
 tests/.env.test
 .env
 .env.local
@@ -551,5 +551,5 @@ local.properties
 !/bin/
 !/bin/**
 
-##### JetBrains IDE — ganzer Ordner ist maschinenspezifisch
+##### JetBrains IDE: ganzer Ordner ist maschinenspezifisch
 /.idea/

@@ -12,7 +12,7 @@ namespace miralsoft\weclapp\api\Enum;
  * tenants depending on the licensed modules.
  *
  * Key findings confirmed on 2026-05-04:
- *   - `customer`, `contact` and `party` are DISTINCT entityNames — all three exist in parallel.
+ *   - `customer`, `contact` and `party` are DISTINCT entityNames: all three exist in parallel.
  *     Use the most specific one for your integration. `party` catches all party-type records.
  *   - There is NO `salesOrderItem` entityName. Changes to order line items are delivered
  *     as `salesOrder` update events containing the full updated order state with all items.
@@ -24,7 +24,7 @@ namespace miralsoft\weclapp\api\Enum;
  *
  * Values retained from previous library versions that are NOT in the verified 117-entry
  * list (purchaseOrder, shipment, contract, ticket) may be valid in tenants with the
- * corresponding modules enabled — they are preserved but annotated accordingly.
+ * corresponding modules enabled. They are preserved but annotated accordingly.
  *
  * @see \miralsoft\weclapp\api\Resource\WebhookResource
  */

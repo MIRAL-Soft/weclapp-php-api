@@ -49,7 +49,7 @@ abstract class AbstractResource
     /**
      * Whether write operations (create / update / delete) are sent with ?dryRun=true.
      *
-     * Never mutate this directly — use withDryRun() which returns a clone.
+     * Never mutate this directly: use withDryRun() which returns a clone.
      */
     private bool $dryRun = false;
 
@@ -59,10 +59,11 @@ abstract class AbstractResource
      * @param CacheInterface|null $cache     Optional PSR-16 cache for listAll() results.
      */
     public function __construct(
-        protected readonly HttpClient    $http,
-        protected readonly RateLimiter   $rateLimiter,
+        protected readonly HttpClient $http,
+        protected readonly RateLimiter $rateLimiter,
         protected readonly ?CacheInterface $cache = null,
-    ) {}
+    ) {
+    }
 
     // -------------------------------------------------------------------------
     // Dry-run mode
@@ -73,16 +74,16 @@ abstract class AbstractResource
      *
      * In dry-run mode every write operation (create, update, delete) appends
      * `?dryRun=true` to the request URL. weclapp then validates the payload and
-     * executes business logic — but **does not persist any data**.
+     * executes business logic, but **does not persist any data**.
      *
      * Response behaviour in dry-run mode:
      * - **create / update**: HTTP 200 with the entity body minus the four meta
      *   fields (`id`, `version`, `createdDate`, `lastModifiedDate`). Those fields
-     *   will therefore be `null` in the returned DTO — all other fields are
+     *   will therefore be `null` in the returned DTO, all other fields are
      *   populated as they would be after a real write.
      * - **delete**: HTTP 200 (instead of 204); the body is silently ignored and
      *   `void` is returned, as with a regular delete.
-     * - **errors**: identical to a real call — `ValidationException` on 400,
+     * - **errors**: identical to a real call, `ValidationException` on 400,
      *   `NotFoundException` on 404, `OptimisticLockException` on 409, etc.
      *
      * The original resource instance is never mutated; a lightweight clone is
@@ -195,12 +196,12 @@ abstract class AbstractResource
      * Fetch the complete raw API response for a single record as a plain array.
      *
      * Unlike find(), this skips DTO mapping and returns every field the API
-     * returns — including read-only system fields (e.g. `statusHistory`,
+     * returns, including read-only system fields (e.g. `statusHistory`,
      * `shipped`, `currencyConversionDate`) that are not mapped by the DTO.
      *
      * **Primary use cases:**
      *
-     * 1. **Backup before a write operation** — save the complete record state so
+     * 1. **Backup before a write operation**: save the complete record state so
      *    that any unintended change can be detected or reversed:
      *    ```php
      *    $backup = $client->articles()->findRaw($id); // complete snapshot
@@ -216,7 +217,7 @@ abstract class AbstractResource
      *    (`OptimisticLockException`). Always merge the current `version` into
      *    the backup before calling `update()`, as shown above.
      *
-     * 2. **Read-Modify-Write** — used internally by `patch()`,
+     * 2. **Read-Modify-Write**: used internally by `patch()`,
      *    `SalesOrderResource::addOrderItem()`, `updateOrderItem()`, and
      *    `removeOrderItem()` to ensure the full payload (including all read-only
      *    fields) is always sent back, preventing weclapp's "field absent = reset
@@ -266,7 +267,7 @@ abstract class AbstractResource
 
         // weclapp list responses carry no reliable total, so "more pages exist" can
         // only be inferred from a full page. When the result count is an exact
-        // multiple of pageSize this costs one extra (empty) page request — the
+        // multiple of pageSize this costs one extra (empty) page request: the
         // unavoidable trade-off without a separate count() round-trip.
         $hasMore = count($items) >= $q->getPageSize();
 
@@ -371,15 +372,15 @@ abstract class AbstractResource
      *
      * Unlike update(), which sends whatever you provide and lets weclapp treat
      * absent fields as "reset to null/default", patch() first fetches the
-     * complete raw record from the API — including all read-only system fields
-     * such as `statusHistory`, `shipped`, `currencyConversionDate`, etc. — then
+     * complete raw record from the API, including all read-only system fields
+     * such as `statusHistory`, `shipped`, `currencyConversionDate`, etc., then
      * merges your changes on top and submits the full record back via PUT.
      *
      * This means **all** existing field values are preserved; only the keys you
      * explicitly provide in `$fields` are changed.
      *
      * **Shallow merge:** values in `$fields` replace the raw value for that key
-     * *wholesale* — there is no deep merge. For nested structures (e.g.
+     * *wholesale*: there is no deep merge. For nested structures (e.g.
      * `customAttributes`, `orderItems`, address objects) you must pass the
      * complete desired array for that key, or use the dedicated helpers
      * (`setCustomAttribute()`, `addOrderItem()`, …) which handle the merge.
@@ -387,12 +388,12 @@ abstract class AbstractResource
      * **Optimistic locking** is handled automatically: the `version` obtained
      * from the GET response is always used. If another process modifies the
      * record between the GET and the PUT, weclapp returns HTTP 409 and an
-     * `OptimisticLockException` is thrown — the caller must re-fetch and retry.
+     * `OptimisticLockException` is thrown: the caller must re-fetch and retry.
      *
      * `id` and `version` in `$fields` are silently stripped: they are always
      * taken from the live GET response to prevent accidental locking violations.
      *
-     * **Dry-run compatible** — works transparently with `withDryRun()`: the GET
+     * **Dry-run compatible**: works transparently with `withDryRun()`: the GET
      * is always real (to obtain the current state), the PUT is sent with
      * `?dryRun=true` (validated but not persisted).
      *
@@ -444,7 +445,7 @@ abstract class AbstractResource
      *
      * Uses the same safe Read-Modify-Write strategy as patch(): the complete raw
      * record is fetched first, the matching `customAttributes` entry (identified
-     * by `attributeDefinitionId`) is replaced — or appended if not yet present —
+     * by `attributeDefinitionId`) is replaced, or appended if not yet present,
      * and the full record is submitted back via PUT. All other fields, including
      * read-only system fields and other custom attributes, are preserved.
      *
@@ -608,7 +609,7 @@ abstract class AbstractResource
      * DTOs one by one while paginating lazily. Ideal for large datasets.
      *
      * Page size: when no $query is passed, cursor() paginates with pageSize 100.
-     * When a $query IS passed, its pageSize is used (QueryBuilder default: 50) —
+     * When a $query IS passed, its pageSize is used (QueryBuilder default: 50),
      * set ->pageSize(...) explicitly on the query to control the fetch size.
      *
      * @param QueryBuilder|null $query Optional filters and sort parameters.
@@ -644,7 +645,7 @@ abstract class AbstractResource
      * Subclasses can override this to scope all read operations to a specific
      * subset of records. The base implementation is a no-op.
      *
-     * Called automatically by count(), list() and cursor() — always receives
+     * Called automatically by count(), list() and cursor(), always receives
      * a fresh clone so the original caller's QueryBuilder is never mutated.
      *
      * @example In CustomerResource:

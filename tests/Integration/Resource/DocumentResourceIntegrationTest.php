@@ -12,7 +12,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
 /**
  * Live integration tests for DocumentResource (/api/v2/document).
  *
- * Documents are always queried by entityId + entityName — there is no
+ * Documents are always queried by entityId + entityName: there is no
  * unrestricted list endpoint. These tests piggyback on an existing sales
  * invoice to verify the document API round-trips correctly.
  *
@@ -30,7 +30,7 @@ class DocumentResourceIntegrationTest extends IntegrationTestCase
         );
 
         if (empty($result->items)) {
-            $this->markTestSkipped('No sales invoices found in this tenant — cannot test document queries.');
+            $this->markTestSkipped('No sales invoices found in this tenant, cannot test document queries.');
         }
 
         return $result->items[0]->id;
@@ -43,7 +43,7 @@ class DocumentResourceIntegrationTest extends IntegrationTestCase
         $docs = $this->client()->documents()->findByEntity($invoiceId, 'salesInvoice');
 
         self::assertIsArray($docs);
-        // A sales invoice may have zero documents attached — that is valid
+        // A sales invoice may have zero documents attached: that is valid
         self::assertContainsOnlyInstancesOf(DocumentDTO::class, $docs);
     }
 
@@ -161,7 +161,7 @@ class DocumentResourceIntegrationTest extends IntegrationTestCase
             self::assertInstanceOf(DocumentDTO::class, $doc);
             self::assertSame(DocumentType::SalesInvoiceCancellation->value, $doc->documentType);
         } else {
-            // Cancellation document not attached — this is valid, just mark as incomplete
+            // Cancellation document not attached: this is valid, just mark as incomplete
             $this->addWarning(
                 "Cancelled invoice {$cancelledInvoice->id} has no SALES_INVOICE_CANCELLATION document attached.",
             );

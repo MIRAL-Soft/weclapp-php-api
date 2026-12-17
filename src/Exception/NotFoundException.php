@@ -13,7 +13,9 @@ namespace miralsoft\weclapp\api\Exception;
  * try {
  *     $customer = $client->customers()->find('non-existent-id');
  * } catch (NotFoundException $e) {
- *     // ID does not exist — handle gracefully
+ *     // ID does not exist: handle gracefully
  * }
  */
-class NotFoundException extends WeclappApiException {}
+class NotFoundException extends WeclappApiException
+{
+}

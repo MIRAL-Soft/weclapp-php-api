@@ -14,7 +14,7 @@ use miralsoft\weclapp\api\Enum\CustomAttributeType;
  * value type and which entity types it applies to. The concrete *values* for a
  * given entity instance are carried by {@see CustomAttributeDTO}.
  *
- * Maps to the `customAttributeDefinition` schema — `/api/v2/customAttributeDefinition`.
+ * Maps to the `customAttributeDefinition` schema: `/api/v2/customAttributeDefinition`.
  *
  * **Entity scoping:** weclapp scopes a definition through the `entities` array
  * (e.g. `["salesOrder"]`), not through a separate `attributeEntityType` field.
@@ -43,22 +43,23 @@ final class CustomAttributeDefinitionDTO extends AbstractDTO
      * @param list<array<string,mixed>> $selectableValues Option list for LIST/MULTISELECT_LIST types.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-        public readonly string  $attributeKey,
-        public readonly string  $label,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
+        public readonly string $attributeKey,
+        public readonly string $label,
         public readonly ?string $attributeDescription,
-        public readonly string  $attributeType,
-        public readonly array   $entities,
-        public readonly bool    $active,
-        public readonly bool    $mandatory,
-        public readonly bool    $readOnly,
-        public readonly bool    $systemCustomAttribute,
+        public readonly string $attributeType,
+        public readonly array $entities,
+        public readonly bool $active,
+        public readonly bool $mandatory,
+        public readonly bool $readOnly,
+        public readonly bool $systemCustomAttribute,
         public readonly ?string $groupName,
-        public readonly array   $selectableValues,
-    ) {}
+        public readonly array $selectableValues,
+    ) {
+    }
 
     /**
      * Create a CustomAttributeDefinitionDTO from a raw weclapp API response array.

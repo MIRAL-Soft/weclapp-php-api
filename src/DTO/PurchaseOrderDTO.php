@@ -93,22 +93,20 @@ final class PurchaseOrderDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Core
-        public readonly string  $purchaseOrderNumber,
+        public readonly string $purchaseOrderNumber,
         public readonly ?string $status,
         public readonly ?string $purchaseOrderType,
-        public readonly string  $supplierId,
+        public readonly string $supplierId,
         public readonly ?string $creatorId,
         public readonly ?string $responsibleUserId,
         public readonly ?string $description,
         public readonly ?string $note,
         public readonly ?string $advancePaymentStatus,
-
         // Commercial
         public readonly ?string $commercialLanguage,
         public readonly ?string $commercialLanguageCustomer,
@@ -117,13 +115,11 @@ final class PurchaseOrderDTO extends AbstractDTO
         public readonly ?string $externalPurchaseOrderNumber,
         public readonly ?string $supplierQuotationNumber,
         public readonly ?string $formSettingsFromSalesChannel,
-
         // Currency
         public readonly ?string $currencyConversionRate,
-        public readonly ?int    $currencyConversionDate,
-        public readonly bool    $currencyConversionLocked,
+        public readonly ?int $currencyConversionDate,
+        public readonly bool $currencyConversionLocked,
         public readonly ?string $recordCurrencyId,
-
         // Amounts
         public readonly ?string $netAmount,
         public readonly ?string $grossAmount,
@@ -132,7 +128,6 @@ final class PurchaseOrderDTO extends AbstractDTO
         public readonly ?string $headerDiscount,
         public readonly ?string $headerSurcharge,
         public readonly ?string $nonStandardTaxId,
-
         // References
         public readonly ?string $paymentMethodId,
         public readonly ?string $termOfPaymentId,
@@ -143,50 +138,44 @@ final class PurchaseOrderDTO extends AbstractDTO
         public readonly ?string $purchaseOrderRequestId,
         public readonly ?string $mergedToPurchaseOrderId,
         public readonly ?string $supplierHabitualExporterLetterOfIntentId,
-
         // Tracking
         public readonly ?string $packageTrackingNumber,
         public readonly ?string $packageTrackingUrl,
         public readonly ?string $recipientCountryCode,
         public readonly ?string $senderCountryCode,
-
         // Dates
-        public readonly int     $orderDate,
-        public readonly ?int    $plannedDeliveryDate,
-        public readonly ?int    $plannedShippingDate,
-        public readonly ?int    $servicePeriodFrom,
-        public readonly ?int    $servicePeriodTo,
-        public readonly ?int    $shippingNotificationDate,
-
+        public readonly int $orderDate,
+        public readonly ?int $plannedDeliveryDate,
+        public readonly ?int $plannedShippingDate,
+        public readonly ?int $servicePeriodFrom,
+        public readonly ?int $servicePeriodTo,
+        public readonly ?int $shippingNotificationDate,
         // Flags
-        public readonly bool    $disableRecordEmailingRule,
-        public readonly bool    $includeCashDiscountInValuationPrice,
-        public readonly bool    $invoiced,
-        public readonly bool    $paid,
-        public readonly bool    $received,
-        public readonly bool    $sentToRecipient,
-
+        public readonly bool $disableRecordEmailingRule,
+        public readonly bool $includeCashDiscountInValuationPrice,
+        public readonly bool $invoiced,
+        public readonly bool $paid,
+        public readonly bool $received,
+        public readonly bool $sentToRecipient,
         // Record text
         public readonly ?string $recordComment,
         public readonly ?string $recordFreeText,
         public readonly ?string $recordOpening,
-
         // Addresses (recordAddress schema)
         public readonly ?RecordAddressDTO $deliveryAddress,
         public readonly ?RecordAddressDTO $invoiceAddress,
         public readonly ?RecordAddressDTO $recordAddress,
-
         // Nested typed arrays
-        public readonly array   $purchaseOrderItems,
-        public readonly array   $shippingCostItems,
-        public readonly array   $customAttributes,
-        public readonly array   $statusHistory,
-        public readonly array   $tags,
+        public readonly array $purchaseOrderItems,
+        public readonly array $shippingCostItems,
+        public readonly array $customAttributes,
+        public readonly array $statusHistory,
+        public readonly array $tags,
         public readonly ?DropshippingFormTextsDTO $dropshippingDeliveryNoteFormTexts,
-
         // Typed email address object
         public readonly ?EmailAddressesDTO $recordEmailAddresses,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a PurchaseOrderDTO from a raw weclapp API response array.
@@ -212,7 +201,6 @@ final class PurchaseOrderDTO extends AbstractDTO
             version:                                  self::str($data, 'version'),
             createdDate:                              self::int($data, 'createdDate'),
             lastModifiedDate:                         self::int($data, 'lastModifiedDate'),
-
             purchaseOrderNumber:                      self::str($data, 'purchaseOrderNumber'),
             status:                                   self::strOrNull($data, 'status'),
             purchaseOrderType:                        self::strOrNull($data, 'purchaseOrderType'),
@@ -222,7 +210,6 @@ final class PurchaseOrderDTO extends AbstractDTO
             description:                              self::strOrNull($data, 'description'),
             note:                                     self::strOrNull($data, 'note'),
             advancePaymentStatus:                     self::strOrNull($data, 'advancePaymentStatus'),
-
             commercialLanguage:                       self::strOrNull($data, 'commercialLanguage'),
             commercialLanguageCustomer:               self::strOrNull($data, 'commercialLanguageCustomer'),
             commission:                               self::strOrNull($data, 'commission'),
@@ -230,12 +217,10 @@ final class PurchaseOrderDTO extends AbstractDTO
             externalPurchaseOrderNumber:              self::strOrNull($data, 'externalPurchaseOrderNumber'),
             supplierQuotationNumber:                  self::strOrNull($data, 'supplierQuotationNumber'),
             formSettingsFromSalesChannel:             self::strOrNull($data, 'formSettingsFromSalesChannel'),
-
             currencyConversionRate:                   self::strOrNull($data, 'currencyConversionRate'),
             currencyConversionDate:                   self::intOrNull($data, 'currencyConversionDate'),
             currencyConversionLocked:                 self::bool($data, 'currencyConversionLocked'),
             recordCurrencyId:                         self::strOrNull($data, 'recordCurrencyId'),
-
             netAmount:                                self::strOrNull($data, 'netAmount'),
             grossAmount:                              self::strOrNull($data, 'grossAmount'),
             netAmountInCompanyCurrency:               self::strOrNull($data, 'netAmountInCompanyCurrency'),
@@ -243,7 +228,6 @@ final class PurchaseOrderDTO extends AbstractDTO
             headerDiscount:                           self::strOrNull($data, 'headerDiscount'),
             headerSurcharge:                          self::strOrNull($data, 'headerSurcharge'),
             nonStandardTaxId:                         self::strOrNull($data, 'nonStandardTaxId'),
-
             paymentMethodId:                          self::strOrNull($data, 'paymentMethodId'),
             termOfPaymentId:                          self::strOrNull($data, 'termOfPaymentId'),
             shipmentMethodId:                         self::strOrNull($data, 'shipmentMethodId'),
@@ -253,34 +237,28 @@ final class PurchaseOrderDTO extends AbstractDTO
             purchaseOrderRequestId:                   self::strOrNull($data, 'purchaseOrderRequestId'),
             mergedToPurchaseOrderId:                  self::strOrNull($data, 'mergedToPurchaseOrderId'),
             supplierHabitualExporterLetterOfIntentId: self::strOrNull($data, 'supplierHabitualExporterLetterOfIntentId'),
-
             packageTrackingNumber:                    self::strOrNull($data, 'packageTrackingNumber'),
             packageTrackingUrl:                       self::strOrNull($data, 'packageTrackingUrl'),
             recipientCountryCode:                     self::strOrNull($data, 'recipientCountryCode'),
             senderCountryCode:                        self::strOrNull($data, 'senderCountryCode'),
-
             orderDate:                                self::int($data, 'orderDate'),
             plannedDeliveryDate:                      self::intOrNull($data, 'plannedDeliveryDate'),
             plannedShippingDate:                      self::intOrNull($data, 'plannedShippingDate'),
             servicePeriodFrom:                        self::intOrNull($data, 'servicePeriodFrom'),
             servicePeriodTo:                          self::intOrNull($data, 'servicePeriodTo'),
             shippingNotificationDate:                 self::intOrNull($data, 'shippingNotificationDate'),
-
             disableRecordEmailingRule:                self::bool($data, 'disableRecordEmailingRule'),
             includeCashDiscountInValuationPrice:      self::bool($data, 'includeCashDiscountInValuationPrice'),
             invoiced:                                 self::bool($data, 'invoiced'),
             paid:                                     self::bool($data, 'paid'),
             received:                                 self::bool($data, 'received'),
             sentToRecipient:                          self::bool($data, 'sentToRecipient'),
-
             recordComment:                            self::strOrNull($data, 'recordComment'),
             recordFreeText:                           self::strOrNull($data, 'recordFreeText'),
             recordOpening:                            self::strOrNull($data, 'recordOpening'),
-
             deliveryAddress:                          $deliveryAddress,
             invoiceAddress:                           $invoiceAddress,
             recordAddress:                            $recordAddress,
-
             purchaseOrderItems:                       array_map(
                 static fn(array $item) => PurchaseOrderItemDTO::fromArray($item),
                 self::arr($data, 'purchaseOrderItems'),
@@ -298,7 +276,6 @@ final class PurchaseOrderDTO extends AbstractDTO
             dropshippingDeliveryNoteFormTexts:        isset($data['dropshippingDeliveryNoteFormTexts']) && is_array($data['dropshippingDeliveryNoteFormTexts'])
                                                           ? DropshippingFormTextsDTO::fromArray($data['dropshippingDeliveryNoteFormTexts'])
                                                           : null,
-
             recordEmailAddresses:                     isset($data['recordEmailAddresses']) && is_array($data['recordEmailAddresses'])
                                                           ? EmailAddressesDTO::fromArray($data['recordEmailAddresses'])
                                                           : null,

@@ -12,7 +12,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
 /**
  * Live integration tests for ArticleResource.
  *
- * All tests are read-only — no data is created or modified.
+ * All tests are read-only: no data is created or modified.
  */
 class ArticleResourceIntegrationTest extends IntegrationTestCase
 {
@@ -71,7 +71,7 @@ class ArticleResourceIntegrationTest extends IntegrationTestCase
     public function test_count_returns_positive_integer(): void
     {
         // count() calls /article/count and returns the real total.
-        // list().total is NOT the global count — weclapp list responses do not
+        // list().total is NOT the global count: weclapp list responses do not
         // include a recordCount field, so total falls back to items-on-page.
         $count = $this->client()->articles()->count();
 
@@ -81,7 +81,7 @@ class ArticleResourceIntegrationTest extends IntegrationTestCase
 
     public function test_cursor_yields_article_dtos(): void
     {
-        // cursor() paginates lazily — use a tiny page size to force at least one
+        // cursor() paginates lazily: use a tiny page size to force at least one
         // page boundary even on tenants with few articles.
         $cursor = $this->client()->articles()->cursor(
             QueryBuilder::new()->pageSize(2),
@@ -100,7 +100,7 @@ class ArticleResourceIntegrationTest extends IntegrationTestCase
         }
 
         if ($count === 0) {
-            $this->markTestSkipped('No articles in this tenant — cannot test cursor().');
+            $this->markTestSkipped('No articles in this tenant, cannot test cursor().');
         }
     }
 
@@ -129,7 +129,7 @@ class ArticleResourceIntegrationTest extends IntegrationTestCase
 
         $categoryId = $this->client()->articles()->findCategoryIdByNumber($articleWithNumber->articleNumber);
 
-        // Returns string ID or null — both are valid (article may not be categorised)
+        // Returns string ID or null: both are valid (article may not be categorised)
         self::assertTrue(
             $categoryId === null || is_string($categoryId),
             'findCategoryIdByNumber() must return string|null.',

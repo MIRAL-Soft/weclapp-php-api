@@ -16,13 +16,13 @@ namespace miralsoft\weclapp\api\Enum;
  *
  * @example
  * if (SalesInvoiceType::tryFrom($invoice->salesInvoiceType) === SalesInvoiceType::CreditNote) {
- *     // This is a cancellation invoice — download with getPdf() as usual
+ *     // This is a cancellation invoice: download with getPdf() as usual
  *     $pdf = $client->salesInvoices()->getPdf($invoice->id);
  * }
  */
 enum SalesInvoiceType: string
 {
-    /** Advance payment invoice — partial payment before goods/services are delivered. */
+    /** Advance payment invoice, partial payment before goods/services are delivered. */
     case AdvancePaymentInvoice = 'ADVANCE_PAYMENT_INVOICE';
 
     /**
@@ -39,10 +39,10 @@ enum SalesInvoiceType: string
     /** Final invoice settling all prior advance payments. */
     case FinalInvoice = 'FINAL_INVOICE';
 
-    /** Partial payment invoice — covers a portion of the total amount. */
+    /** Partial payment invoice, covers a portion of the total amount. */
     case PartPaymentInvoice = 'PART_PAYMENT_INVOICE';
 
-    /** Prepayment invoice — requests full payment before delivery. */
+    /** Prepayment invoice, requests full payment before delivery. */
     case PrepaymentInvoice = 'PREPAYMENT_INVOICE';
 
     /** Retail / point-of-sale invoice. */

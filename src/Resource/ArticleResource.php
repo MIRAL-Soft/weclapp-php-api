@@ -104,7 +104,7 @@ class ArticleResource extends AbstractResource
     /**
      * Fetch the complete raw API response for an article as a plain array.
      *
-     * Returns every field the weclapp API provides — including read-only system
+     * Returns every field the weclapp API provides, including read-only system
      * fields not covered by ArticleDTO. The result can be stored as a backup
      * and passed unmodified to update() to restore the article to this exact state.
      *

@@ -22,13 +22,14 @@ final class CostCenterWithDistributionPercentageDTO extends AbstractDTO
      * @param string|null $distributionPercentage  Percentage of the cost allocated to this centre as a decimal string.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $costCenterId,
         public readonly ?string $distributionPercentage,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a CostCenterWithDistributionPercentageDTO from a raw weclapp API response array.

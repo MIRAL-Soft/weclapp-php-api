@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Unit tests for the web-URL deep-link surface on the client and resources.
  *
- * No HTTP is involved — webUrl() is a pure builder, so the MockHandler stays
+ * No HTTP is involved: webUrl() is a pure builder, so the MockHandler stays
  * empty (any request would make it throw).
  */
 final class WebUrlResourceTest extends TestCase

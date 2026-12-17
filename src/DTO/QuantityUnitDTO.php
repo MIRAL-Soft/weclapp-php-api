@@ -40,14 +40,15 @@ final class QuantityUnitDTO extends AbstractDTO
      *                                   Note: Jahr/Monat do NOT carry this field despite being time-related.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-        public readonly string  $name,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
+        public readonly string $name,
         public readonly ?string $description,
-        public readonly ?int    $timeUnitAmount,
-    ) {}
+        public readonly ?int $timeUnitAmount,
+    ) {
+    }
 
     /**
      * Create a QuantityUnitDTO from a raw weclapp API response array.

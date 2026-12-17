@@ -29,15 +29,16 @@ final class ArticleAlternativeQuantityDTO extends AbstractDTO
      * @param string|null  $targetStockQuantity  Target (ideal) stock level as a decimal string.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $warehouseId,
         public readonly ?string $minimumOrderQuantity,
         public readonly ?string $minimumStockQuantity,
         public readonly ?string $targetStockQuantity,
-    ) {}
+    ) {
+    }
 
     /**
      * Create an ArticleAlternativeQuantityDTO from a raw weclapp API response array.

@@ -16,4 +16,6 @@ namespace miralsoft\weclapp\api\Exception;
  *     // Check WeclappConfig token
  * }
  */
-class AuthenticationException extends WeclappApiException {}
+class AuthenticationException extends WeclappApiException
+{
+}

@@ -8,7 +8,7 @@ namespace miralsoft\weclapp\api\DTO;
  * Represents a shipping cost line item on a sales order, sales invoice or quotation.
  *
  * Maps to the salesOrderShippingCostItem / salesInvoiceShippingCostItem /
- * quotationShippingCostItem schemas — all three are structurally identical
+ * quotationShippingCostItem schemas: all three are structurally identical
  * except that salesOrder adds `ecommerceOrderItemIds`.
  *
  * The `ecommerceOrderItemIds` field is always present but will be an empty
@@ -38,16 +38,16 @@ final class ShippingCostItemDTO extends AbstractDTO
      * @param list<ReductionAdditionItemDTO> $reductionAdditionItems        Surcharge / discount breakdown sub-items.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $articleId,
         public readonly ?string $discountPercentage,
         public readonly ?string $grossAmount,
         public readonly ?string $grossAmountInCompanyCurrency,
-        public readonly bool    $manualUnitCost,
-        public readonly bool    $manualUnitPrice,
+        public readonly bool $manualUnitCost,
+        public readonly bool $manualUnitPrice,
         public readonly ?string $netAmount,
         public readonly ?string $netAmountInCompanyCurrency,
         public readonly ?string $taxId,
@@ -55,9 +55,10 @@ final class ShippingCostItemDTO extends AbstractDTO
         public readonly ?string $unitCostInCompanyCurrency,
         public readonly ?string $unitPrice,
         public readonly ?string $unitPriceInCompanyCurrency,
-        public readonly array   $ecommerceOrderItemIds,
-        public readonly array   $reductionAdditionItems,
-    ) {}
+        public readonly array $ecommerceOrderItemIds,
+        public readonly array $reductionAdditionItems,
+    ) {
+    }
 
     /**
      * Create a ShippingCostItemDTO from a raw weclapp API response array.

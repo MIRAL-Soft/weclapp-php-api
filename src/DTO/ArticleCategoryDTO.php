@@ -33,11 +33,11 @@ final class ArticleCategoryDTO extends AbstractDTO
      * @param string|null  $purchaseCostCenterId            ID of the default purchase cost centre.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-        public readonly string  $name,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
+        public readonly string $name,
         public readonly ?string $description,
         public readonly ?string $parentCategoryId,
         public readonly ?string $imageId,
@@ -46,7 +46,8 @@ final class ArticleCategoryDTO extends AbstractDTO
         public readonly ?string $costTypeId,
         public readonly ?string $salesCostCenterId,
         public readonly ?string $purchaseCostCenterId,
-    ) {}
+    ) {
+    }
 
     /**
      * Create an ArticleCategoryDTO from a raw weclapp API response array.

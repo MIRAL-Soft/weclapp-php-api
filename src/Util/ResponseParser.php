@@ -18,7 +18,7 @@ use miralsoft\weclapp\api\Exception\WeclappApiException;
  * Handles JSON decoding, status-code-based exception mapping,
  * and extraction of paginated result sets.
  *
- * All methods are static — this class is a pure utility with no state.
+ * All methods are static: this class is a pure utility with no state.
  */
 final class ResponseParser
 {
@@ -44,10 +44,10 @@ final class ResponseParser
      * @throws WeclappApiException      On any other error status.
      */
     public static function parse(
-        int    $statusCode,
+        int $statusCode,
         string $body,
-        string $url     = '',
-        array  $headers = [],
+        string $url = '',
+        array $headers = [],
     ): array {
         if ($statusCode === 401) {
             throw new AuthenticationException(

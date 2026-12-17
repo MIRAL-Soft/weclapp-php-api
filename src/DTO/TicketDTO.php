@@ -72,17 +72,15 @@ final class TicketDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Core
-        public readonly string  $ticketNumber,
+        public readonly string $ticketNumber,
         public readonly ?string $subject,
         public readonly ?string $description,
         public readonly ?string $note,
-
         // Status / classification
         public readonly ?string $ticketStatusId,
         public readonly ?string $ticketTypeId,
@@ -90,12 +88,10 @@ final class TicketDTO extends AbstractDTO
         public readonly ?string $ticketChannelId,
         public readonly ?string $ticketPriorityId,
         public readonly ?string $ticketServiceLevelAgreementId,
-
         // Assignment
         public readonly ?string $assignedUserId,
         public readonly ?string $assignedPoolingGroupId,
         public readonly ?string $responsibleUserId,
-
         // Linked entities
         public readonly ?string $partyId,
         public readonly ?string $contactId,
@@ -103,7 +99,6 @@ final class TicketDTO extends AbstractDTO
         public readonly ?string $salesOrderId,
         public readonly ?string $legacyArticleId,
         public readonly ?string $mail2TicketId,
-
         // Contact info (denormalized)
         public readonly ?string $firstName,
         public readonly ?string $lastName,
@@ -113,39 +108,34 @@ final class TicketDTO extends AbstractDTO
         public readonly ?string $mobilePhoneNumber,
         public readonly ?string $room,
         public readonly ?string $language,
-
         // Billing / performance
         public readonly ?string $invoicingStatus,
         public readonly ?string $performanceRecordedStatus,
-
         // Rating
         public readonly ?string $ticketRating,
         public readonly ?string $ticketRatingComment,
-        public readonly ?int    $ticketRatingDate,
-
+        public readonly ?int $ticketRatingDate,
         // Public page
         public readonly ?string $publicPageUuid,
-        public readonly ?int    $publicPageExpirationDate,
-
+        public readonly ?int $publicPageExpirationDate,
         // Dates
-        public readonly ?int    $finishedDate,
-        public readonly ?int    $followUpDate,
-        public readonly ?int    $solutionDueDate,
-
+        public readonly ?int $finishedDate,
+        public readonly ?int $followUpDate,
+        public readonly ?int $solutionDueDate,
         // Flags
-        public readonly bool    $billable,
-        public readonly bool    $billableStatus,
-        public readonly bool    $disableEmailTemplates,
-        public readonly bool    $isTemplate,
-        public readonly bool    $legacyTimeAndMaterialTicket,
-        public readonly bool    $resolvedYourIssue,
-
+        public readonly bool $billable,
+        public readonly bool $billableStatus,
+        public readonly bool $disableEmailTemplates,
+        public readonly bool $isTemplate,
+        public readonly bool $legacyTimeAndMaterialTicket,
+        public readonly bool $resolvedYourIssue,
         // Nested arrays
-        public readonly array   $customAttributes,
-        public readonly array   $entityReferences,
-        public readonly array   $tags,
-        public readonly array   $watchers,
-    ) {}
+        public readonly array $customAttributes,
+        public readonly array $entityReferences,
+        public readonly array $tags,
+        public readonly array $watchers,
+    ) {
+    }
 
     /**
      * Create a TicketDTO from a raw weclapp API response array.
@@ -159,30 +149,25 @@ final class TicketDTO extends AbstractDTO
             version:                       self::str($data, 'version'),
             createdDate:                   self::int($data, 'createdDate'),
             lastModifiedDate:              self::int($data, 'lastModifiedDate'),
-
             ticketNumber:                  self::str($data, 'ticketNumber'),
             subject:                       self::strOrNull($data, 'subject'),
             description:                   self::strOrNull($data, 'description'),
             note:                          self::strOrNull($data, 'note'),
-
             ticketStatusId:                self::strOrNull($data, 'ticketStatusId'),
             ticketTypeId:                  self::strOrNull($data, 'ticketTypeId'),
             ticketCategoryId:              self::strOrNull($data, 'ticketCategoryId'),
             ticketChannelId:               self::strOrNull($data, 'ticketChannelId'),
             ticketPriorityId:              self::strOrNull($data, 'ticketPriorityId'),
             ticketServiceLevelAgreementId: self::strOrNull($data, 'ticketServiceLevelAgreementId'),
-
             assignedUserId:                self::strOrNull($data, 'assignedUserId'),
             assignedPoolingGroupId:        self::strOrNull($data, 'assignedPoolingGroupId'),
             responsibleUserId:             self::strOrNull($data, 'responsibleUserId'),
-
             partyId:                       self::strOrNull($data, 'partyId'),
             contactId:                     self::strOrNull($data, 'contactId'),
             contractId:                    self::strOrNull($data, 'contractId'),
             salesOrderId:                  self::strOrNull($data, 'salesOrderId'),
             legacyArticleId:               self::strOrNull($data, 'legacyArticleId'),
             mail2TicketId:                 self::strOrNull($data, 'mail2TicketId'),
-
             firstName:                     self::strOrNull($data, 'firstName'),
             lastName:                      self::strOrNull($data, 'lastName'),
             email:                         self::strOrNull($data, 'email'),
@@ -191,28 +176,22 @@ final class TicketDTO extends AbstractDTO
             mobilePhoneNumber:             self::strOrNull($data, 'mobilePhoneNumber'),
             room:                          self::strOrNull($data, 'room'),
             language:                      self::strOrNull($data, 'language'),
-
             invoicingStatus:               self::strOrNull($data, 'invoicingStatus'),
             performanceRecordedStatus:     self::strOrNull($data, 'performanceRecordedStatus'),
-
             ticketRating:                  self::strOrNull($data, 'ticketRating'),
             ticketRatingComment:           self::strOrNull($data, 'ticketRatingComment'),
             ticketRatingDate:              self::intOrNull($data, 'ticketRatingDate'),
-
             publicPageUuid:                self::strOrNull($data, 'publicPageUuid'),
             publicPageExpirationDate:      self::intOrNull($data, 'publicPageExpirationDate'),
-
             finishedDate:                  self::intOrNull($data, 'finishedDate'),
             followUpDate:                  self::intOrNull($data, 'followUpDate'),
             solutionDueDate:               self::intOrNull($data, 'solutionDueDate'),
-
             billable:                      self::bool($data, 'billable'),
             billableStatus:                self::bool($data, 'billableStatus'),
             disableEmailTemplates:         self::bool($data, 'disableEmailTemplates'),
             isTemplate:                    self::bool($data, 'isTemplate'),
             legacyTimeAndMaterialTicket:   self::bool($data, 'legacyTimeAndMaterialTicket'),
             resolvedYourIssue:             self::bool($data, 'resolvedYourIssue'),
-
             customAttributes:              array_map(
                 static fn(array $item) => CustomAttributeDTO::fromArray($item),
                 self::arr($data, 'customAttributes'),

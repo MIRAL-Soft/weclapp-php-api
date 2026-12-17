@@ -14,7 +14,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
  * Unlike all other integration tests in this suite, these tests actually
  * CREATE, UPDATE and DELETE real records in the weclapp tenant.
  *
- * ⚠️  Opt-in required — these tests are skipped by default.
+ * ⚠️  Opt-in required: these tests are skipped by default.
  *     Set the environment variable WECLAPP_ALLOW_WRITES=true to enable them:
  *
  *     WECLAPP_ALLOW_WRITES=true php vendor/bin/phpunit --testsuite Integration \
@@ -27,12 +27,12 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
  *
  * Cleanup guarantee:
  *   Every test that creates a webhook wraps its assertions in a try/finally block
- *   and deletes the created record in the finally clause — even if an assertion fails.
+ *   and deletes the created record in the finally clause: even if an assertion fails.
  *   This ensures the tenant remains clean after each test run.
  */
 class WebhookWriteIntegrationTest extends IntegrationTestCase
 {
-    /** URL prefix used for all test webhooks — easy to identify if cleanup ever fails. */
+    /** URL prefix used for all test webhooks, easy to identify if cleanup ever fails. */
     private const TEST_URL_PREFIX = 'https://phpunit-write-test.example.invalid/weclapp-api/';
 
     protected function setUp(): void
@@ -82,7 +82,7 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
                 try {
                     $this->client()->webhooks()->delete($webhook->id);
                 } catch (\Throwable) {
-                    // Ignore cleanup errors — don't mask the original failure
+                    // Ignore cleanup errors: don't mask the original failure
                 }
             }
         }
@@ -109,7 +109,10 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             self::assertTrue($found->atUpdate);
         } finally {
             if ($webhook !== null && $webhook->id !== '') {
-                try { $this->client()->webhooks()->delete($webhook->id); } catch (\Throwable) {}
+                try {
+                    $this->client()->webhooks()->delete($webhook->id);
+                } catch (\Throwable) {
+                }
             }
         }
     }
@@ -154,7 +157,10 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             $webhook = $refreshed; // keep latest version for cleanup
         } finally {
             if ($webhook !== null && $webhook->id !== '') {
-                try { $this->client()->webhooks()->delete($webhook->id); } catch (\Throwable) {}
+                try {
+                    $this->client()->webhooks()->delete($webhook->id);
+                } catch (\Throwable) {
+                }
             }
         }
     }
@@ -179,7 +185,10 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             self::assertFalse($webhook->atDelete);
         } finally {
             if ($webhook !== null && $webhook->id !== '') {
-                try { $this->client()->webhooks()->delete($webhook->id); } catch (\Throwable) {}
+                try {
+                    $this->client()->webhooks()->delete($webhook->id);
+                } catch (\Throwable) {
+                }
             }
         }
     }
@@ -207,13 +216,16 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             );
 
             self::assertSame($first->id, $second->id);
-            // version must be unchanged — no write occurred
+            // version must be unchanged: no write occurred
             self::assertSame($first->version, $second->version);
 
             $webhook = $first;
         } finally {
             if ($webhook !== null && $webhook->id !== '') {
-                try { $this->client()->webhooks()->delete($webhook->id); } catch (\Throwable) {}
+                try {
+                    $this->client()->webhooks()->delete($webhook->id);
+                } catch (\Throwable) {
+                }
             }
         }
     }
@@ -234,7 +246,7 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             self::assertTrue($webhook->atCreate);
             self::assertFalse($webhook->atUpdate);
 
-            // Second call adds atUpdate — atCreate must be preserved
+            // Second call adds atUpdate: atCreate must be preserved
             $merged = $this->client()->webhooks()->ensureSubscription(
                 entityName: 'salesOrder',
                 url:        $url,
@@ -248,7 +260,10 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             $webhook = $merged; // keep latest for cleanup
         } finally {
             if ($webhook !== null && $webhook->id !== '') {
-                try { $this->client()->webhooks()->delete($webhook->id); } catch (\Throwable) {}
+                try {
+                    $this->client()->webhooks()->delete($webhook->id);
+                } catch (\Throwable) {
+                }
             }
         }
     }
@@ -295,7 +310,10 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             $webhook = $deactivated;
         } finally {
             if ($webhook !== null && $webhook->id !== '') {
-                try { $this->client()->webhooks()->delete($webhook->id); } catch (\Throwable) {}
+                try {
+                    $this->client()->webhooks()->delete($webhook->id);
+                } catch (\Throwable) {
+                }
             }
         }
     }
@@ -319,7 +337,7 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             self::assertFalse($deactivated->isActive(), 'Webhook must be inactive after deactivate().');
             self::assertNotNull($deactivated->deactivatedDate, 'deactivatedDate must be set after deactivate().');
 
-            // Step 2: reactivate — the docblock notes this has not been verified live;
+            // Step 2: reactivate, the docblock notes this has not been verified live;
             // this test provides that verification. If weclapp rejects PUT with
             // deactivatedDate: null, WeclappApiException will be thrown and the test
             // will fail with a meaningful message.
@@ -334,7 +352,10 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             $webhook = $refreshed;
         } finally {
             if ($webhook !== null && $webhook->id !== '') {
-                try { $this->client()->webhooks()->delete($webhook->id); } catch (\Throwable) {}
+                try {
+                    $this->client()->webhooks()->delete($webhook->id);
+                } catch (\Throwable) {
+                }
             }
         }
     }
@@ -357,7 +378,10 @@ class WebhookWriteIntegrationTest extends IntegrationTestCase
             self::assertSame($webhook->id, $found[0]->id);
         } finally {
             if ($webhook !== null && $webhook->id !== '') {
-                try { $this->client()->webhooks()->delete($webhook->id); } catch (\Throwable) {}
+                try {
+                    $this->client()->webhooks()->delete($webhook->id);
+                } catch (\Throwable) {
+                }
             }
         }
     }

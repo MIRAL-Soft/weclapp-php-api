@@ -37,7 +37,7 @@ class QueryBuilder
     private int $pageSize = 50;
 
     /**
-     * Named constructor — creates a new QueryBuilder instance.
+     * Named constructor: creates a new QueryBuilder instance.
      * Preferred over `new QueryBuilder()` for readability in fluent chains.
      */
     public static function new(): static
@@ -280,10 +280,10 @@ class QueryBuilder
             $key = $field . $operator->value;
 
             if ($operator->isUnary()) {
-                // IS NULL / NOT NULL — no value needed
+                // IS NULL / NOT NULL: no value needed
                 $params[$key] = 'true';
             } elseif ($operator->isList()) {
-                // IN / NOT IN — comma-separated list
+                // IN / NOT IN: comma-separated list
                 $params[$key] = implode(',', array_map(
                     static fn (mixed $v): string => (string) $v,
                     (array) $value

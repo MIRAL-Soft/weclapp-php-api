@@ -31,8 +31,8 @@ class ArticleCategoryResourceTest extends TestCase
     }
 
     private function categoryPayload(
-        string  $id = 'cat-1',
-        string  $name = 'Electronics',
+        string $id = 'cat-1',
+        string $name = 'Electronics',
         ?string $parentId = null,
     ): array {
         return [

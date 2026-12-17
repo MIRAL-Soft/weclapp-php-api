@@ -20,7 +20,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
  * Integration tests for dry-run mode against the live weclapp API.
  *
  * These tests are SAFE to run against any tenant, including production:
- * every write call appends ?dryRun=true — weclapp validates the payload
+ * every write call appends ?dryRun=true: weclapp validates the payload
  * and runs business logic but never persists any data.
  *
  * What is verified here that unit tests cannot:
@@ -37,8 +37,8 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
  * endpoints return HTTP 403 when the API key lacks write permission or when the
  * endpoint does not support dryRun for PUT operations.
  *
- * Rather than hard-failing in those cases — which would block CI on any tenant
- * that has only "closed" records — the UPDATE tests catch WeclappApiException and
+ * Rather than hard-failing in those cases, which would block CI on any tenant
+ * that has only "closed" records: the UPDATE tests catch WeclappApiException and
  * ValidationException and call markTestSkipped() with an explanatory message.
  * The dry-run mechanism itself (sending ?dryRun=true) is fully exercised by the
  * CREATE tests, which always pass on a tenant with standard write permissions.
@@ -49,7 +49,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
 class DryRunIntegrationTest extends IntegrationTestCase
 {
     // -------------------------------------------------------------------------
-    // Customer — update (PUT)
+    // Customer: update (PUT)
     // -------------------------------------------------------------------------
 
     public function test_dry_run_customer_update_returns_dto_without_id(): void
@@ -66,7 +66,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
             $updated = $this->client()->customers()->withDryRun()->update($existing->id, [
                 'id'      => $existing->id,
                 'version' => $existing->version,
-                'company' => $existing->company, // change nothing — just round-trip validate
+                'company' => $existing->company, // change nothing, just round-trip validate
             ]);
 
             self::assertInstanceOf(CustomerDTO::class, $updated);
@@ -110,7 +110,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
     }
 
     // -------------------------------------------------------------------------
-    // SalesOrder — create (POST)
+    // SalesOrder: create (POST)
     // -------------------------------------------------------------------------
 
     public function test_dry_run_sales_order_create_with_real_customer_id(): void
@@ -161,7 +161,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
     }
 
     // -------------------------------------------------------------------------
-    // SalesOrder — addOrderItem via Read-Modify-Write (GET real + PUT dry-run)
+    // SalesOrder: addOrderItem via Read-Modify-Write (GET real + PUT dry-run)
     // -------------------------------------------------------------------------
 
     public function test_dry_run_add_order_item_validates_against_real_order(): void
@@ -178,10 +178,10 @@ class DryRunIntegrationTest extends IntegrationTestCase
 
         try {
             // addOrderItem() does a real GET (to get current items + version), then a
-            // dry-run PUT — so the payload is validated against the real order state.
+            // dry-run PUT: so the payload is validated against the real order state.
             $order = $this->client()->salesOrders()->withDryRun()->addOrderItem(
                 $existing->id,
-                ['title' => '[DRY-RUN] Test position — safe to ignore'],
+                ['title' => '[DRY-RUN] Test position, safe to ignore'],
             );
 
             self::assertInstanceOf(SalesOrderDTO::class, $order);
@@ -195,7 +195,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
     }
 
     // -------------------------------------------------------------------------
-    // Quotation — create (POST) and update (PUT)
+    // Quotation: create (POST) and update (PUT)
     // -------------------------------------------------------------------------
 
     public function test_dry_run_quotation_create_with_real_customer_id(): void
@@ -272,7 +272,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
     }
 
     // -------------------------------------------------------------------------
-    // Article — create (POST) and update (PUT)
+    // Article: create (POST) and update (PUT)
     // -------------------------------------------------------------------------
 
     public function test_dry_run_article_create_returns_dto(): void
@@ -280,7 +280,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
         // uniqid ensures uniqueness even if the dry-run check includes
         // a duplicate articleNumber validation on the live tenant.
         $article = $this->client()->articles()->withDryRun()->create([
-            'name'          => '[DRY-RUN] Test article — safe to ignore',
+            'name'          => '[DRY-RUN] Test article, safe to ignore',
             'articleNumber' => 'DRY-RUN-' . uniqid(),
         ]);
 
@@ -315,7 +315,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
     }
 
     // -------------------------------------------------------------------------
-    // SalesInvoice — update (PUT)
+    // SalesInvoice: update (PUT)
     //
     // Create is intentionally omitted: a valid invoice payload requires an
     // existing customer and a confirmed sales order, making it impractical
@@ -351,13 +351,13 @@ class DryRunIntegrationTest extends IntegrationTestCase
     }
 
     // -------------------------------------------------------------------------
-    // Supplier — create (POST) and update (PUT)
+    // Supplier: create (POST) and update (PUT)
     // -------------------------------------------------------------------------
 
     public function test_dry_run_supplier_create_returns_dto(): void
     {
         $supplier = $this->client()->suppliers()->withDryRun()->create([
-            'company'   => '[DRY-RUN] Test supplier — safe to ignore',
+            'company'   => '[DRY-RUN] Test supplier, safe to ignore',
             'partyType' => 'ORGANIZATION',
         ]);
 
@@ -392,7 +392,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
     }
 
     // -------------------------------------------------------------------------
-    // Contact — create (POST) and update (PUT)
+    // Contact: create (POST) and update (PUT)
     // -------------------------------------------------------------------------
 
     public function test_dry_run_contact_create_returns_dto(): void
@@ -465,7 +465,7 @@ class DryRunIntegrationTest extends IntegrationTestCase
     }
 
     // -------------------------------------------------------------------------
-    // isDryRun() — live sanity checks across all covered resources
+    // isDryRun(): live sanity checks across all covered resources
     // -------------------------------------------------------------------------
 
     public function test_is_dry_run_returns_false_for_normal_resource(): void

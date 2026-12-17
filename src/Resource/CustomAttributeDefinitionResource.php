@@ -23,7 +23,7 @@ use miralsoft\weclapp\api\Util\ResponseParser;
  * **Key behaviours (verified against the live API):**
  *
  * - Entity scope is set via the `entities` array (e.g. `["salesOrder"]`), NOT via
- *   `attributeEntityType` — passing the latter on create fails validation.
+ *   `attributeEntityType`: passing the latter on create fails validation.
  * - `entities` is **not** server-side filterable; {@see findByEntity()} and
  *   {@see ensure()} therefore filter the entity scope client-side after a
  *   `attributeKey` / entity query.
@@ -105,7 +105,7 @@ class CustomAttributeDefinitionResource extends AbstractResource
     /**
      * Delete a custom attribute definition by its ID.
      *
-     * ⚠️ **DESTRUCTIVE — irreversible.** Deleting a definition removes the field
+     * ⚠️ **DESTRUCTIVE: irreversible.** Deleting a definition removes the field
      * itself **and all of its stored values across every entity** of the scoped
      * type (e.g. every salesOrder that carried a value). This cannot be undone.
      *

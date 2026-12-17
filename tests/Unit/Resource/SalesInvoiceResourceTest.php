@@ -276,7 +276,7 @@ class SalesInvoiceResourceTest extends TestCase
 
     public function test_find_by_sales_order_returns_empty_for_empty_id_without_request(): void
     {
-        // No HTTP responses queued — if a request were made, MockHandler would throw.
+        // No HTTP responses queued: if a request were made, MockHandler would throw.
         $client = $this->makeClient([]);
 
         self::assertSame([], $client->salesInvoices()->findBySalesOrder(''));

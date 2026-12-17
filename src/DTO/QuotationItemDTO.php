@@ -69,17 +69,15 @@ final class QuotationItemDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Article reference
         public readonly ?string $articleId,
         public readonly ?string $title,
         public readonly ?string $description,
-        public readonly bool    $descriptionFixed,
-
+        public readonly bool $descriptionFixed,
         // Quantities & pricing
         public readonly ?string $quantity,
         public readonly ?string $unitId,
@@ -88,7 +86,6 @@ final class QuotationItemDTO extends AbstractDTO
         public readonly ?string $unitCost,
         public readonly ?string $unitCostInCompanyCurrency,
         public readonly ?string $discountPercentage,
-
         // Computed amounts (readOnly)
         public readonly ?string $grossAmount,
         public readonly ?string $grossAmountInCompanyCurrency,
@@ -97,40 +94,37 @@ final class QuotationItemDTO extends AbstractDTO
         public readonly ?string $netAmountForStatistics,
         public readonly ?string $netAmountForStatisticsInCompanyCurrency,
         public readonly ?string $recommendedRetailPrice,
-
         // Item classification
-        public readonly int     $positionNumber,
+        public readonly int $positionNumber,
         public readonly ?string $itemType,
         public readonly ?string $invoicingType,
         public readonly ?string $note,
         public readonly ?string $groupName,
         public readonly ?string $parentItemId,
-        public readonly bool    $addPageBreakBefore,
-        public readonly bool    $alternative,
-        public readonly bool    $optional,
+        public readonly bool $addPageBreakBefore,
+        public readonly bool $alternative,
+        public readonly bool $optional,
         public readonly ?string $taxId,
         public readonly ?string $itScopeId,
-
         // Manual override flags
-        public readonly bool    $manualQuantity,
-        public readonly bool    $manualUnitPrice,
-        public readonly bool    $manualUnitCost,
-        public readonly bool    $manualPlannedWorkingTimePerUnit,
-
+        public readonly bool $manualQuantity,
+        public readonly bool $manualUnitPrice,
+        public readonly bool $manualUnitCost,
+        public readonly bool $manualPlannedWorkingTimePerUnit,
         // Dates
-        public readonly ?int    $servicePeriodFrom,
-        public readonly ?int    $servicePeriodTo,
-        public readonly ?int    $plannedDeliveryDate,
-        public readonly ?int    $plannedShippingDate,
-        public readonly ?int    $plannedWorkingTimePerUnit,
-
+        public readonly ?int $servicePeriodFrom,
+        public readonly ?int $servicePeriodTo,
+        public readonly ?int $plannedDeliveryDate,
+        public readonly ?int $plannedShippingDate,
+        public readonly ?int $plannedWorkingTimePerUnit,
         // Nested typed arrays
-        public readonly array   $commissionSalesPartners,
-        public readonly array   $reductionAdditionItems,
-        public readonly array   $quotationItemRelationships,
-        public readonly array   $scaleValues,
-        public readonly array   $customAttributes,
-    ) {}
+        public readonly array $commissionSalesPartners,
+        public readonly array $reductionAdditionItems,
+        public readonly array $quotationItemRelationships,
+        public readonly array $scaleValues,
+        public readonly array $customAttributes,
+    ) {
+    }
 
     /**
      * Create a QuotationItemDTO from a raw weclapp API response array.
@@ -144,12 +138,10 @@ final class QuotationItemDTO extends AbstractDTO
             version:                                 self::str($data, 'version'),
             createdDate:                             self::int($data, 'createdDate'),
             lastModifiedDate:                        self::int($data, 'lastModifiedDate'),
-
             articleId:                               self::strOrNull($data, 'articleId'),
             title:                                   self::strOrNull($data, 'title'),
             description:                             self::strOrNull($data, 'description'),
             descriptionFixed:                        self::bool($data, 'descriptionFixed'),
-
             quantity:                                self::strOrNull($data, 'quantity'),
             unitId:                                  self::strOrNull($data, 'unitId'),
             unitPrice:                               self::strOrNull($data, 'unitPrice'),
@@ -157,7 +149,6 @@ final class QuotationItemDTO extends AbstractDTO
             unitCost:                                self::strOrNull($data, 'unitCost'),
             unitCostInCompanyCurrency:               self::strOrNull($data, 'unitCostInCompanyCurrency'),
             discountPercentage:                      self::strOrNull($data, 'discountPercentage'),
-
             grossAmount:                             self::strOrNull($data, 'grossAmount'),
             grossAmountInCompanyCurrency:            self::strOrNull($data, 'grossAmountInCompanyCurrency'),
             netAmount:                               self::strOrNull($data, 'netAmount'),
@@ -165,7 +156,6 @@ final class QuotationItemDTO extends AbstractDTO
             netAmountForStatistics:                  self::strOrNull($data, 'netAmountForStatistics'),
             netAmountForStatisticsInCompanyCurrency: self::strOrNull($data, 'netAmountForStatisticsInCompanyCurrency'),
             recommendedRetailPrice:                  self::strOrNull($data, 'recommendedRetailPrice'),
-
             positionNumber:                          self::int($data, 'positionNumber'),
             itemType:                                self::strOrNull($data, 'itemType'),
             invoicingType:                           self::strOrNull($data, 'invoicingType'),
@@ -177,18 +167,15 @@ final class QuotationItemDTO extends AbstractDTO
             optional:                                self::bool($data, 'optional'),
             taxId:                                   self::strOrNull($data, 'taxId'),
             itScopeId:                               self::strOrNull($data, 'itScopeId'),
-
             manualQuantity:                          self::bool($data, 'manualQuantity'),
             manualUnitPrice:                         self::bool($data, 'manualUnitPrice'),
             manualUnitCost:                          self::bool($data, 'manualUnitCost'),
             manualPlannedWorkingTimePerUnit:         self::bool($data, 'manualPlannedWorkingTimePerUnit'),
-
             servicePeriodFrom:                       self::intOrNull($data, 'servicePeriodFrom'),
             servicePeriodTo:                         self::intOrNull($data, 'servicePeriodTo'),
             plannedDeliveryDate:                     self::intOrNull($data, 'plannedDeliveryDate'),
             plannedShippingDate:                     self::intOrNull($data, 'plannedShippingDate'),
             plannedWorkingTimePerUnit:               self::intOrNull($data, 'plannedWorkingTimePerUnit'),
-
             commissionSalesPartners:                 array_map(
                 static fn(array $item) => CommissionSalesPartnerDTO::fromArray($item),
                 self::arr($data, 'commissionSalesPartners'),

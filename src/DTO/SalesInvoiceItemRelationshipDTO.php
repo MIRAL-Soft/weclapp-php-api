@@ -8,7 +8,7 @@ namespace miralsoft\weclapp\api\DTO;
  * Represents the relationship between a sales invoice item and its source documents.
  *
  * Maps to the `salesInvoiceItemRelationship` schema. These are readOnly values
- * that describe the origin of an invoice line item — which sales order item,
+ * that describe the origin of an invoice line item, which sales order item,
  * shipment item or performance record item it was generated from.
  *
  * Instances are embedded inside SalesInvoiceItemDTO::$salesInvoiceItemRelationships.
@@ -26,7 +26,8 @@ final class SalesInvoiceItemRelationshipDTO extends AbstractDTO
         public readonly ?string $quantity,
         public readonly ?string $salesOrderItemId,
         public readonly ?string $shipmentItemId,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a SalesInvoiceItemRelationshipDTO from a raw weclapp API response array.

@@ -24,7 +24,8 @@ final class DropshippingFormTextsDTO extends AbstractDTO
         public readonly ?string $recordComment,
         public readonly ?string $recordFreeText,
         public readonly ?string $recordOpening,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a DropshippingFormTextsDTO from a raw weclapp API response array.

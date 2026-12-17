@@ -46,7 +46,7 @@ class SalesInvoiceResource extends AbstractResource
     /**
      * Build the browser (web UI) detail-page URL for a sales invoice.
      *
-     * Pure URL builder — no HTTP call, no auth. Useful for storing a clickable
+     * Pure URL builder: no HTTP call, no auth. Useful for storing a clickable
      * cross-link in an external system.
      *
      * @param string $id The weclapp sales invoice id (`SalesInvoiceDTO::id`).
@@ -99,7 +99,7 @@ class SalesInvoiceResource extends AbstractResource
      * @example
      * foreach ($client->salesInvoices()->findOpen() as $invoice) {
      *     $name = $client->salesInvoices()->resolveCustomerDisplayName($invoice);
-     *     echo $invoice->invoiceNumber . ' — ' . $name;
+     *     echo $invoice->invoiceNumber . ': ' . $name;
      * }
      */
     public function resolveCustomerDisplayName(SalesInvoiceDTO $invoice): string
@@ -239,20 +239,20 @@ class SalesInvoiceResource extends AbstractResource
      * Find all invoices belonging to a specific sales order.
      *
      * **weclapp filter quirk (live-verified):** the `salesOrderId` field is NOT
-     * filterable — `salesOrderId-eq=…` is rejected with HTTP 400 ("unexpected
+     * filterable: `salesOrderId-eq=…` is rejected with HTTP 400 ("unexpected
      * filter property"). The filterable path is the relation sub-property
      * `salesOrders.id`, which this method uses to filter **server-side**. This
      * keeps the request fast: the API returns only the matching invoices (e.g.
      * 1888 total → exactly 1) instead of the full collection.
      *
-     * **Performance:** a single paginated query (pageSize 1000) — one HTTP
+     * **Performance:** a single paginated query (pageSize 1000), one HTTP
      * request for any order with ≤ 1000 invoices, which is always the case in
      * practice. No preceding count() call is made. The result is then verified
      * client-side (zero extra requests) so that a silently ignored/misunderstood
-     * filter can never return foreign invoices — mirroring the "server fuzzy →
+     * filter can never return foreign invoices: mirroring the "server fuzzy →
      * client exact" pattern used by other findBy* methods.
      *
-     * Returns an empty list when the order has no invoices — never throws on
+     * Returns an empty list when the order has no invoices: never throws on
      * "nothing found".
      *
      * @param string $salesOrderId The weclapp UUID of the sales order.
@@ -279,7 +279,7 @@ class SalesInvoiceResource extends AbstractResource
 
         // Client-side exact match: an invoice belongs to the order if its
         // salesOrderId matches or its salesOrders[] relation contains the ID.
-        // Pure in-memory filtering — adds no API request.
+        // Pure in-memory filtering: adds no API request.
         return array_values(array_filter(
             $candidates,
             fn (SalesInvoiceDTO $invoice): bool => $this->belongsToSalesOrder($invoice, $salesOrderId)
@@ -312,7 +312,7 @@ class SalesInvoiceResource extends AbstractResource
      *
      * Filters server-side on `paymentStatus = OPEN` (verified live; 314 matches
      * on the reference tenant). Note: the previously used `openAmount` field
-     * does not exist in the weclapp API schema — filtering on it was rejected
+     * does not exist in the weclapp API schema: filtering on it was rejected
      * with HTTP 400 on every call.
      *
      * @return list<SalesInvoiceDTO>
@@ -368,7 +368,7 @@ class SalesInvoiceResource extends AbstractResource
      * Retrieves the SALES_INVOICE_CANCELLATION document attached to the invoice
      * and returns its binary PDF content.
      *
-     * Returns null if no cancellation document is attached — this is the case
+     * Returns null if no cancellation document is attached: this is the case
      * for invoices that are not cancelled, or where the cancellation was processed
      * outside weclapp.
      *

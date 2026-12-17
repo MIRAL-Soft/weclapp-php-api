@@ -20,10 +20,10 @@ use DateTimeImmutable;
  * - $mobile renamed to $mobilePhone1 (correct API key)
  * - $blocked renamed to $supplierOrderBlock (correct API key)
  * - $active renamed to $supplierActive (correct API key)
- * - $vatRegistrationNumber removed — use $vatIdentificationNumber or $taxId
- * - $currencyName removed — does not exist in the party schema
+ * - $vatRegistrationNumber removed: use $vatIdentificationNumber or $taxId
+ * - $currencyName removed: does not exist in the party schema
  * - $paymentTermId renamed to $supplierTermOfPaymentId (correct API key)
- * - $deliveryTermId removed — does not exist in the party schema
+ * - $deliveryTermId removed: does not exist in the party schema
  *
  * @see \miralsoft\weclapp\api\Resource\SupplierResource
  */
@@ -169,10 +169,10 @@ final class SupplierDTO extends AbstractDTO
      * @param list<array>                                                                $topics                            List of topic objects (raw).
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $partyType,
         public readonly ?string $salutation,
         public readonly ?string $company,
@@ -180,7 +180,7 @@ final class SupplierDTO extends AbstractDTO
         public readonly ?string $firstName,
         public readonly ?string $lastName,
         public readonly ?string $middleName,
-        public readonly ?int    $birthDate,
+        public readonly ?int $birthDate,
         public readonly ?string $titleId,
         public readonly ?string $email,
         public readonly ?string $emailHome,
@@ -205,7 +205,7 @@ final class SupplierDTO extends AbstractDTO
         public readonly ?string $currencyId,
         public readonly ?string $commercialLanguageId,
         public readonly ?string $responsibleUserId,
-        public readonly bool    $fixedResponsibleUser,
+        public readonly bool $fixedResponsibleUser,
         public readonly ?string $referenceNumber,
         public readonly ?string $regionId,
         public readonly ?string $sectorId,
@@ -215,25 +215,25 @@ final class SupplierDTO extends AbstractDTO
         public readonly ?string $leadRatingId,
         public readonly ?string $leadSourceId,
         public readonly ?string $leadStatus,
-        public readonly ?int    $convertedOnDate,
+        public readonly ?int $convertedOnDate,
         public readonly ?string $eoriNumber,
         public readonly ?string $taxId,
         public readonly ?string $vatIdentificationNumber,
         public readonly ?string $xRechnungLeitwegId,
-        public readonly bool    $factoring,
-        public readonly bool    $commissionBlock,
-        public readonly bool    $competitor,
-        public readonly bool    $formerSalesPartner,
-        public readonly bool    $habitualExporter,
-        public readonly bool    $salesPartner,
+        public readonly bool $factoring,
+        public readonly bool $commissionBlock,
+        public readonly bool $competitor,
+        public readonly bool $formerSalesPartner,
+        public readonly bool $habitualExporter,
+        public readonly bool $salesPartner,
         public readonly ?string $salesPartnerDefaultCommissionFix,
         public readonly ?string $salesPartnerDefaultCommissionPercentage,
         public readonly ?string $salesPartnerDefaultCommissionType,
-        public readonly bool    $optInEmail,
-        public readonly bool    $optInLetter,
-        public readonly bool    $optInPhone,
-        public readonly bool    $optInSms,
-        public readonly bool    $invoiceBlock,
+        public readonly bool $optInEmail,
+        public readonly bool $optInLetter,
+        public readonly bool $optInPhone,
+        public readonly bool $optInSms,
+        public readonly bool $invoiceBlock,
         public readonly ?string $invoiceRecipientId,
         public readonly ?string $deliveryEmailAddressesId,
         public readonly ?string $dunningEmailAddressesId,
@@ -241,19 +241,19 @@ final class SupplierDTO extends AbstractDTO
         public readonly ?string $quotationEmailAddressesId,
         public readonly ?string $salesInvoiceEmailAddressesId,
         public readonly ?string $salesOrderEmailAddressesId,
-        public readonly bool    $purchaseViaPlafond,
-        public readonly bool    $enableDropshippingInNewSupplySources,
+        public readonly bool $purchaseViaPlafond,
+        public readonly bool $enableDropshippingInNewSupplySources,
         public readonly ?string $publicPageUuid,
-        public readonly ?int    $publicPageExpirationDate,
-        public readonly bool    $customer,
+        public readonly ?int $publicPageExpirationDate,
+        public readonly bool $customer,
         public readonly ?string $customerNumber,
         public readonly ?string $customerNumberOld,
-        public readonly bool    $customerBlocked,
-        public readonly bool    $customerDeliveryBlock,
-        public readonly bool    $customerInsolvent,
-        public readonly bool    $customerInsured,
-        public readonly bool    $customerUseCustomsTariffNumber,
-        public readonly bool    $customerAllowDropshippingOrderCreation,
+        public readonly bool $customerBlocked,
+        public readonly bool $customerDeliveryBlock,
+        public readonly bool $customerInsolvent,
+        public readonly bool $customerInsured,
+        public readonly bool $customerUseCustomsTariffNumber,
+        public readonly bool $customerAllowDropshippingOrderCreation,
         public readonly ?string $customerBusinessType,
         public readonly ?string $customerCategoryId,
         public readonly ?string $customerCreditLimit,
@@ -274,15 +274,15 @@ final class SupplierDTO extends AbstractDTO
         public readonly ?string $customerPaymentMethodId,
         public readonly ?string $customerSalesChannel,
         public readonly ?string $customerSalesOrderPaymentType,
-        public readonly ?int    $customerSalesProbability,
+        public readonly ?int $customerSalesProbability,
         public readonly ?string $customerSatisfaction,
         public readonly ?string $customerShipmentMethodId,
         public readonly ?string $customerSupplierNumber,
         public readonly ?string $customerTermOfPaymentId,
-        public readonly bool    $supplier,
-        public readonly bool    $supplierActive,
-        public readonly bool    $supplierOrderBlock,
-        public readonly bool    $supplierMergeItemsForOcrInvoiceUpload,
+        public readonly bool $supplier,
+        public readonly bool $supplierActive,
+        public readonly bool $supplierOrderBlock,
+        public readonly bool $supplierMergeItemsForOcrInvoiceUpload,
         public readonly ?string $supplierNumber,
         public readonly ?string $supplierNumberOld,
         public readonly ?string $supplierCreditorAccountId,
@@ -295,18 +295,19 @@ final class SupplierDTO extends AbstractDTO
         public readonly ?string $supplierPaymentMethodId,
         public readonly ?string $supplierShipmentMethodId,
         public readonly ?string $supplierTermOfPaymentId,
-        public readonly array   $addresses,
-        public readonly array   $bankAccounts,
-        public readonly array   $onlineAccounts,
-        public readonly array   $commissionSalesPartners,
-        public readonly array   $partyHabitualExporterLettersOfIntent,
-        public readonly array   $customAttributes,
-        public readonly array   $contacts,
-        public readonly array   $partyEmailAddresses,
-        public readonly array   $customerSalesStageHistory,
-        public readonly array   $tags,
-        public readonly array   $topics,
-    ) {}
+        public readonly array $addresses,
+        public readonly array $bankAccounts,
+        public readonly array $onlineAccounts,
+        public readonly array $commissionSalesPartners,
+        public readonly array $partyHabitualExporterLettersOfIntent,
+        public readonly array $customAttributes,
+        public readonly array $contacts,
+        public readonly array $partyEmailAddresses,
+        public readonly array $customerSalesStageHistory,
+        public readonly array $tags,
+        public readonly array $topics,
+    ) {
+    }
 
     /**
      * Create a SupplierDTO from a raw weclapp API response array.
@@ -509,7 +510,7 @@ final class SupplierDTO extends AbstractDTO
      *
      * Uses partyType (not the presence of the company field) to distinguish the two
      * cases, because a PERSON supplier may have a non-null company field representing
-     * their employer — returning that as the display name would be semantically wrong.
+     * their employer: returning that as the display name would be semantically wrong.
      */
     public function getDisplayName(): string
     {

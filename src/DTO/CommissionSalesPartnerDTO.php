@@ -23,15 +23,16 @@ final class CommissionSalesPartnerDTO extends AbstractDTO
      * @param string|null $commissionPercentage     Commission percentage as a decimal string (e.g. "5.00").
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $salesPartnerSupplierId,
         public readonly ?string $commissionType,
         public readonly ?string $commissionFix,
         public readonly ?string $commissionPercentage,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a CommissionSalesPartnerDTO from a raw weclapp API response array.

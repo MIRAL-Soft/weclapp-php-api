@@ -16,7 +16,7 @@ namespace miralsoft\weclapp\api\DTO;
  * createdDate, lastModifiedDate). It adds `middleName` and omits the boolean
  * flags deliveryAddress, invoiceAddress and primaryAddress.
  *
- * All 18 fields are nullable strings — none are required by the API schema.
+ * All 18 fields are nullable strings: none are required by the API schema.
  *
  * @see \miralsoft\weclapp\api\DTO\AddressDTO  For the party address schema (24 fields, with identity).
  */
@@ -61,7 +61,8 @@ final class RecordAddressDTO extends AbstractDTO
         public readonly ?string $street2,
         public readonly ?string $titleId,
         public readonly ?string $zipcode,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a RecordAddressDTO from a raw weclapp API response array.

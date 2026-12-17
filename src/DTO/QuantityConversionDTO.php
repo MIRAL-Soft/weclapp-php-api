@@ -30,16 +30,17 @@ final class QuantityConversionDTO extends AbstractDTO
      * @param bool         $oppositeDirection   If true, the conversion applies in the opposite direction.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $createdUserId,
         public readonly ?string $lastEditedUserId,
         public readonly ?string $unitId,
         public readonly ?string $conversionQuantity,
-        public readonly bool    $oppositeDirection,
-    ) {}
+        public readonly bool $oppositeDirection,
+    ) {
+    }
 
     /**
      * Create a QuantityConversionDTO from a raw weclapp API response array.

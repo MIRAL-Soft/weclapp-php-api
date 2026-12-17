@@ -31,23 +31,24 @@ final class ItemPickDTO extends AbstractDTO
      * @param string|null $transportationOrderId               ID of the linked transportation order (readOnly).
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $batchNumber,
-        public readonly ?int    $bookedDate,
+        public readonly ?int $bookedDate,
         public readonly ?string $confirmedByUserId,
-        public readonly ?int    $confirmedDate,
+        public readonly ?int $confirmedDate,
         public readonly ?string $internalTransportReferenceId,
         public readonly ?string $orderItemId,
         public readonly ?string $quantity,
-        public readonly array   $serialNumbers,
+        public readonly array $serialNumbers,
         public readonly ?string $sourceInternalTransportReferenceId,
         public readonly ?string $sourceStoragePlaceId,
         public readonly ?string $storagePlaceId,
         public readonly ?string $transportationOrderId,
-    ) {}
+    ) {
+    }
 
     /**
      * Create an ItemPickDTO from a raw weclapp API response array.

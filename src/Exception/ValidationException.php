@@ -7,7 +7,7 @@ namespace miralsoft\weclapp\api\Exception;
 /**
  * Thrown when the API returns HTTP 400 Bad Request due to validation errors.
  *
- * weclapp API v2 uses strict validation — unknown fields and invalid values
+ * weclapp API v2 uses strict validation: unknown fields and invalid values
  * will cause this exception. Use getErrors() to inspect the individual
  * validation failures returned by the API.
  *

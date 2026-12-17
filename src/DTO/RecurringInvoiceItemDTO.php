@@ -50,16 +50,14 @@ final class RecurringInvoiceItemDTO extends AbstractDTO
      * @param list<CustomAttributeDTO>        $customAttributes        Custom attribute values.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $articleId,
         public readonly ?string $title,
         public readonly ?string $description,
-        public readonly bool    $descriptionFixed,
-
+        public readonly bool $descriptionFixed,
         public readonly ?string $quantity,
         public readonly ?string $unitId,
         public readonly ?string $unitPrice,
@@ -67,25 +65,22 @@ final class RecurringInvoiceItemDTO extends AbstractDTO
         public readonly ?string $unitCost,
         public readonly ?string $unitCostInCompanyCurrency,
         public readonly ?string $discountPercentage,
-
         public readonly ?string $grossAmount,
         public readonly ?string $grossAmountInCompanyCurrency,
         public readonly ?string $netAmount,
         public readonly ?string $netAmountInCompanyCurrency,
-
-        public readonly int     $positionNumber,
+        public readonly int $positionNumber,
         public readonly ?string $itemType,
         public readonly ?string $taxId,
-        public readonly bool    $addPageBreakBefore,
-
-        public readonly bool    $manualQuantity,
-        public readonly bool    $manualUnitPrice,
-        public readonly bool    $manualUnitCost,
-
-        public readonly array   $commissionSalesPartners,
-        public readonly array   $reductionAdditionItems,
-        public readonly array   $customAttributes,
-    ) {}
+        public readonly bool $addPageBreakBefore,
+        public readonly bool $manualQuantity,
+        public readonly bool $manualUnitPrice,
+        public readonly bool $manualUnitCost,
+        public readonly array $commissionSalesPartners,
+        public readonly array $reductionAdditionItems,
+        public readonly array $customAttributes,
+    ) {
+    }
 
     /**
      * Create a RecurringInvoiceItemDTO from a raw weclapp API response array.
@@ -99,12 +94,10 @@ final class RecurringInvoiceItemDTO extends AbstractDTO
             version:                      self::str($data, 'version'),
             createdDate:                  self::int($data, 'createdDate'),
             lastModifiedDate:             self::int($data, 'lastModifiedDate'),
-
             articleId:                    self::strOrNull($data, 'articleId'),
             title:                        self::strOrNull($data, 'title'),
             description:                  self::strOrNull($data, 'description'),
             descriptionFixed:             self::bool($data, 'descriptionFixed'),
-
             quantity:                     self::strOrNull($data, 'quantity'),
             unitId:                       self::strOrNull($data, 'unitId'),
             unitPrice:                    self::strOrNull($data, 'unitPrice'),
@@ -112,21 +105,17 @@ final class RecurringInvoiceItemDTO extends AbstractDTO
             unitCost:                     self::strOrNull($data, 'unitCost'),
             unitCostInCompanyCurrency:    self::strOrNull($data, 'unitCostInCompanyCurrency'),
             discountPercentage:           self::strOrNull($data, 'discountPercentage'),
-
             grossAmount:                  self::strOrNull($data, 'grossAmount'),
             grossAmountInCompanyCurrency: self::strOrNull($data, 'grossAmountInCompanyCurrency'),
             netAmount:                    self::strOrNull($data, 'netAmount'),
             netAmountInCompanyCurrency:   self::strOrNull($data, 'netAmountInCompanyCurrency'),
-
             positionNumber:               self::int($data, 'positionNumber'),
             itemType:                     self::strOrNull($data, 'itemType'),
             taxId:                        self::strOrNull($data, 'taxId'),
             addPageBreakBefore:           self::bool($data, 'addPageBreakBefore'),
-
             manualQuantity:               self::bool($data, 'manualQuantity'),
             manualUnitPrice:              self::bool($data, 'manualUnitPrice'),
             manualUnitCost:               self::bool($data, 'manualUnitCost'),
-
             commissionSalesPartners:      array_map(
                 static fn (array $item) => CommissionSalesPartnerDTO::fromArray($item),
                 self::arr($data, 'commissionSalesPartners'),

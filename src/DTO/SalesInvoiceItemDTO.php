@@ -70,17 +70,15 @@ final class SalesInvoiceItemDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Article reference
         public readonly ?string $articleId,
         public readonly ?string $title,
         public readonly ?string $description,
-        public readonly bool    $descriptionFixed,
-
+        public readonly bool $descriptionFixed,
         // Quantities & pricing
         public readonly ?string $quantity,
         public readonly ?string $unitId,
@@ -89,7 +87,6 @@ final class SalesInvoiceItemDTO extends AbstractDTO
         public readonly ?string $unitCost,
         public readonly ?string $unitCostInCompanyCurrency,
         public readonly ?string $discountPercentage,
-
         // Computed amounts (readOnly)
         public readonly ?string $grossAmount,
         public readonly ?string $grossAmountInCompanyCurrency,
@@ -98,44 +95,39 @@ final class SalesInvoiceItemDTO extends AbstractDTO
         public readonly ?string $netAmountForStatistics,
         public readonly ?string $netAmountForStatisticsInCompanyCurrency,
         public readonly ?string $recommendedRetailPrice,
-
         // Item classification
-        public readonly int     $positionNumber,
+        public readonly int $positionNumber,
         public readonly ?string $itemType,
         public readonly ?string $note,
         public readonly ?string $groupName,
         public readonly ?string $parentItemId,
-        public readonly bool    $addPageBreakBefore,
-
+        public readonly bool $addPageBreakBefore,
         // Accounting
         public readonly ?string $taxId,
         public readonly ?string $accountId,
         public readonly ?string $costTypeId,
         public readonly ?string $cost2CostCenterId,
-
         // Credit note linkage
         public readonly ?string $creditedInvoiceItemId,
         public readonly ?string $contractItemId,
-
         // Manual override flags
-        public readonly bool    $manualQuantity,
-        public readonly bool    $manualUnitPrice,
-        public readonly bool    $manualUnitCost,
-
+        public readonly bool $manualQuantity,
+        public readonly bool $manualUnitPrice,
+        public readonly bool $manualUnitCost,
         // Dates
-        public readonly ?int    $servicePeriodFrom,
-        public readonly ?int    $servicePeriodTo,
-        public readonly ?int    $deliveryDate,
-        public readonly ?int    $shippingDate,
-
+        public readonly ?int $servicePeriodFrom,
+        public readonly ?int $servicePeriodTo,
+        public readonly ?int $deliveryDate,
+        public readonly ?int $shippingDate,
         // Nested typed arrays
-        public readonly array   $commissionSalesPartners,
-        public readonly array   $costCenterItems,
-        public readonly array   $reductionAdditionItems,
-        public readonly array   $salesInvoiceItemRelationships,
-        public readonly array   $serialNumbers,
-        public readonly array   $customAttributes,
-    ) {}
+        public readonly array $commissionSalesPartners,
+        public readonly array $costCenterItems,
+        public readonly array $reductionAdditionItems,
+        public readonly array $salesInvoiceItemRelationships,
+        public readonly array $serialNumbers,
+        public readonly array $customAttributes,
+    ) {
+    }
 
     /**
      * Create a SalesInvoiceItemDTO from a raw weclapp API response array.
@@ -149,12 +141,10 @@ final class SalesInvoiceItemDTO extends AbstractDTO
             version:                                 self::str($data, 'version'),
             createdDate:                             self::int($data, 'createdDate'),
             lastModifiedDate:                        self::int($data, 'lastModifiedDate'),
-
             articleId:                               self::strOrNull($data, 'articleId'),
             title:                                   self::strOrNull($data, 'title'),
             description:                             self::strOrNull($data, 'description'),
             descriptionFixed:                        self::bool($data, 'descriptionFixed'),
-
             quantity:                                self::strOrNull($data, 'quantity'),
             unitId:                                  self::strOrNull($data, 'unitId'),
             unitPrice:                               self::strOrNull($data, 'unitPrice'),
@@ -162,7 +152,6 @@ final class SalesInvoiceItemDTO extends AbstractDTO
             unitCost:                                self::strOrNull($data, 'unitCost'),
             unitCostInCompanyCurrency:               self::strOrNull($data, 'unitCostInCompanyCurrency'),
             discountPercentage:                      self::strOrNull($data, 'discountPercentage'),
-
             grossAmount:                             self::strOrNull($data, 'grossAmount'),
             grossAmountInCompanyCurrency:            self::strOrNull($data, 'grossAmountInCompanyCurrency'),
             netAmount:                               self::strOrNull($data, 'netAmount'),
@@ -170,31 +159,25 @@ final class SalesInvoiceItemDTO extends AbstractDTO
             netAmountForStatistics:                  self::strOrNull($data, 'netAmountForStatistics'),
             netAmountForStatisticsInCompanyCurrency: self::strOrNull($data, 'netAmountForStatisticsInCompanyCurrency'),
             recommendedRetailPrice:                  self::strOrNull($data, 'recommendedRetailPrice'),
-
             positionNumber:                          self::int($data, 'positionNumber'),
             itemType:                                self::strOrNull($data, 'itemType'),
             note:                                    self::strOrNull($data, 'note'),
             groupName:                               self::strOrNull($data, 'groupName'),
             parentItemId:                            self::strOrNull($data, 'parentItemId'),
             addPageBreakBefore:                      self::bool($data, 'addPageBreakBefore'),
-
             taxId:                                   self::strOrNull($data, 'taxId'),
             accountId:                               self::strOrNull($data, 'accountId'),
             costTypeId:                              self::strOrNull($data, 'costTypeId'),
             cost2CostCenterId:                       self::strOrNull($data, 'cost2CostCenterId'),
-
             creditedInvoiceItemId:                   self::strOrNull($data, 'creditedInvoiceItemId'),
             contractItemId:                          self::strOrNull($data, 'contractItemId'),
-
             manualQuantity:                          self::bool($data, 'manualQuantity'),
             manualUnitPrice:                         self::bool($data, 'manualUnitPrice'),
             manualUnitCost:                          self::bool($data, 'manualUnitCost'),
-
             servicePeriodFrom:                       self::intOrNull($data, 'servicePeriodFrom'),
             servicePeriodTo:                         self::intOrNull($data, 'servicePeriodTo'),
             deliveryDate:                            self::intOrNull($data, 'deliveryDate'),
             shippingDate:                            self::intOrNull($data, 'shippingDate'),
-
             commissionSalesPartners:                 array_map(
                 static fn(array $item) => CommissionSalesPartnerDTO::fromArray($item),
                 self::arr($data, 'commissionSalesPartners'),

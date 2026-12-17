@@ -32,7 +32,7 @@ class TicketResourceIntegrationTest extends IntegrationTestCase
         } catch (WeclappApiException $e) {
             if (str_contains($e->getMessage(), 'HTTP 403')) {
                 $this->markTestSkipped(
-                    'ticket endpoint returned HTTP 403 — API token lacks permission. ' .
+                    'ticket endpoint returned HTTP 403, API token lacks permission. ' .
                     'Grant the "Tickets" read right in weclapp → Settings → Users.',
                 );
             }

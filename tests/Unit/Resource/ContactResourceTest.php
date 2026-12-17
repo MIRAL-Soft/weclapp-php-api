@@ -33,7 +33,7 @@ class ContactResourceTest extends TestCase
 
     /** Minimal valid contact payload matching the ContactDTO constructor. */
     private function contactPayload(
-        string $id           = 'contact-1',
+        string $id = 'contact-1',
         string $parentPartyId = 'org-42',
     ): array {
         return [

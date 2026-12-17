@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Downloads the current weclapp OpenAPI v2 specification for the configured
  * tenant and writes it to openapi_v2.json in the repository root.
@@ -22,9 +20,11 @@ declare(strict_types=1);
  *     licence. The public weclapp documentation spec is broader, but there is
  *     no stable public download URL for it.
  *   - Some live endpoints (e.g. /recurringInvoice) are missing from the spec
- *     entirely — the spec is a reference, not the complete truth. Verify
+ *     entirely: the spec is a reference, not the complete truth. Verify
  *     critical behaviour against the live API.
  */
+
+declare(strict_types=1);
 
 $root = dirname(__DIR__);
 
@@ -83,7 +83,7 @@ if ($code !== 200 || !is_string($body)) {
 // --- Validate before overwriting ----------------------------------------------
 $spec = json_decode($body, true);
 if (!is_array($spec) || empty($spec['paths']) || empty($spec['components']['schemas'])) {
-    fwrite(STDERR, "ERROR: response is not a valid OpenAPI document — keeping the existing file.\n");
+    fwrite(STDERR, "ERROR: response is not a valid OpenAPI document, keeping the existing file.\n");
     exit(1);
 }
 
@@ -93,7 +93,7 @@ $old    = is_file($target) ? json_decode((string) file_get_contents($target), tr
 file_put_contents($target, $body);
 
 printf(
-    "OK: openapi_v2.json updated — %d paths, %d schemas (previously: %s paths, %s schemas).\n",
+    "OK: openapi_v2.json updated, %d paths, %d schemas (previously: %s paths, %s schemas).\n",
     count($spec['paths']),
     count($spec['components']['schemas']),
     is_array($old) ? (string) count($old['paths'] ?? []) : '–',

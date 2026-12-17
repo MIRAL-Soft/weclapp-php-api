@@ -130,7 +130,7 @@ class DryRunTest extends TestCase
     }
 
     // -------------------------------------------------------------------------
-    // POST (create) — query parameter
+    // POST (create): query parameter
     // -------------------------------------------------------------------------
 
     public function test_create_dry_run_appends_dryrun_param_to_url(): void
@@ -185,9 +185,9 @@ class DryRunTest extends TestCase
         $order = $client->salesOrders()->withDryRun()->create(['customerId' => 'cust-1']);
 
         self::assertInstanceOf(SalesOrderDTO::class, $order);
-        // DTOs use '' (empty string) as default for missing string fields — see AbstractDTO::str()
-        self::assertSame('', $order->id, 'id must be empty — not returned by dry-run.');
-        self::assertSame('', $order->version, 'version must be empty — not returned by dry-run.');
+        // DTOs use '' (empty string) as default for missing string fields: see AbstractDTO::str()
+        self::assertSame('', $order->id, 'id must be empty, not returned by dry-run.');
+        self::assertSame('', $order->version, 'version must be empty, not returned by dry-run.');
         self::assertSame('SO-99999', $order->orderNumber);
         self::assertSame('ORDER_ENTRY_IN_PROGRESS', $order->status);
     }
@@ -211,7 +211,7 @@ class DryRunTest extends TestCase
     }
 
     // -------------------------------------------------------------------------
-    // PUT (update) — query parameter
+    // PUT (update): query parameter
     // -------------------------------------------------------------------------
 
     public function test_update_dry_run_appends_dryrun_param_to_url(): void
@@ -263,13 +263,13 @@ class DryRunTest extends TestCase
         $customer = $client->customers()->withDryRun()->update('cust-1', ['company' => 'Dry-Run GmbH']);
 
         self::assertInstanceOf(CustomerDTO::class, $customer);
-        // DTOs use '' as default for missing string fields — see AbstractDTO::str()
-        self::assertSame('', $customer->id, 'id must be empty — not returned by dry-run.');
+        // DTOs use '' as default for missing string fields: see AbstractDTO::str()
+        self::assertSame('', $customer->id, 'id must be empty, not returned by dry-run.');
         self::assertSame('Dry-Run GmbH', $customer->company);
     }
 
     // -------------------------------------------------------------------------
-    // DELETE — query parameter
+    // DELETE: query parameter
     // -------------------------------------------------------------------------
 
     public function test_delete_dry_run_appends_dryrun_param_to_url(): void

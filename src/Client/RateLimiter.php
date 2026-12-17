@@ -40,9 +40,10 @@ final class RateLimiter
      *                          If the API returns a Retry-After header, that value is used instead.
      */
     public function __construct(
-        private readonly int $maxRetries  = 3,
+        private readonly int $maxRetries = 3,
         private readonly int $baseDelayMs = 1000,
-    ) {}
+    ) {
+    }
 
     /**
      * Execute the given callable, retrying automatically on HTTP 429 or 5xx errors.

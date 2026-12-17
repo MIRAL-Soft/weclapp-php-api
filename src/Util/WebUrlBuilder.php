@@ -9,7 +9,7 @@ use InvalidArgumentException;
 /**
  * Builds canonical browser (web UI) deep-link URLs for weclapp entities.
  *
- * This is a pure URL-building helper — it makes no HTTP calls and adds no
+ * This is a pure URL-building helper: it makes no HTTP calls and adds no
  * authentication parameters. The produced links open the entity's detail page
  * in the weclapp web UI (useful for cross-linking from external systems).
  *
@@ -27,7 +27,7 @@ use InvalidArgumentException;
  * The entity → path-segment mapping is intentionally an explicit allow-list:
  * weclapp's UI segments are kebab-cased (`salesOrder` → `sales-order`) but only
  * the entries verified here are offered. Add new entries as they are confirmed
- * against the real UI — never guess a segment.
+ * against the real UI. Never guess a segment.
  *
  * @see \miralsoft\weclapp\api\Config\WeclappConfig::getWebBaseUrl()
  */

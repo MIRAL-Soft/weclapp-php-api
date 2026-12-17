@@ -23,11 +23,11 @@ namespace miralsoft\weclapp\api\Exception;
 final class OptimisticLockException extends WeclappApiException
 {
     public function __construct(
-        string    $message     = 'Optimistic lock conflict: the record was modified by another process.',
-        int       $statusCode  = 409,
-        string    $requestUrl  = '',
-        string    $responseBody = '',
-        ?\Throwable $previous  = null,
+        string $message = 'Optimistic lock conflict: the record was modified by another process.',
+        int $statusCode = 409,
+        string $requestUrl = '',
+        string $responseBody = '',
+        ?\Throwable $previous = null,
     ) {
         parent::__construct($message, $statusCode, $requestUrl, $responseBody, $previous);
     }

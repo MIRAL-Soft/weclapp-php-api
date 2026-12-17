@@ -25,26 +25,26 @@ use miralsoft\weclapp\api\Exception\WeclappApiException;
  * check WebhookDTO::isActive() and WebhookDTO::$errorMessage for status.
  *
  * ============================================================================
- * WEBHOOK API RESEARCH — verified 2026-05-04
+ * WEBHOOK API RESEARCH: verified 2026-05-04
  * ============================================================================
  *
  * Endpoint:  /api/v2/webhook
  * HTTP methods:
- *   GET    /api/v2/webhook              — list all subscriptions (paginated)
- *   GET    /api/v2/webhook/count        — count subscriptions
- *   GET    /api/v2/webhook/id/{id}      — find one by UUID
- *   POST   /api/v2/webhook              — create a new subscription
- *   PUT    /api/v2/webhook/id/{id}      — update an existing subscription
- *   DELETE /api/v2/webhook/id/{id}      — permanently delete a subscription
+ *   GET    /api/v2/webhook: list all subscriptions (paginated)
+ *   GET    /api/v2/webhook/count: count subscriptions
+ *   GET    /api/v2/webhook/id/{id}: find one by UUID
+ *   POST   /api/v2/webhook: create a new subscription
+ *   PUT    /api/v2/webhook/id/{id}: update an existing subscription
+ *   DELETE /api/v2/webhook/id/{id}: permanently delete a subscription
  *
  * Schema (12 fields, user-confirmed on 2026-05-04):
- *   id, version, createdDate, lastModifiedDate — standard identity fields (readOnly)
- *   atCreate, atUpdate, atDelete              — boolean event flags (writable)
- *   deactivatedDate                           — epoch ms timestamp; null = active (writable)
- *   entityName                                — string, max 255 (writable)
- *   errorMessage                              — string, max 255; last delivery error (readOnly)
- *   requestMethod                             — enum: "GET" | "POST" (writable)
- *   url                                       — string, max 1000 (writable)
+ *   id, version, createdDate, lastModifiedDate: standard identity fields (readOnly)
+ *   atCreate, atUpdate, atDelete: boolean event flags (writable)
+ *   deactivatedDate: epoch ms timestamp; null = active (writable)
+ *   entityName: string, max 255 (writable)
+ *   errorMessage: string, max 255; last delivery error (readOnly)
+ *   requestMethod: enum: "GET" | "POST" (writable)
+ *   url: string, max 1000 (writable)
  *
  * ⚠️  PUT full-payload requirement (verified 2026-05-04):
  *   The webhook PUT endpoint requires ALL fields including the normally read-only
@@ -58,7 +58,7 @@ use miralsoft\weclapp\api\Exception\WeclappApiException;
  *   117 values confirmed from the weclapp admin UI on 2026-05-04.
  *   See WebhookEntityName enum for the complete list with categories and @beta tags.
  *   Notable findings:
- *     - `customer`, `contact` and `party` are DISTINCT entityNames — all three exist.
+ *     - `customer`, `contact` and `party` are DISTINCT entityNames: all three exist.
  *     - There is NO `salesOrderItem` entityName. Order item changes are delivered as
  *       `salesOrder` update events containing the full updated order with all items.
  *     - `webhook` itself is a valid entityName (meta-subscriptions).
@@ -70,27 +70,27 @@ use miralsoft\weclapp\api\Exception\WeclappApiException;
  *   (< 50 per tenant) so one extra GET request per operation is acceptable.
  *
  * Incoming webhook payload (CONFIRMED by logging a live delivery, 2026-06-11):
- *   weclapp POSTs exactly this JSON body — no additional fields:
+ *   weclapp POSTs exactly this JSON body, no additional fields:
  *     {"entityId":"975300","entityName":"contact","type":"UPDATE"}
- *     - entityId   (string) — ID of the affected entity
- *     - entityName (string) — same value as the subscription's entityName
- *     - type       (string) — "CREATE" | "UPDATE" | "DELETE" (note: the field is
+ *     - entityId   (string): ID of the affected entity
+ *     - entityName (string): same value as the subscription's entityName
+ *     - type       (string): "CREATE" | "UPDATE" | "DELETE" (note: the field is
  *                             named "type", NOT "eventType"; values are uppercase)
  *   Parse with {@see \miralsoft\weclapp\api\DTO\WebhookEventDTO::fromJson()}.
  *   Delivery headers (confirmed): User-Agent "weclapp/<n> (weclapp webhook sender)",
- *   Content-Type application/json — and nothing else relevant.
+ *   Content-Type application/json, and nothing else relevant.
  *
  * Deactivation:
  *   weclapp sets deactivatedDate automatically after repeated delivery failures.
  *   Manual deactivation via PUT with a deactivatedDate timestamp is expected to
  *   work (the field has no readOnly marker in the schema). Reactivation via PUT
- *   with deactivatedDate: null has NOT been verified against the live API — if
+ *   with deactivatedDate set to null has NOT been verified against the live API. If
  *   rejected, prompt the user to re-activate manually in the weclapp admin UI.
  *
  * Security (CONFIRMED by logging a live delivery, 2026-06-11):
  *   weclapp does NOT sign webhook requests. A real delivery carried no
  *   X-Weclapp-Signature and no other signature/HMAC header of any kind.
- *   Do not rely on weclapp webhooks as a security boundary — use them only as a
+ *   Do not rely on weclapp webhooks as a security boundary: use them only as a
  *   trigger for a subsequent authenticated data sync (re-read the entity via the
  *   API; never trust the payload content). The only available spoofing hurdle is
  *   embedding a random token in the subscribed URL and rejecting other paths.
@@ -102,7 +102,7 @@ use miralsoft\weclapp\api\Exception\WeclappApiException;
  * ============================================================================
  *
  * @example
- * // Idempotent setup — safe to call on every application start
+ * // Idempotent setup: safe to call on every application start
  * $webhook = $client->webhooks()->ensureSubscription(
  *     entityName: WebhookEntityName::SalesOrder->value,
  *     url:        'https://my-app.example.com/webhooks/weclapp',
@@ -142,10 +142,10 @@ class WebhookResource extends AbstractResource
     public function register(
         string $entityName,
         string $url,
-        bool   $atCreate       = false,
-        bool   $atUpdate       = false,
-        bool   $atDelete       = false,
-        string $requestMethod  = 'POST',
+        bool $atCreate = false,
+        bool $atUpdate = false,
+        bool $atDelete = false,
+        string $requestMethod = 'POST',
     ): WebhookDTO {
         if (!$atCreate && !$atUpdate && !$atDelete) {
             throw new InvalidArgumentException(
@@ -185,7 +185,7 @@ class WebhookResource extends AbstractResource
      *      one caller from accidentally disabling flags set by another caller.
      *
      * Note: flag merging is additive only. There is no way to turn a flag off via
-     * this method — use update() directly if you need to disable an event type.
+     * this method: use update() directly if you need to disable an event type.
      *
      * Parameter names and order are intentionally identical to register() so that
      * both methods can be called interchangeably.
@@ -205,10 +205,10 @@ class WebhookResource extends AbstractResource
     public function ensureSubscription(
         string $entityName,
         string $url,
-        bool   $atCreate       = false,
-        bool   $atUpdate       = false,
-        bool   $atDelete       = false,
-        string $requestMethod  = 'POST',
+        bool $atCreate = false,
+        bool $atUpdate = false,
+        bool $atDelete = false,
+        string $requestMethod = 'POST',
     ): WebhookDTO {
         if (trim($url) === '') {
             throw new InvalidArgumentException('The $url parameter must not be empty.');
@@ -332,7 +332,7 @@ class WebhookResource extends AbstractResource
     /**
      * Deactivate a webhook by setting its deactivatedDate to the current time.
      *
-     * This is a soft deactivation — the subscription record is preserved and can be
+     * This is a soft deactivation: the subscription record is preserved and can be
      * re-activated later. weclapp will stop delivering events for this webhook while
      * deactivatedDate is set.
      *
@@ -350,7 +350,7 @@ class WebhookResource extends AbstractResource
         $webhook = $this->find($id);
 
         if (!$webhook->isActive()) {
-            return $webhook; // already deactivated — no write needed
+            return $webhook; // already deactivated, no write needed
         }
 
         // weclapp's webhook PUT requires the full record back, including the read-only
@@ -368,7 +368,7 @@ class WebhookResource extends AbstractResource
             'atUpdate'         => $webhook->atUpdate,
             'atDelete'         => $webhook->atDelete,
             'requestMethod'    => $webhook->requestMethod,
-            // format('Uv') = epoch seconds + zero-padded milliseconds — pure
+            // format('Uv') = epoch seconds + zero-padded milliseconds: pure
             // integer arithmetic, consistent with QueryBuilder::toEpochMs()
             // (avoids float precision issues of microtime(true) * 1000).
             'deactivatedDate'  => (int) (new \DateTimeImmutable())->format('Uv'),
@@ -396,7 +396,7 @@ class WebhookResource extends AbstractResource
         $webhook = $this->find($id);
 
         if ($webhook->isActive()) {
-            return $webhook; // already active — no write needed
+            return $webhook; // already active, no write needed
         }
 
         // weclapp's webhook PUT requires the full record back, including the read-only

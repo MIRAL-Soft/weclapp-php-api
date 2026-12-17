@@ -30,7 +30,8 @@ final class EmailAddressesDTO extends AbstractDTO
         public readonly ?string $bccAddresses,
         public readonly ?string $ccAddresses,
         public readonly ?string $toAddresses,
-    ) {}
+    ) {
+    }
 
     /**
      * Create an EmailAddressesDTO from a raw weclapp API response array.

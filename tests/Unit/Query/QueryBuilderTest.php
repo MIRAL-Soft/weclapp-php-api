@@ -84,7 +84,7 @@ class QueryBuilderTest extends TestCase
 
     /**
      * Verify that createdSince() also honours sub-second precision (same code path,
-     * different field name — explicit test keeps coverage orthogonal).
+     * different field name: explicit test keeps coverage orthogonal).
      */
     public function test_created_since_with_sub_second_datetime(): void
     {

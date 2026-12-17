@@ -12,18 +12,18 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  * Resource class for weclapp Recurring Invoice operations (read-only).
  *
  * Wraps the `/api/v2/recurringInvoice` endpoint. A recurring invoice is the
- * template weclapp uses to generate sales invoices at a fixed interval — the
+ * template weclapp uses to generate sales invoices at a fixed interval: the
  * authoritative source for a managed-service contract's billing cadence and the
  * billed positions/quantities/amounts per customer.
  *
  * **Read-only by design:** the weclapp API exposes only GET/HEAD on this endpoint
  * (verified live: POST/PUT/DELETE all return HTTP 405, `Allow: GET, HEAD, OPTIONS`).
- * This resource therefore deliberately offers no create/update/delete — calling
+ * This resource therefore deliberately offers no create/update/delete: calling
  * them would always fail server-side. Inherited write methods are overridden to
  * throw a clear \LogicException instead of issuing a doomed request.
  *
  * Note: this endpoint is not described in the published OpenAPI document but is
- * fully functional on live tenants (verified against miralsoft — 389 records).
+ * fully functional on live tenants (verified against miralsoft: 389 records).
  *
  * @example List the billing interval of every recurring invoice:
  * ```php
@@ -131,7 +131,7 @@ class RecurringInvoiceResource extends AbstractResource
     // -------------------------------------------------------------------------
 
     /**
-     * @throws \LogicException Always — the recurringInvoice endpoint is read-only (HTTP 405).
+     * @throws \LogicException Always: the recurringInvoice endpoint is read-only (HTTP 405).
      *
      * @param array<string, mixed> $data
      */
@@ -144,7 +144,7 @@ class RecurringInvoiceResource extends AbstractResource
     }
 
     /**
-     * @throws \LogicException Always — the recurringInvoice endpoint is read-only (HTTP 405).
+     * @throws \LogicException Always: the recurringInvoice endpoint is read-only (HTTP 405).
      *
      * @param array<string, mixed> $data
      */
@@ -157,7 +157,7 @@ class RecurringInvoiceResource extends AbstractResource
     }
 
     /**
-     * @throws \LogicException Always — the recurringInvoice endpoint is read-only (HTTP 405).
+     * @throws \LogicException Always: the recurringInvoice endpoint is read-only (HTTP 405).
      */
     public function delete(string $id): void
     {

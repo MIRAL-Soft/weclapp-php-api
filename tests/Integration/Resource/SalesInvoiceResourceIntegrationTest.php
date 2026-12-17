@@ -12,7 +12,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
 /**
  * Live integration tests for SalesInvoiceResource.
  *
- * All tests are read-only — no data is created or modified.
+ * All tests are read-only: no data is created or modified.
  */
 class SalesInvoiceResourceIntegrationTest extends IntegrationTestCase
 {
@@ -60,7 +60,7 @@ class SalesInvoiceResourceIntegrationTest extends IntegrationTestCase
 
             self::assertNotNull(
                 $status,
-                "Unknown status '{$invoice->status}' on invoice {$invoice->invoiceNumber} — " .
+                "Unknown status '{$invoice->status}' on invoice {$invoice->invoiceNumber}, " .
                 'update SalesInvoiceStatus enum if weclapp added a new value.',
             );
         }
@@ -86,7 +86,7 @@ class SalesInvoiceResourceIntegrationTest extends IntegrationTestCase
     public function test_count_returns_positive_integer(): void
     {
         // count() calls /salesInvoice/count and returns the real total.
-        // list().total is NOT the global count — weclapp list responses do not
+        // list().total is NOT the global count: weclapp list responses do not
         // include a recordCount field, so total falls back to items-on-page.
         $count = $this->client()->salesInvoices()->count();
 
@@ -113,7 +113,7 @@ class SalesInvoiceResourceIntegrationTest extends IntegrationTestCase
 
     public function test_find_credit_notes_returns_sales_invoice_dtos(): void
     {
-        // findCreditNotes() fetches ALL credit notes — returns an empty array on tenants
+        // findCreditNotes() fetches ALL credit notes: returns an empty array on tenants
         // without any, so there is no skip here: the method must not throw regardless.
         $creditNotes = $this->client()->salesInvoices()->findCreditNotes();
 
@@ -140,7 +140,7 @@ class SalesInvoiceResourceIntegrationTest extends IntegrationTestCase
             $this->markTestSkipped('No sales invoices in this tenant.');
         }
 
-        // Try each of the first few invoices — some may have no partyId or name,
+        // Try each of the first few invoices: some may have no partyId or name,
         // but at least one should resolve to a non-empty display name.
         $resolved = false;
         foreach ($result->items as $invoice) {

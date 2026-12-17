@@ -33,19 +33,20 @@ final class PartyHabitualExporterLetterOfIntentDTO extends AbstractDTO
      * @param string|null  $type                            Type of habitual exporter letter (enum: partyHabitualExporterLetterOfIntentType).
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-        public readonly bool    $automaticallySuggestInInvoice,
-        public readonly ?int    $date,
-        public readonly bool    $fromSupplier,
-        public readonly array   $invoices,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
+        public readonly bool $automaticallySuggestInInvoice,
+        public readonly ?int $date,
+        public readonly bool $fromSupplier,
+        public readonly array $invoices,
         public readonly ?string $numberDeclarer,
         public readonly ?string $numberSupplier,
         public readonly ?string $totalAmount,
         public readonly ?string $type,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a PartyHabitualExporterLetterOfIntentDTO from a raw weclapp API response array.

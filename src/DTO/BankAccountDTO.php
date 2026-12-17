@@ -49,15 +49,15 @@ final class BankAccountDTO extends AbstractDTO
      * @param string|null  $swiftBic                                    SWIFT / BIC code.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $accountHolder,
         public readonly ?string $accountId,
         public readonly ?string $accountNumber,
-        public readonly bool    $active,
-        public readonly bool    $autoSync,
+        public readonly bool $active,
+        public readonly bool $autoSync,
         public readonly ?string $automaticProcessing,
         public readonly ?string $balance,
         public readonly ?string $bankCode,
@@ -69,16 +69,17 @@ final class BankAccountDTO extends AbstractDTO
         public readonly ?string $creditLine,
         public readonly ?string $currencyId,
         public readonly ?string $differentSepaCreditorIdentifier,
-        public readonly bool    $enabledForElectronicPaymentTransactions,
+        public readonly bool $enabledForElectronicPaymentTransactions,
         public readonly ?string $iban,
         public readonly ?string $incidentalCostsOfMonetaryTrafficAccountId,
         public readonly ?string $incidentalCostsOfMonetaryTrafficTaxId,
-        public readonly ?int    $lastDownload,
-        public readonly bool    $primary,
+        public readonly ?int $lastDownload,
+        public readonly bool $primary,
         public readonly ?string $qrIban,
         public readonly ?string $qrIdentifier,
         public readonly ?string $swiftBic,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a BankAccountDTO from a raw weclapp API response array.

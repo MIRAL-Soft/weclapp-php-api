@@ -17,7 +17,7 @@ use PHPUnit\Framework\TestCase;
  * WeclappClient from WECLAPP_TENANT + WECLAPP_TOKEN environment variables.
  *
  * All tests in subclasses are skipped automatically when credentials are
- * missing — no failures, no network calls.
+ * missing: no failures, no network calls.
  *
  * Run integration tests explicitly:
  *   php vendor/bin/phpunit --testsuite Integration
@@ -90,7 +90,7 @@ abstract class IntegrationTestCase extends TestCase
      * null when WECLAPP_TEST_CUSTOMER_NUMBER is not set or the customer is not found.
      *
      * The customer is looked up once per PHPUnit process via findByCustomerNumber()
-     * and the result is cached. Use this instead of hardcoding IDs — customer
+     * and the result is cached. Use this instead of hardcoding IDs: customer
      * numbers are stable, visible in the weclapp UI and survive data migrations.
      *
      * Configure in tests/.env.test:
@@ -142,7 +142,7 @@ abstract class IntegrationTestCase extends TestCase
      * invoiced or cancelled) so that update dry-run tests can run against it.
      *
      * A second benefit: SalesOrderDTO.customerId gives a known-good customer ID
-     * that can be reused for SalesOrder and Quotation create dry-run tests —
+     * that can be reused for SalesOrder and Quotation create dry-run tests,
      * more reliable than picking the first customer from a list() call.
      *
      * Configure in tests/.env.test:

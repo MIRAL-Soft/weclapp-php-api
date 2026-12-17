@@ -106,124 +106,109 @@ final class SalesOrderDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string      $id,
-        public readonly string      $version,
-        public readonly int         $createdDate,
-        public readonly int         $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Core fields
-        public readonly string      $orderNumber,
-        public readonly ?string     $status,
-        public readonly ?string     $advancePaymentStatus,
-        public readonly string      $customerId,
-        public readonly int         $orderDate,
-        public readonly ?string     $description,
-        public readonly ?string     $responsibleUserId,
-        public readonly ?string     $creatorId,
-
+        public readonly string $orderNumber,
+        public readonly ?string $status,
+        public readonly ?string $advancePaymentStatus,
+        public readonly string $customerId,
+        public readonly int $orderDate,
+        public readonly ?string $description,
+        public readonly ?string $responsibleUserId,
+        public readonly ?string $creatorId,
         // Sales & commercial
-        public readonly ?string     $salesChannel,
-        public readonly ?string     $commission,
-        public readonly ?string     $commercialLanguage,
-
+        public readonly ?string $salesChannel,
+        public readonly ?string $commission,
+        public readonly ?string $commercialLanguage,
         // Currency
-        public readonly ?int        $currencyConversionDate,
-        public readonly bool        $currencyConversionLocked,
-        public readonly ?string     $currencyConversionRate,
-        public readonly ?string     $recordCurrencyId,
-
+        public readonly ?int $currencyConversionDate,
+        public readonly bool $currencyConversionLocked,
+        public readonly ?string $currencyConversionRate,
+        public readonly ?string $recordCurrencyId,
         // Amounts
-        public readonly ?string     $netAmount,
-        public readonly ?string     $grossAmount,
-        public readonly ?string     $netAmountInCompanyCurrency,
-        public readonly ?string     $grossAmountInCompanyCurrency,
-        public readonly ?string     $headerDiscount,
-        public readonly ?string     $headerSurcharge,
-        public readonly ?string     $nonStandardTaxId,
-
+        public readonly ?string $netAmount,
+        public readonly ?string $grossAmount,
+        public readonly ?string $netAmountInCompanyCurrency,
+        public readonly ?string $grossAmountInCompanyCurrency,
+        public readonly ?string $headerDiscount,
+        public readonly ?string $headerSurcharge,
+        public readonly ?string $nonStandardTaxId,
         // References
-        public readonly ?string     $quotationId,
-        public readonly ?string     $invoiceRecipientId,
-        public readonly ?string     $orderNumberAtCustomer,
-
+        public readonly ?string $quotationId,
+        public readonly ?string $invoiceRecipientId,
+        public readonly ?string $orderNumberAtCustomer,
         // Advance payment
-        public readonly ?string     $advancePaymentAmount,
-        public readonly bool        $applyShippingCostsOnlyOnce,
-
+        public readonly ?string $advancePaymentAmount,
+        public readonly bool $applyShippingCostsOnlyOnce,
         // Accounts & payment
-        public readonly ?string     $cashAccountId,
-        public readonly ?string     $paymentMethodId,
-        public readonly ?string     $termOfPaymentId,
-        public readonly ?string     $salesOrderPaymentType,
-        public readonly ?string     $sepaDirectDebitMandateId,
-
+        public readonly ?string $cashAccountId,
+        public readonly ?string $paymentMethodId,
+        public readonly ?string $termOfPaymentId,
+        public readonly ?string $salesOrderPaymentType,
+        public readonly ?string $sepaDirectDebitMandateId,
         // Shipping & logistics
-        public readonly ?string     $customerHabitualExporterLetterOfIntentId,
-        public readonly ?string     $defaultShippingCarrierId,
-        public readonly ?string     $defaultShippingReturnCarrierId,
-        public readonly ?string     $fulfillmentProviderId,
-        public readonly ?string     $shipmentMethodId,
-        public readonly ?string     $warehouseId,
-
+        public readonly ?string $customerHabitualExporterLetterOfIntentId,
+        public readonly ?string $defaultShippingCarrierId,
+        public readonly ?string $defaultShippingReturnCarrierId,
+        public readonly ?string $fulfillmentProviderId,
+        public readonly ?string $shipmentMethodId,
+        public readonly ?string $warehouseId,
         // Dates
-        public readonly ?int        $plannedDeliveryDate,
-        public readonly ?int        $plannedProjectEndDate,
-        public readonly ?int        $plannedProjectStartDate,
-        public readonly ?int        $plannedShippingDate,
-        public readonly ?int        $pricingDate,
-        public readonly ?int        $servicePeriodFrom,
-        public readonly ?int        $servicePeriodTo,
-
+        public readonly ?int $plannedDeliveryDate,
+        public readonly ?int $plannedProjectEndDate,
+        public readonly ?int $plannedProjectStartDate,
+        public readonly ?int $plannedShippingDate,
+        public readonly ?int $pricingDate,
+        public readonly ?int $servicePeriodFrom,
+        public readonly ?int $servicePeriodTo,
         // Status flags (readOnly)
-        public readonly bool        $invoiced,
-        public readonly bool        $paid,
-        public readonly bool        $shipped,
-        public readonly bool        $servicesFinished,
-
+        public readonly bool $invoiced,
+        public readonly bool $paid,
+        public readonly bool $shipped,
+        public readonly bool $servicesFinished,
         // Flags
-        public readonly bool        $onlyServices,
-        public readonly bool        $disableRecordEmailingRule,
-        public readonly bool        $factoring,
-        public readonly bool        $sentToRecipient,
-        public readonly bool        $template,
-        public readonly bool        $projectModeActive,
-        public readonly int         $shippingLabelsCount,
-
+        public readonly bool $onlyServices,
+        public readonly bool $disableRecordEmailingRule,
+        public readonly bool $factoring,
+        public readonly bool $sentToRecipient,
+        public readonly bool $template,
+        public readonly bool $projectModeActive,
+        public readonly int $shippingLabelsCount,
         // Project / record text
-        public readonly ?string     $projectGoals,
-        public readonly ?string     $recordAsn,
-        public readonly ?string     $recordComment,
-        public readonly bool        $recordCommentInheritance,
-        public readonly ?string     $recordFreeText,
-        public readonly bool        $recordFreeTextInheritance,
-        public readonly ?string     $recordOpening,
-        public readonly bool        $recordOpeningInheritance,
-        public readonly ?string     $note,
-        public readonly ?string     $dispatchCountryCode,
-
+        public readonly ?string $projectGoals,
+        public readonly ?string $recordAsn,
+        public readonly ?string $recordComment,
+        public readonly bool $recordCommentInheritance,
+        public readonly ?string $recordFreeText,
+        public readonly bool $recordFreeTextInheritance,
+        public readonly ?string $recordOpening,
+        public readonly bool $recordOpeningInheritance,
+        public readonly ?string $note,
+        public readonly ?string $dispatchCountryCode,
         // Addresses
         public readonly ?RecordAddressDTO $deliveryAddress,
         public readonly ?RecordAddressDTO $invoiceAddress,
         public readonly ?RecordAddressDTO $recordAddress,
-
         // Nested typed arrays
-        public readonly array       $orderItems,
-        public readonly array       $commissionSalesPartners,
-        public readonly array       $payments,
-        public readonly array       $shippingCostItems,
-        public readonly array       $statusHistory,
-        public readonly array       $customAttributes,
-        public readonly array       $tags,
-
+        public readonly array $orderItems,
+        public readonly array $commissionSalesPartners,
+        public readonly array $payments,
+        public readonly array $shippingCostItems,
+        public readonly array $statusHistory,
+        public readonly array $customAttributes,
+        public readonly array $tags,
         // Typed email address objects
-        public readonly ?EmailAddressesDTO  $deliveryEmailAddresses,
-        public readonly ?EmailAddressesDTO  $recordEmailAddresses,
-        public readonly ?EmailAddressesDTO  $salesInvoiceEmailAddresses,
-
+        public readonly ?EmailAddressesDTO $deliveryEmailAddresses,
+        public readonly ?EmailAddressesDTO $recordEmailAddresses,
+        public readonly ?EmailAddressesDTO $salesInvoiceEmailAddresses,
         // Typed e-commerce metadata and raw arrays
-        public readonly ?EcommerceOrderDTO  $ecommerceOrder,
-        public readonly array               $projectMembers,
-    ) {}
+        public readonly ?EcommerceOrderDTO $ecommerceOrder,
+        public readonly array $projectMembers,
+    ) {
+    }
 
     /**
      * Create a SalesOrderDTO from a raw weclapp API response array.
@@ -249,7 +234,6 @@ final class SalesOrderDTO extends AbstractDTO
             version:                                 self::str($data, 'version'),
             createdDate:                             self::int($data, 'createdDate'),
             lastModifiedDate:                        self::int($data, 'lastModifiedDate'),
-
             orderNumber:                             self::str($data, 'orderNumber'),
             status:                                  self::strOrNull($data, 'status'),
             advancePaymentStatus:                    self::strOrNull($data, 'advancePaymentStatus'),
@@ -258,16 +242,13 @@ final class SalesOrderDTO extends AbstractDTO
             description:                             self::strOrNull($data, 'description'),
             responsibleUserId:                       self::strOrNull($data, 'responsibleUserId'),
             creatorId:                               self::strOrNull($data, 'creatorId'),
-
             salesChannel:                            self::strOrNull($data, 'salesChannel'),
             commission:                              self::strOrNull($data, 'commission'),
             commercialLanguage:                      self::strOrNull($data, 'commercialLanguage'),
-
             currencyConversionDate:                  self::intOrNull($data, 'currencyConversionDate'),
             currencyConversionLocked:                self::bool($data, 'currencyConversionLocked'),
             currencyConversionRate:                  self::strOrNull($data, 'currencyConversionRate'),
             recordCurrencyId:                        self::strOrNull($data, 'recordCurrencyId'),
-
             netAmount:                               self::strOrNull($data, 'netAmount'),
             grossAmount:                             self::strOrNull($data, 'grossAmount'),
             netAmountInCompanyCurrency:              self::strOrNull($data, 'netAmountInCompanyCurrency'),
@@ -275,27 +256,22 @@ final class SalesOrderDTO extends AbstractDTO
             headerDiscount:                          self::strOrNull($data, 'headerDiscount'),
             headerSurcharge:                         self::strOrNull($data, 'headerSurcharge'),
             nonStandardTaxId:                        self::strOrNull($data, 'nonStandardTaxId'),
-
             quotationId:                             self::strOrNull($data, 'quotationId'),
             invoiceRecipientId:                      self::strOrNull($data, 'invoiceRecipientId'),
             orderNumberAtCustomer:                   self::strOrNull($data, 'orderNumberAtCustomer'),
-
             advancePaymentAmount:                    self::strOrNull($data, 'advancePaymentAmount'),
             applyShippingCostsOnlyOnce:              self::bool($data, 'applyShippingCostsOnlyOnce'),
-
             cashAccountId:                           self::strOrNull($data, 'cashAccountId'),
             paymentMethodId:                         self::strOrNull($data, 'paymentMethodId'),
             termOfPaymentId:                         self::strOrNull($data, 'termOfPaymentId'),
             salesOrderPaymentType:                   self::strOrNull($data, 'salesOrderPaymentType'),
             sepaDirectDebitMandateId:                self::strOrNull($data, 'sepaDirectDebitMandateId'),
-
             customerHabitualExporterLetterOfIntentId: self::strOrNull($data, 'customerHabitualExporterLetterOfIntentId'),
             defaultShippingCarrierId:                self::strOrNull($data, 'defaultShippingCarrierId'),
             defaultShippingReturnCarrierId:          self::strOrNull($data, 'defaultShippingReturnCarrierId'),
             fulfillmentProviderId:                   self::strOrNull($data, 'fulfillmentProviderId'),
             shipmentMethodId:                        self::strOrNull($data, 'shipmentMethodId'),
             warehouseId:                             self::strOrNull($data, 'warehouseId'),
-
             plannedDeliveryDate:                     self::intOrNull($data, 'plannedDeliveryDate'),
             plannedProjectEndDate:                   self::intOrNull($data, 'plannedProjectEndDate'),
             plannedProjectStartDate:                 self::intOrNull($data, 'plannedProjectStartDate'),
@@ -303,12 +279,10 @@ final class SalesOrderDTO extends AbstractDTO
             pricingDate:                             self::intOrNull($data, 'pricingDate'),
             servicePeriodFrom:                       self::intOrNull($data, 'servicePeriodFrom'),
             servicePeriodTo:                         self::intOrNull($data, 'servicePeriodTo'),
-
             invoiced:                                self::bool($data, 'invoiced'),
             paid:                                    self::bool($data, 'paid'),
             shipped:                                 self::bool($data, 'shipped'),
             servicesFinished:                        self::bool($data, 'servicesFinished'),
-
             onlyServices:                            self::bool($data, 'onlyServices'),
             disableRecordEmailingRule:               self::bool($data, 'disableRecordEmailingRule'),
             factoring:                               self::bool($data, 'factoring'),
@@ -316,7 +290,6 @@ final class SalesOrderDTO extends AbstractDTO
             template:                                self::bool($data, 'template'),
             projectModeActive:                       self::bool($data, 'projectModeActive'),
             shippingLabelsCount:                     self::int($data, 'shippingLabelsCount'),
-
             projectGoals:                            self::strOrNull($data, 'projectGoals'),
             recordAsn:                               self::strOrNull($data, 'recordAsn'),
             recordComment:                           self::strOrNull($data, 'recordComment'),
@@ -327,11 +300,9 @@ final class SalesOrderDTO extends AbstractDTO
             recordOpeningInheritance:                self::bool($data, 'recordOpeningInheritance'),
             note:                                    self::strOrNull($data, 'note'),
             dispatchCountryCode:                     self::strOrNull($data, 'dispatchCountryCode'),
-
             deliveryAddress:                         $deliveryAddress,
             invoiceAddress:                          $invoiceAddress,
             recordAddress:                           $recordAddress,
-
             orderItems:                              array_map(
                 static fn(array $item) => SalesOrderItemDTO::fromArray($item),
                 self::arr($data, 'orderItems'),
@@ -357,7 +328,6 @@ final class SalesOrderDTO extends AbstractDTO
                 self::arr($data, 'customAttributes'),
             ),
             tags:                                    self::arr($data, 'tags'),
-
             deliveryEmailAddresses:                  isset($data['deliveryEmailAddresses']) && is_array($data['deliveryEmailAddresses'])
                                                          ? EmailAddressesDTO::fromArray($data['deliveryEmailAddresses'])
                                                          : null,

@@ -12,7 +12,7 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
 /**
  * Resource class for weclapp Contact operations.
  *
- * Wraps the /api/v2/party endpoint (filtered to contacts — parties linked
+ * Wraps the /api/v2/party endpoint (filtered to contacts: parties linked
  * to a parent party via parentPartyId). Contacts are persons associated
  * with a customer or supplier organisation.
  *
@@ -54,7 +54,7 @@ class ContactResource extends AbstractResource
      * Loads full ContactDTO objects from weclapp customer contact stubs.
      *
      * When fetching a customer from the weclapp API, the `contacts` field contains
-     * only stub objects with a single `id` key — no other fields are populated.
+     * only stub objects with a single `id` key: no other fields are populated.
      * This method resolves each stub to a full ContactDTO by calling find() individually.
      *
      * Note: Filtering contacts via `parentPartyId-eq` does NOT work because weclapp
@@ -74,7 +74,7 @@ class ContactResource extends AbstractResource
             try {
                 $result[] = $this->find($stub['id']);
             } catch (WeclappApiException) {
-                // Stub refers to a contact that no longer exists — skip silently.
+                // Stub refers to a contact that no longer exists: skip silently.
             }
         }
         return $result;
@@ -105,7 +105,7 @@ class ContactResource extends AbstractResource
      * @deprecated This method is misleading and will be removed in a future release.
      *
      *   The filter field `customerId` on the weclapp `/api/v2/party` endpoint is
-     *   **not** the party UUID of the customer — it is an internal customer-assignment
+     *   **not** the party UUID of the customer: it is an internal customer-assignment
      *   field that is rarely populated on contact records. Passing `CustomerDTO::$id`
      *   (the party UUID) here will silently return an empty list in most tenants.
      *

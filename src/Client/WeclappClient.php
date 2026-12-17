@@ -64,7 +64,7 @@ use Psr\SimpleCache\CacheInterface;
  */
 final class WeclappClient
 {
-    private readonly HttpClient  $http;
+    private readonly HttpClient $http;
     private readonly RateLimiter $rateLimiter;
 
     /**
@@ -79,10 +79,10 @@ final class WeclappClient
      *                                     Useful for debugging API calls in development.
      */
     public function __construct(
-        WeclappConfig                  $config,
-        private readonly ?CacheInterface $cache  = null,
-        ?GuzzleClient                  $guzzle = null,
-        ?LoggerInterface               $logger = null,
+        WeclappConfig $config,
+        private readonly ?CacheInterface $cache = null,
+        ?GuzzleClient $guzzle = null,
+        ?LoggerInterface $logger = null,
     ) {
         $this->http        = new HttpClient($config, $guzzle, $logger);
         $this->rateLimiter = new RateLimiter($config->getMaxRetries());
@@ -184,7 +184,7 @@ final class WeclappClient
      * Returns the Document resource for querying, downloading and uploading attachments.
      *
      * Documents are files attached to weclapp entities (invoices, orders, customers, etc.).
-     * They are not embedded in those entities — use findByEntity() to query them.
+     * They are not embedded in those entities: use findByEntity() to query them.
      *
      * Endpoint: /api/v2/document
      *
@@ -403,7 +403,7 @@ final class WeclappClient
      * Returns the Recurring Invoice resource (read-only).
      *
      * Recurring invoices are the templates weclapp uses to generate sales invoices
-     * at a fixed interval — the authoritative source for a managed-service
+     * at a fixed interval: the authoritative source for a managed-service
      * contract's billing cadence (monthly, yearly, …) and the billed
      * positions/quantities/amounts per customer.
      *
@@ -433,7 +433,7 @@ final class WeclappClient
     /**
      * Build the canonical browser (web UI) deep link for an entity.
      *
-     * Pure URL builder — no HTTP call, no auth parameters. Produces the link
+     * Pure URL builder: no HTTP call, no auth parameters. Produces the link
      * that opens the entity's detail page in the weclapp web UI, e.g. to store
      * a clickable cross-link in an external system.
      *

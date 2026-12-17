@@ -17,7 +17,7 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  * additionally carry a timeUnitAmount (in seconds) that can be used to convert
  * tracked time to a billable quantity.
  *
- * Typical usage — populate a setup-UI dropdown with all time-based units:
+ * Typical usage, populate a setup-UI dropdown with all time-based units:
  *
  * @example
  * $timeUnits = $client->quantityUnits()->findTimeUnits();
@@ -125,7 +125,7 @@ class QuantityUnitResource extends AbstractResource
      *
      * Filters the full unit list to only include units that have a
      * timeUnitAmount set. Use this to fill a setup-UI dropdown for
-     * time-tracking sync workflows — it automatically excludes quantity
+     * time-tracking sync workflows: it automatically excludes quantity
      * units (Stück, Pauschal, Lizenz, …) that are not time-based.
      *
      * Note: Jahr/Monat are not included since weclapp does not set

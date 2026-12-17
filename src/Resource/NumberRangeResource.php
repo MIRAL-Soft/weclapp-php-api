@@ -18,7 +18,7 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  *
  * This endpoint is read-only in the API (GET only).
  *
- * Key use case — detecting proforma invoices for DATEV:
+ * Key use case, detecting proforma invoices for DATEV:
  *   Proforma invoices have no dedicated salesInvoiceType value. They are
  *   identified solely by their invoiceNumber prefix, which is tenant-specific
  *   and configurable. Use getProformaInvoicePrefix() to fetch it at runtime:
@@ -84,13 +84,13 @@ class NumberRangeResource extends AbstractResource
      * Returns the invoice number prefix configured for proforma invoices.
      *
      * Makes two sequential API calls:
-     *   1. GET /numberRange?type-eq=PROFORMA_INVOICE  — finds the range
-     *   2. GET /numberRangeValue?numberRangeId-eq={id} — reads the prefix
+     *   1. GET /numberRange?type-eq=PROFORMA_INVOICE: finds the range
+     *   2. GET /numberRangeValue?numberRangeId-eq={id}: reads the prefix
      *
      * Returns null if weclapp has no proforma number range configured,
      * or if the range has no prefix set.
      *
-     * Cache this result — the prefix rarely changes and the extra API calls
+     * Cache this result: the prefix rarely changes and the extra API calls
      * on every sync run add unnecessary latency.
      *
      * @throws WeclappApiException

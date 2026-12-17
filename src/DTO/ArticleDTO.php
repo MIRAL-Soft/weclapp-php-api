@@ -36,7 +36,7 @@ final class ArticleDTO extends AbstractDTO
      * @param string                                    $articleNumber                         Unique article / SKU number (e.g. "ART-10042").
      * @param string                                    $name                                  Short article name.
      * @param string|null                               $description                           Short HTML description.
-     * @param string|null                               $longText                              Long HTML description (API key: longText — formerly descriptionLong).
+     * @param string|null                               $longText                              Long HTML description (API key: longText, formerly descriptionLong).
      * @param string|null                               $shortDescription1                     Short description line 1.
      * @param string|null                               $shortDescription2                     Short description line 2.
      * @param string|null                               $internalNote                          Internal HTML note (not visible to customers).
@@ -48,7 +48,7 @@ final class ArticleDTO extends AbstractDTO
      * @param string|null                               $catalogCode                           Catalog code.
      *
      * @param bool                                      $active                                Whether the article is active.
-     * @param bool                                      $availableInSale                       Whether the article can be sold (API key: availableInSale — formerly sellable).
+     * @param bool                                      $availableInSale                       Whether the article can be sold (API key: availableInSale, formerly sellable).
      * @param bool                                      $productionArticle                     Whether the article is manufactured in-house.
      * @param bool                                      $serialNumberRequired                  Whether serial numbers are required.
      * @param bool                                      $batchNumberRequired                   Whether batch numbers are required.
@@ -61,7 +61,7 @@ final class ArticleDTO extends AbstractDTO
      * @param bool                                      $useSalesBillOfMaterialItemPricesForPurchase Whether sales BOM item prices are also used for purchasing.
      * @param bool                                      $useSalesBillOfMaterialSubitemCosts    Whether sub-item costs from the sales BOM are used.
      *
-     * @param string|null                               $unitId                                ID of the base unit of measure (API key: unitId — formerly unit).
+     * @param string|null                               $unitId                                ID of the base unit of measure (API key: unitId, formerly unit).
      * @param string|null                               $articleCategoryId                     ID of the assigned article category.
      * @param string|null                               $accountId                             ID of the revenue account (accounting integration).
      * @param string|null                               $accountingCodeId                      ID of the accounting code.
@@ -131,14 +131,13 @@ final class ArticleDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Core identification
-        public readonly string  $articleNumber,
-        public readonly string  $name,
+        public readonly string $articleNumber,
+        public readonly string $name,
         public readonly ?string $description,
         public readonly ?string $longText,
         public readonly ?string $shortDescription1,
@@ -150,22 +149,20 @@ final class ArticleDTO extends AbstractDTO
         public readonly ?string $barcode,
         public readonly ?string $ean,
         public readonly ?string $catalogCode,
-
         // Flags
-        public readonly bool    $active,
-        public readonly bool    $availableInSale,
-        public readonly bool    $productionArticle,
-        public readonly bool    $serialNumberRequired,
-        public readonly bool    $batchNumberRequired,
-        public readonly bool    $billOfMaterialPartDeliveryPossible,
-        public readonly bool    $showOnDeliveryNote,
-        public readonly bool    $applyCashDiscount,
-        public readonly bool    $defineIndividualTaskTemplates,
-        public readonly bool    $useAvailableForSalesChannels,
-        public readonly bool    $useSalesBillOfMaterialItemPrices,
-        public readonly bool    $useSalesBillOfMaterialItemPricesForPurchase,
-        public readonly bool    $useSalesBillOfMaterialSubitemCosts,
-
+        public readonly bool $active,
+        public readonly bool $availableInSale,
+        public readonly bool $productionArticle,
+        public readonly bool $serialNumberRequired,
+        public readonly bool $batchNumberRequired,
+        public readonly bool $billOfMaterialPartDeliveryPossible,
+        public readonly bool $showOnDeliveryNote,
+        public readonly bool $applyCashDiscount,
+        public readonly bool $defineIndividualTaskTemplates,
+        public readonly bool $useAvailableForSalesChannels,
+        public readonly bool $useSalesBillOfMaterialItemPrices,
+        public readonly bool $useSalesBillOfMaterialItemPricesForPurchase,
+        public readonly bool $useSalesBillOfMaterialSubitemCosts,
         // References
         public readonly ?string $unitId,
         public readonly ?string $articleCategoryId,
@@ -196,7 +193,6 @@ final class ArticleDTO extends AbstractDTO
         public readonly ?string $productionConfigurationRule,
         public readonly ?string $recordItemGroupName,
         public readonly ?string $producerType,
-
         // Decimal quantities / measures
         public readonly ?string $commissionRate,
         public readonly ?string $minimumStockQuantity,
@@ -209,37 +205,35 @@ final class ArticleDTO extends AbstractDTO
         public readonly ?string $articleLength,
         public readonly ?string $articleWidth,
         public readonly ?string $articleHeight,
-
         // Integer fields
-        public readonly int     $lowLevelCode,
-        public readonly int     $packagingQuantity,
-        public readonly int     $averageDeliveryTime,
-        public readonly int     $procurementLeadDays,
-        public readonly int     $safetyStockDays,
-        public readonly ?int    $plannedWorkingTimePerUnit,
-        public readonly ?int    $expirationDays,
-        public readonly ?int    $launchDate,
-        public readonly ?int    $sellFromDate,
-        public readonly ?int    $sellByDate,
-        public readonly ?int    $supportUntilDate,
-
+        public readonly int $lowLevelCode,
+        public readonly int $packagingQuantity,
+        public readonly int $averageDeliveryTime,
+        public readonly int $procurementLeadDays,
+        public readonly int $safetyStockDays,
+        public readonly ?int $plannedWorkingTimePerUnit,
+        public readonly ?int $expirationDays,
+        public readonly ?int $launchDate,
+        public readonly ?int $sellFromDate,
+        public readonly ?int $sellByDate,
+        public readonly ?int $supportUntilDate,
         // Typed nested arrays
-        public readonly array   $articleImages,
-        public readonly array   $articlePrices,
-        public readonly array   $articleCalculationPrices,
-        public readonly array   $articleAlternativeQuantities,
-        public readonly array   $customerArticleNumbers,
-        public readonly array   $quantityConversions,
-        public readonly array   $supplySources,
-        public readonly array   $productionBillOfMaterialItems,
-        public readonly array   $salesBillOfMaterialItems,
-        public readonly array   $customAttributes,
-
+        public readonly array $articleImages,
+        public readonly array $articlePrices,
+        public readonly array $articleCalculationPrices,
+        public readonly array $articleAlternativeQuantities,
+        public readonly array $customerArticleNumbers,
+        public readonly array $quantityConversions,
+        public readonly array $supplySources,
+        public readonly array $productionBillOfMaterialItems,
+        public readonly array $salesBillOfMaterialItems,
+        public readonly array $customAttributes,
         // Raw arrays
-        public readonly array   $defaultStoragePlaces,
-        public readonly array   $availableForSalesChannels,
-        public readonly array   $tags,
-    ) {}
+        public readonly array $defaultStoragePlaces,
+        public readonly array $availableForSalesChannels,
+        public readonly array $tags,
+    ) {
+    }
 
     /**
      * Create an ArticleDTO from a raw weclapp API response array.
@@ -253,7 +247,6 @@ final class ArticleDTO extends AbstractDTO
             version:          self::str($data, 'version'),
             createdDate:      self::int($data, 'createdDate'),
             lastModifiedDate: self::int($data, 'lastModifiedDate'),
-
             articleNumber:    self::str($data, 'articleNumber'),
             name:             self::str($data, 'name'),
             description:      self::strOrNull($data, 'description'),
@@ -267,7 +260,6 @@ final class ArticleDTO extends AbstractDTO
             barcode:          self::strOrNull($data, 'barcode'),
             ean:              self::strOrNull($data, 'ean'),
             catalogCode:      self::strOrNull($data, 'catalogCode'),
-
             active:                                      self::bool($data, 'active', true),
             availableInSale:                             self::bool($data, 'availableInSale', true),
             productionArticle:                           self::bool($data, 'productionArticle'),
@@ -281,7 +273,6 @@ final class ArticleDTO extends AbstractDTO
             useSalesBillOfMaterialItemPrices:            self::bool($data, 'useSalesBillOfMaterialItemPrices'),
             useSalesBillOfMaterialItemPricesForPurchase: self::bool($data, 'useSalesBillOfMaterialItemPricesForPurchase'),
             useSalesBillOfMaterialSubitemCosts:          self::bool($data, 'useSalesBillOfMaterialSubitemCosts'),
-
             unitId:                                 self::strOrNull($data, 'unitId'),
             articleCategoryId:                      self::strOrNull($data, 'articleCategoryId'),
             accountId:                              self::strOrNull($data, 'accountId'),
@@ -311,7 +302,6 @@ final class ArticleDTO extends AbstractDTO
             productionConfigurationRule:            self::strOrNull($data, 'productionConfigurationRule'),
             recordItemGroupName:                    self::strOrNull($data, 'recordItemGroupName'),
             producerType:                           self::strOrNull($data, 'producerType'),
-
             commissionRate:           self::strOrNull($data, 'commissionRate'),
             minimumStockQuantity:     self::strOrNull($data, 'minimumStockQuantity'),
             minimumPurchaseQuantity:  self::strOrNull($data, 'minimumPurchaseQuantity'),
@@ -323,7 +313,6 @@ final class ArticleDTO extends AbstractDTO
             articleLength:            self::strOrNull($data, 'articleLength'),
             articleWidth:             self::strOrNull($data, 'articleWidth'),
             articleHeight:            self::strOrNull($data, 'articleHeight'),
-
             lowLevelCode:             self::int($data, 'lowLevelCode'),
             packagingQuantity:        self::int($data, 'packagingQuantity'),
             averageDeliveryTime:      self::int($data, 'averageDeliveryTime'),
@@ -335,7 +324,6 @@ final class ArticleDTO extends AbstractDTO
             sellFromDate:             self::intOrNull($data, 'sellFromDate'),
             sellByDate:               self::intOrNull($data, 'sellByDate'),
             supportUntilDate:         self::intOrNull($data, 'supportUntilDate'),
-
             articleImages: array_map(
                 static fn(array $i) => ArticleImageDTO::fromArray($i),
                 self::arr($data, 'articleImages'),
@@ -376,7 +364,6 @@ final class ArticleDTO extends AbstractDTO
                 static fn(array $i) => CustomAttributeDTO::fromArray($i),
                 self::arr($data, 'customAttributes'),
             ),
-
             defaultStoragePlaces:      self::arr($data, 'defaultStoragePlaces'),
             availableForSalesChannels: self::arr($data, 'availableForSalesChannels'),
             tags:                      self::arr($data, 'tags'),

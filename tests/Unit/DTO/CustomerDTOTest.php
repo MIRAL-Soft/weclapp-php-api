@@ -100,7 +100,7 @@ class CustomerDTOTest extends TestCase
     public function test_get_display_name_ignores_company_field_for_person(): void
     {
         // A PERSON customer with a non-null company field (their employer).
-        // The old implementation returned the company name here — semantically wrong.
+        // The old implementation returned the company name here: semantically wrong.
         $data              = $this->sampleData();
         $data['partyType'] = 'PERSON';
         $data['company']   = 'Employer GmbH'; // employer, not the person's display name

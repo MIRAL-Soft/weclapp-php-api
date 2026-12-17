@@ -17,7 +17,7 @@ namespace miralsoft\weclapp\api\Enum;
  *
  * @example
  * if (SalesInvoiceStatus::tryFrom($invoice->status) === SalesInvoiceStatus::OpenItemCreated) {
- *     // Invoice has been posted to accounting — payment is expected
+ *     // Invoice has been posted to accounting: payment is expected
  * }
  */
 enum SalesInvoiceStatus: string

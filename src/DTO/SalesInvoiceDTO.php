@@ -112,125 +112,108 @@ final class SalesInvoiceDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string      $id,
-        public readonly string      $version,
-        public readonly int         $createdDate,
-        public readonly int         $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Core fields
-        public readonly string      $invoiceNumber,
-        public readonly string      $status,
-        public readonly string      $salesInvoiceType,
-        public readonly string      $customerId,
-        public readonly int         $invoiceDate,
-        public readonly ?int        $dueDate,
-        public readonly ?int        $bookingDate,
-        public readonly ?string     $bookingText,
-        public readonly ?string     $description,
-
+        public readonly string $invoiceNumber,
+        public readonly string $status,
+        public readonly string $salesInvoiceType,
+        public readonly string $customerId,
+        public readonly int $invoiceDate,
+        public readonly ?int $dueDate,
+        public readonly ?int $bookingDate,
+        public readonly ?string $bookingText,
+        public readonly ?string $description,
         // Payment
-        public readonly ?string     $paymentMethodId,
-        public readonly ?string     $paymentStatus,
-        public readonly bool        $paid,
-
+        public readonly ?string $paymentMethodId,
+        public readonly ?string $paymentStatus,
+        public readonly bool $paid,
         // Amounts
-        public readonly ?string     $netAmount,
-        public readonly ?string     $grossAmount,
-        public readonly ?string     $netAmountInCompanyCurrency,
-        public readonly ?string     $grossAmountInCompanyCurrency,
-        public readonly ?string     $headerDiscount,
-        public readonly ?string     $headerSurcharge,
-
+        public readonly ?string $netAmount,
+        public readonly ?string $grossAmount,
+        public readonly ?string $netAmountInCompanyCurrency,
+        public readonly ?string $grossAmountInCompanyCurrency,
+        public readonly ?string $headerDiscount,
+        public readonly ?string $headerSurcharge,
         // Currency
-        public readonly ?string     $recordCurrencyId,
-        public readonly ?string     $currencyConversionRate,
-        public readonly ?int        $currencyConversionDate,
-        public readonly bool        $currencyConversionLocked,
-        public readonly ?string     $nonStandardTaxId,
-
+        public readonly ?string $recordCurrencyId,
+        public readonly ?string $currencyConversionRate,
+        public readonly ?int $currencyConversionDate,
+        public readonly bool $currencyConversionLocked,
+        public readonly ?string $nonStandardTaxId,
         // References
-        public readonly ?string     $salesOrderId,
-        public readonly ?string     $precedingSalesInvoiceId,
-        public readonly ?string     $cancellationNumber,
-        public readonly ?int        $cancellationDate,
-        public readonly ?string     $quotationId,
-        public readonly ?string     $orderNumberAtCustomer,
-
+        public readonly ?string $salesOrderId,
+        public readonly ?string $precedingSalesInvoiceId,
+        public readonly ?string $cancellationNumber,
+        public readonly ?int $cancellationDate,
+        public readonly ?string $quotationId,
+        public readonly ?string $orderNumberAtCustomer,
         // Cancellation/commission flags
-        public readonly bool        $cancellationSlipCommissionBlock,
-        public readonly bool        $cancellationSlipCommissionSettlementDone,
-        public readonly bool        $commissionBlock,
-        public readonly bool        $commissionSettlementDone,
-
+        public readonly bool $cancellationSlipCommissionBlock,
+        public readonly bool $cancellationSlipCommissionSettlementDone,
+        public readonly bool $commissionBlock,
+        public readonly bool $commissionSettlementDone,
         // User references
-        public readonly ?string     $responsibleUserId,
-        public readonly ?string     $creatorId,
-
+        public readonly ?string $responsibleUserId,
+        public readonly ?string $creatorId,
         // Sales & commercial
-        public readonly ?string     $salesChannel,
-        public readonly ?string     $commission,
-        public readonly ?string     $commercialLanguage,
-
+        public readonly ?string $salesChannel,
+        public readonly ?string $commission,
+        public readonly ?string $commercialLanguage,
         // Cost accounting
-        public readonly ?string     $costCenterId,
-        public readonly ?string     $costTypeId,
-
+        public readonly ?string $costCenterId,
+        public readonly ?string $costTypeId,
         // Dates
-        public readonly ?int        $deliveryDate,
-        public readonly ?int        $pricingDate,
-        public readonly ?int        $servicePeriodFrom,
-        public readonly ?int        $servicePeriodTo,
-        public readonly ?int        $shippingDate,
-
+        public readonly ?int $deliveryDate,
+        public readonly ?int $pricingDate,
+        public readonly ?int $servicePeriodFrom,
+        public readonly ?int $servicePeriodTo,
+        public readonly ?int $shippingDate,
         // Dunning (readOnly)
-        public readonly ?int        $dunningBlockDateUntilDate,
-        public readonly ?string     $dunningBlockNote,
-        public readonly ?string     $dunningBlockState,
-
+        public readonly ?int $dunningBlockDateUntilDate,
+        public readonly ?string $dunningBlockNote,
+        public readonly ?string $dunningBlockState,
         // Flags
-        public readonly bool        $creditResetsOrderState,
-        public readonly bool        $directDebitFileCreated,
-        public readonly ?int        $directDebitFileLatestDate,
-        public readonly bool        $disableRecordEmailingRule,
-        public readonly bool        $factoring,
-        public readonly bool        $sentToRecipient,
-
+        public readonly bool $creditResetsOrderState,
+        public readonly bool $directDebitFileCreated,
+        public readonly ?int $directDebitFileLatestDate,
+        public readonly bool $disableRecordEmailingRule,
+        public readonly bool $factoring,
+        public readonly bool $sentToRecipient,
         // Other readOnly
-        public readonly ?string     $epcQrCodeReference,
-
+        public readonly ?string $epcQrCodeReference,
         // Logistics / dispatch
-        public readonly ?string     $customerHabitualExporterLetterOfIntentId,
-        public readonly ?string     $dispatchCountryCode,
-        public readonly ?string     $shipmentMethodId,
-        public readonly ?string     $termOfPaymentId,
-        public readonly ?string     $sepaDirectDebitMandateId,
-        public readonly ?string     $vatRegistrationNumber,
-        public readonly ?string     $collectiveInvoicePositionPrintType,
-
+        public readonly ?string $customerHabitualExporterLetterOfIntentId,
+        public readonly ?string $dispatchCountryCode,
+        public readonly ?string $shipmentMethodId,
+        public readonly ?string $termOfPaymentId,
+        public readonly ?string $sepaDirectDebitMandateId,
+        public readonly ?string $vatRegistrationNumber,
+        public readonly ?string $collectiveInvoicePositionPrintType,
         // Record text fields
-        public readonly ?string     $recordComment,
-        public readonly bool        $recordCommentInheritance,
-        public readonly ?string     $recordFreeText,
-        public readonly bool        $recordFreeTextInheritance,
-        public readonly ?string     $recordOpening,
-        public readonly bool        $recordOpeningInheritance,
-
+        public readonly ?string $recordComment,
+        public readonly bool $recordCommentInheritance,
+        public readonly ?string $recordFreeText,
+        public readonly bool $recordFreeTextInheritance,
+        public readonly ?string $recordOpening,
+        public readonly bool $recordOpeningInheritance,
         // Addresses
         public readonly ?RecordAddressDTO $deliveryAddress,
         public readonly ?RecordAddressDTO $recordAddress,
-
         // Nested typed arrays
-        public readonly array       $salesInvoiceItems,
-        public readonly array       $commissionSalesPartners,
-        public readonly array       $shippingCostItems,
-        public readonly array       $statusHistory,
-        public readonly array       $customAttributes,
-        public readonly array       $salesOrders,
-        public readonly array       $tags,
-
+        public readonly array $salesInvoiceItems,
+        public readonly array $commissionSalesPartners,
+        public readonly array $shippingCostItems,
+        public readonly array $statusHistory,
+        public readonly array $customAttributes,
+        public readonly array $salesOrders,
+        public readonly array $tags,
         // Typed email address object
         public readonly ?EmailAddressesDTO $recordEmailAddresses,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a SalesInvoiceDTO from a raw weclapp API response array.
@@ -252,7 +235,6 @@ final class SalesInvoiceDTO extends AbstractDTO
             version:                                  self::str($data, 'version'),
             createdDate:                              self::int($data, 'createdDate'),
             lastModifiedDate:                         self::int($data, 'lastModifiedDate'),
-
             invoiceNumber:                            self::str($data, 'invoiceNumber'),
             status:                                   self::str($data, 'status'),
             salesInvoiceType:                         self::str($data, 'salesInvoiceType'),
@@ -262,65 +244,52 @@ final class SalesInvoiceDTO extends AbstractDTO
             bookingDate:                              self::intOrNull($data, 'bookingDate'),
             bookingText:                              self::strOrNull($data, 'bookingText'),
             description:                              self::strOrNull($data, 'description'),
-
             paymentMethodId:                          self::strOrNull($data, 'paymentMethodId'),
             paymentStatus:                            self::strOrNull($data, 'paymentStatus'),
             paid:                                     self::bool($data, 'paid'),
-
             netAmount:                                self::strOrNull($data, 'netAmount'),
             grossAmount:                              self::strOrNull($data, 'grossAmount'),
             netAmountInCompanyCurrency:               self::strOrNull($data, 'netAmountInCompanyCurrency'),
             grossAmountInCompanyCurrency:             self::strOrNull($data, 'grossAmountInCompanyCurrency'),
             headerDiscount:                           self::strOrNull($data, 'headerDiscount'),
             headerSurcharge:                          self::strOrNull($data, 'headerSurcharge'),
-
             recordCurrencyId:                         self::strOrNull($data, 'recordCurrencyId'),
             currencyConversionRate:                   self::strOrNull($data, 'currencyConversionRate'),
             currencyConversionDate:                   self::intOrNull($data, 'currencyConversionDate'),
             currencyConversionLocked:                 self::bool($data, 'currencyConversionLocked'),
             nonStandardTaxId:                         self::strOrNull($data, 'nonStandardTaxId'),
-
             salesOrderId:                             self::strOrNull($data, 'salesOrderId'),
             precedingSalesInvoiceId:                  self::strOrNull($data, 'precedingSalesInvoiceId'),
             cancellationNumber:                       self::strOrNull($data, 'cancellationNumber'),
             cancellationDate:                         self::intOrNull($data, 'cancellationDate'),
             quotationId:                              self::strOrNull($data, 'quotationId'),
             orderNumberAtCustomer:                    self::strOrNull($data, 'orderNumberAtCustomer'),
-
             cancellationSlipCommissionBlock:          self::bool($data, 'cancellationSlipCommissionBlock'),
             cancellationSlipCommissionSettlementDone: self::bool($data, 'cancellationSlipCommissionSettlementDone'),
             commissionBlock:                          self::bool($data, 'commissionBlock'),
             commissionSettlementDone:                 self::bool($data, 'commissionSettlementDone'),
-
             responsibleUserId:                        self::strOrNull($data, 'responsibleUserId'),
             creatorId:                                self::strOrNull($data, 'creatorId'),
-
             salesChannel:                             self::strOrNull($data, 'salesChannel'),
             commission:                               self::strOrNull($data, 'commission'),
             commercialLanguage:                       self::strOrNull($data, 'commercialLanguage'),
-
             costCenterId:                             self::strOrNull($data, 'costCenterId'),
             costTypeId:                               self::strOrNull($data, 'costTypeId'),
-
             deliveryDate:                             self::intOrNull($data, 'deliveryDate'),
             pricingDate:                              self::intOrNull($data, 'pricingDate'),
             servicePeriodFrom:                        self::intOrNull($data, 'servicePeriodFrom'),
             servicePeriodTo:                          self::intOrNull($data, 'servicePeriodTo'),
             shippingDate:                             self::intOrNull($data, 'shippingDate'),
-
             dunningBlockDateUntilDate:                self::intOrNull($data, 'dunningBlockDateUntilDate'),
             dunningBlockNote:                         self::strOrNull($data, 'dunningBlockNote'),
             dunningBlockState:                        self::strOrNull($data, 'dunningBlockState'),
-
             creditResetsOrderState:                   self::bool($data, 'creditResetsOrderState'),
             directDebitFileCreated:                   self::bool($data, 'directDebitFileCreated'),
             directDebitFileLatestDate:                self::intOrNull($data, 'directDebitFileLatestDate'),
             disableRecordEmailingRule:                self::bool($data, 'disableRecordEmailingRule'),
             factoring:                                self::bool($data, 'factoring'),
             sentToRecipient:                          self::bool($data, 'sentToRecipient'),
-
             epcQrCodeReference:                       self::strOrNull($data, 'epcQrCodeReference'),
-
             customerHabitualExporterLetterOfIntentId: self::strOrNull($data, 'customerHabitualExporterLetterOfIntentId'),
             dispatchCountryCode:                      self::strOrNull($data, 'dispatchCountryCode'),
             shipmentMethodId:                         self::strOrNull($data, 'shipmentMethodId'),
@@ -328,17 +297,14 @@ final class SalesInvoiceDTO extends AbstractDTO
             sepaDirectDebitMandateId:                 self::strOrNull($data, 'sepaDirectDebitMandateId'),
             vatRegistrationNumber:                    self::strOrNull($data, 'vatRegistrationNumber'),
             collectiveInvoicePositionPrintType:       self::strOrNull($data, 'collectiveInvoicePositionPrintType'),
-
             recordComment:                            self::strOrNull($data, 'recordComment'),
             recordCommentInheritance:                 self::bool($data, 'recordCommentInheritance'),
             recordFreeText:                           self::strOrNull($data, 'recordFreeText'),
             recordFreeTextInheritance:                self::bool($data, 'recordFreeTextInheritance'),
             recordOpening:                            self::strOrNull($data, 'recordOpening'),
             recordOpeningInheritance:                 self::bool($data, 'recordOpeningInheritance'),
-
             deliveryAddress:                          $deliveryAddress,
             recordAddress:                            $recordAddress,
-
             salesInvoiceItems:                        array_map(
                 static fn(array $item) => SalesInvoiceItemDTO::fromArray($item),
                 self::arr($data, 'salesInvoiceItems'),
@@ -361,7 +327,6 @@ final class SalesInvoiceDTO extends AbstractDTO
             ),
             salesOrders:                              self::arr($data, 'salesOrders'),
             tags:                                     self::arr($data, 'tags'),
-
             recordEmailAddresses:                     isset($data['recordEmailAddresses']) && is_array($data['recordEmailAddresses'])
                                                           ? EmailAddressesDTO::fromArray($data['recordEmailAddresses'])
                                                           : null,
@@ -442,5 +407,4 @@ final class SalesInvoiceDTO extends AbstractDTO
     {
         return $this->salesInvoiceType === 'CREDIT_NOTE';
     }
-
 }

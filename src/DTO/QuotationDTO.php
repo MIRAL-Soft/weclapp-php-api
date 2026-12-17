@@ -97,111 +97,97 @@ final class QuotationDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string      $id,
-        public readonly string      $version,
-        public readonly int         $createdDate,
-        public readonly int         $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Core fields
-        public readonly string      $quotationNumber,
-        public readonly ?string     $status,
-        public readonly string      $customerId,
-        public readonly int         $quotationDate,
-        public readonly ?string     $description,
-        public readonly ?string     $responsibleUserId,
-        public readonly ?string     $creatorId,
-
+        public readonly string $quotationNumber,
+        public readonly ?string $status,
+        public readonly string $customerId,
+        public readonly int $quotationDate,
+        public readonly ?string $description,
+        public readonly ?string $responsibleUserId,
+        public readonly ?string $creatorId,
         // Versioning
-        public readonly bool        $activeVersion,
-        public readonly int         $quotationVersion,
-        public readonly ?string     $quotationType,
-
+        public readonly bool $activeVersion,
+        public readonly int $quotationVersion,
+        public readonly ?string $quotationType,
         // Sales & commercial
-        public readonly ?string     $salesChannel,
-        public readonly ?string     $commission,
-        public readonly ?string     $commercialLanguage,
-
+        public readonly ?string $salesChannel,
+        public readonly ?string $commission,
+        public readonly ?string $commercialLanguage,
         // Currency
-        public readonly ?string     $currencyConversionRate,
-        public readonly ?int        $currencyConversionDate,
-        public readonly bool        $currencyConversionLocked,
-        public readonly ?string     $recordCurrencyId,
-
+        public readonly ?string $currencyConversionRate,
+        public readonly ?int $currencyConversionDate,
+        public readonly bool $currencyConversionLocked,
+        public readonly ?string $recordCurrencyId,
         // Amounts
-        public readonly ?string     $netAmount,
-        public readonly ?string     $grossAmount,
-        public readonly ?string     $netAmountInCompanyCurrency,
-        public readonly ?string     $grossAmountInCompanyCurrency,
-        public readonly ?string     $headerDiscount,
-        public readonly ?string     $headerSurcharge,
-        public readonly ?string     $nonStandardTaxId,
-
+        public readonly ?string $netAmount,
+        public readonly ?string $grossAmount,
+        public readonly ?string $netAmountInCompanyCurrency,
+        public readonly ?string $grossAmountInCompanyCurrency,
+        public readonly ?string $headerDiscount,
+        public readonly ?string $headerSurcharge,
+        public readonly ?string $nonStandardTaxId,
         // CRM linkage
-        public readonly ?string     $mergedToQuotationId,
-        public readonly ?string     $opportunityId,
-        public readonly ?string     $salesStageId,
-        public readonly int         $salesProbability,
-
+        public readonly ?string $mergedToQuotationId,
+        public readonly ?string $opportunityId,
+        public readonly ?string $salesStageId,
+        public readonly int $salesProbability,
         // Dates
-        public readonly ?int        $expectedSignatureDate,
-        public readonly ?int        $requestDate,
-        public readonly ?int        $validFrom,
-        public readonly ?int        $validTo,
-        public readonly ?int        $plannedDeliveryDate,
-        public readonly ?int        $plannedShippingDate,
-        public readonly ?int        $pricingDate,
-        public readonly ?int        $servicePeriodFrom,
-        public readonly ?int        $servicePeriodTo,
-
+        public readonly ?int $expectedSignatureDate,
+        public readonly ?int $requestDate,
+        public readonly ?int $validFrom,
+        public readonly ?int $validTo,
+        public readonly ?int $plannedDeliveryDate,
+        public readonly ?int $plannedShippingDate,
+        public readonly ?int $pricingDate,
+        public readonly ?int $servicePeriodFrom,
+        public readonly ?int $servicePeriodTo,
         // Flags
-        public readonly bool        $disableRecordEmailingRule,
-        public readonly bool        $factoring,
-        public readonly bool        $sentToRecipient,
-        public readonly bool        $template,
-
+        public readonly bool $disableRecordEmailingRule,
+        public readonly bool $factoring,
+        public readonly bool $sentToRecipient,
+        public readonly bool $template,
         // References
-        public readonly ?string     $invoiceRecipientId,
-        public readonly ?string     $defaultShippingCarrierId,
-        public readonly ?string     $paymentMethodId,
-        public readonly ?string     $shipmentMethodId,
-        public readonly ?string     $termOfPaymentId,
-        public readonly ?string     $warehouseId,
-
+        public readonly ?string $invoiceRecipientId,
+        public readonly ?string $defaultShippingCarrierId,
+        public readonly ?string $paymentMethodId,
+        public readonly ?string $shipmentMethodId,
+        public readonly ?string $termOfPaymentId,
+        public readonly ?string $warehouseId,
         // Other
-        public readonly ?string     $rejectionReason,
-        public readonly ?string     $publicLink,
-
+        public readonly ?string $rejectionReason,
+        public readonly ?string $publicLink,
         // Record text fields
-        public readonly ?string     $recordComment,
-        public readonly bool        $recordCommentInheritance,
-        public readonly ?string     $recordFreeText,
-        public readonly bool        $recordFreeTextInheritance,
-        public readonly ?string     $recordOpening,
-        public readonly bool        $recordOpeningInheritance,
-
+        public readonly ?string $recordComment,
+        public readonly bool $recordCommentInheritance,
+        public readonly ?string $recordFreeText,
+        public readonly bool $recordFreeTextInheritance,
+        public readonly ?string $recordOpening,
+        public readonly bool $recordOpeningInheritance,
         // Addresses
         public readonly ?RecordAddressDTO $deliveryAddress,
         public readonly ?RecordAddressDTO $invoiceAddress,
         public readonly ?RecordAddressDTO $recordAddress,
-
         // Dispatch
-        public readonly ?string     $dispatchCountryCode,
-
+        public readonly ?string $dispatchCountryCode,
         // Nested typed arrays
-        public readonly array       $quotationItems,
-        public readonly array       $commissionSalesPartners,
-        public readonly array       $shippingCostItems,
-        public readonly array       $statusHistory,
-        public readonly array       $customAttributes,
-        public readonly array       $salesStageHistory,
-        public readonly array       $tags,
-
+        public readonly array $quotationItems,
+        public readonly array $commissionSalesPartners,
+        public readonly array $shippingCostItems,
+        public readonly array $statusHistory,
+        public readonly array $customAttributes,
+        public readonly array $salesStageHistory,
+        public readonly array $tags,
         // Typed email address objects
         public readonly ?EmailAddressesDTO $deliveryEmailAddresses,
         public readonly ?EmailAddressesDTO $salesInvoiceEmailAddresses,
         public readonly ?EmailAddressesDTO $recordEmailAddresses,
         public readonly ?EmailAddressesDTO $salesOrderEmailAddresses,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a QuotationDTO from a raw weclapp API response array.
@@ -227,7 +213,6 @@ final class QuotationDTO extends AbstractDTO
             version:                     self::str($data, 'version'),
             createdDate:                 self::int($data, 'createdDate'),
             lastModifiedDate:            self::int($data, 'lastModifiedDate'),
-
             quotationNumber:             self::str($data, 'quotationNumber'),
             status:                      self::strOrNull($data, 'status'),
             customerId:                  self::str($data, 'customerId'),
@@ -235,20 +220,16 @@ final class QuotationDTO extends AbstractDTO
             description:                 self::strOrNull($data, 'description'),
             responsibleUserId:           self::strOrNull($data, 'responsibleUserId'),
             creatorId:                   self::strOrNull($data, 'creatorId'),
-
             activeVersion:               self::bool($data, 'activeVersion'),
             quotationVersion:            self::int($data, 'quotationVersion'),
             quotationType:               self::strOrNull($data, 'quotationType'),
-
             salesChannel:                self::strOrNull($data, 'salesChannel'),
             commission:                  self::strOrNull($data, 'commission'),
             commercialLanguage:          self::strOrNull($data, 'commercialLanguage'),
-
             currencyConversionRate:      self::strOrNull($data, 'currencyConversionRate'),
             currencyConversionDate:      self::intOrNull($data, 'currencyConversionDate'),
             currencyConversionLocked:    self::bool($data, 'currencyConversionLocked'),
             recordCurrencyId:            self::strOrNull($data, 'recordCurrencyId'),
-
             netAmount:                   self::strOrNull($data, 'netAmount'),
             grossAmount:                 self::strOrNull($data, 'grossAmount'),
             netAmountInCompanyCurrency:  self::strOrNull($data, 'netAmountInCompanyCurrency'),
@@ -256,12 +237,10 @@ final class QuotationDTO extends AbstractDTO
             headerDiscount:              self::strOrNull($data, 'headerDiscount'),
             headerSurcharge:             self::strOrNull($data, 'headerSurcharge'),
             nonStandardTaxId:            self::strOrNull($data, 'nonStandardTaxId'),
-
             mergedToQuotationId:         self::strOrNull($data, 'mergedToQuotationId'),
             opportunityId:               self::strOrNull($data, 'opportunityId'),
             salesStageId:                self::strOrNull($data, 'salesStageId'),
             salesProbability:            self::int($data, 'salesProbability'),
-
             expectedSignatureDate:       self::intOrNull($data, 'expectedSignatureDate'),
             requestDate:                 self::intOrNull($data, 'requestDate'),
             validFrom:                   self::intOrNull($data, 'validFrom'),
@@ -271,33 +250,27 @@ final class QuotationDTO extends AbstractDTO
             pricingDate:                 self::intOrNull($data, 'pricingDate'),
             servicePeriodFrom:           self::intOrNull($data, 'servicePeriodFrom'),
             servicePeriodTo:             self::intOrNull($data, 'servicePeriodTo'),
-
             disableRecordEmailingRule:   self::bool($data, 'disableRecordEmailingRule'),
             factoring:                   self::bool($data, 'factoring'),
             sentToRecipient:             self::bool($data, 'sentToRecipient'),
             template:                    self::bool($data, 'template'),
-
             invoiceRecipientId:          self::strOrNull($data, 'invoiceRecipientId'),
             defaultShippingCarrierId:    self::strOrNull($data, 'defaultShippingCarrierId'),
             paymentMethodId:             self::strOrNull($data, 'paymentMethodId'),
             shipmentMethodId:            self::strOrNull($data, 'shipmentMethodId'),
             termOfPaymentId:             self::strOrNull($data, 'termOfPaymentId'),
             warehouseId:                 self::strOrNull($data, 'warehouseId'),
-
             rejectionReason:             self::strOrNull($data, 'rejectionReason'),
             publicLink:                  self::strOrNull($data, 'publicLink'),
-
             recordComment:               self::strOrNull($data, 'recordComment'),
             recordCommentInheritance:    self::bool($data, 'recordCommentInheritance'),
             recordFreeText:              self::strOrNull($data, 'recordFreeText'),
             recordFreeTextInheritance:   self::bool($data, 'recordFreeTextInheritance'),
             recordOpening:               self::strOrNull($data, 'recordOpening'),
             recordOpeningInheritance:    self::bool($data, 'recordOpeningInheritance'),
-
             deliveryAddress:             $deliveryAddress,
             invoiceAddress:              $invoiceAddress,
             recordAddress:               $recordAddress,
-
             quotationItems:              array_map(
                 static fn(array $item) => QuotationItemDTO::fromArray($item),
                 self::arr($data, 'quotationItems'),
@@ -320,9 +293,7 @@ final class QuotationDTO extends AbstractDTO
             ),
             salesStageHistory:           self::arr($data, 'salesStageHistory'),
             tags:                        self::arr($data, 'tags'),
-
             dispatchCountryCode:         self::strOrNull($data, 'dispatchCountryCode'),
-
             deliveryEmailAddresses:      isset($data['deliveryEmailAddresses']) && is_array($data['deliveryEmailAddresses'])
                                              ? EmailAddressesDTO::fromArray($data['deliveryEmailAddresses'])
                                              : null,

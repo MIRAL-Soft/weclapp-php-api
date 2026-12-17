@@ -62,24 +62,21 @@ final class PurchaseOrderItemDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Article reference
         public readonly ?string $articleId,
         public readonly ?string $title,
         public readonly ?string $description,
-        public readonly bool    $descriptionFixed,
-
+        public readonly bool $descriptionFixed,
         // Quantities & pricing
         public readonly ?string $quantity,
         public readonly ?string $unitId,
         public readonly ?string $unitPrice,
         public readonly ?string $unitPriceInCompanyCurrency,
         public readonly ?string $discountPercentage,
-
         // Computed amounts (readOnly)
         public readonly ?string $grossAmount,
         public readonly ?string $grossAmountInCompanyCurrency,
@@ -87,42 +84,37 @@ final class PurchaseOrderItemDTO extends AbstractDTO
         public readonly ?string $netAmountInCompanyCurrency,
         public readonly ?string $netAmountForStatistics,
         public readonly ?string $netAmountForStatisticsInCompanyCurrency,
-
         // Fulfillment state (readOnly)
         public readonly ?string $invoicedQuantity,
         public readonly ?string $receivedQuantity,
-
         // Item classification
-        public readonly int     $positionNumber,
+        public readonly int $positionNumber,
         public readonly ?string $itemType,
         public readonly ?string $note,
         public readonly ?string $groupName,
         public readonly ?string $parentItemId,
-        public readonly bool    $addPageBreakBefore,
+        public readonly bool $addPageBreakBefore,
         public readonly ?string $taxId,
-
         // Manual override flags
-        public readonly bool    $manualQuantity,
-        public readonly bool    $manualUnitPrice,
-
+        public readonly bool $manualQuantity,
+        public readonly bool $manualUnitPrice,
         // Dates
-        public readonly ?int    $plannedDeliveryDate,
-        public readonly ?int    $plannedShippingDate,
-        public readonly ?int    $servicePeriodFromDate,
-        public readonly ?int    $servicePeriodToDate,
-
+        public readonly ?int $plannedDeliveryDate,
+        public readonly ?int $plannedShippingDate,
+        public readonly ?int $servicePeriodFromDate,
+        public readonly ?int $servicePeriodToDate,
         // References
         public readonly ?string $articleSupplySourceId,
         public readonly ?string $blanketPurchaseOrderId,
         public readonly ?string $blanketPurchaseOrderReleaseId,
         public readonly ?string $purchaseOrderRequestOfferItemId,
         public readonly ?string $salesOrderItemId,
-
         // Nested typed arrays
-        public readonly array   $reductionAdditionItems,
-        public readonly array   $batchSerialNumbers,
-        public readonly array   $customAttributes,
-    ) {}
+        public readonly array $reductionAdditionItems,
+        public readonly array $batchSerialNumbers,
+        public readonly array $customAttributes,
+    ) {
+    }
 
     /**
      * Create a PurchaseOrderItemDTO from a raw weclapp API response array.
@@ -136,28 +128,23 @@ final class PurchaseOrderItemDTO extends AbstractDTO
             version:                                 self::str($data, 'version'),
             createdDate:                             self::int($data, 'createdDate'),
             lastModifiedDate:                        self::int($data, 'lastModifiedDate'),
-
             articleId:                               self::strOrNull($data, 'articleId'),
             title:                                   self::strOrNull($data, 'title'),
             description:                             self::strOrNull($data, 'description'),
             descriptionFixed:                        self::bool($data, 'descriptionFixed'),
-
             quantity:                                self::strOrNull($data, 'quantity'),
             unitId:                                  self::strOrNull($data, 'unitId'),
             unitPrice:                               self::strOrNull($data, 'unitPrice'),
             unitPriceInCompanyCurrency:              self::strOrNull($data, 'unitPriceInCompanyCurrency'),
             discountPercentage:                      self::strOrNull($data, 'discountPercentage'),
-
             grossAmount:                             self::strOrNull($data, 'grossAmount'),
             grossAmountInCompanyCurrency:            self::strOrNull($data, 'grossAmountInCompanyCurrency'),
             netAmount:                               self::strOrNull($data, 'netAmount'),
             netAmountInCompanyCurrency:              self::strOrNull($data, 'netAmountInCompanyCurrency'),
             netAmountForStatistics:                  self::strOrNull($data, 'netAmountForStatistics'),
             netAmountForStatisticsInCompanyCurrency: self::strOrNull($data, 'netAmountForStatisticsInCompanyCurrency'),
-
             invoicedQuantity:                        self::strOrNull($data, 'invoicedQuantity'),
             receivedQuantity:                        self::strOrNull($data, 'receivedQuantity'),
-
             positionNumber:                          self::int($data, 'positionNumber'),
             itemType:                                self::strOrNull($data, 'itemType'),
             note:                                    self::strOrNull($data, 'note'),
@@ -165,21 +152,17 @@ final class PurchaseOrderItemDTO extends AbstractDTO
             parentItemId:                            self::strOrNull($data, 'parentItemId'),
             addPageBreakBefore:                      self::bool($data, 'addPageBreakBefore'),
             taxId:                                   self::strOrNull($data, 'taxId'),
-
             manualQuantity:                          self::bool($data, 'manualQuantity'),
             manualUnitPrice:                         self::bool($data, 'manualUnitPrice'),
-
             plannedDeliveryDate:                     self::intOrNull($data, 'plannedDeliveryDate'),
             plannedShippingDate:                     self::intOrNull($data, 'plannedShippingDate'),
             servicePeriodFromDate:                   self::intOrNull($data, 'servicePeriodFromDate'),
             servicePeriodToDate:                     self::intOrNull($data, 'servicePeriodToDate'),
-
             articleSupplySourceId:                   self::strOrNull($data, 'articleSupplySourceId'),
             blanketPurchaseOrderId:                  self::strOrNull($data, 'blanketPurchaseOrderId'),
             blanketPurchaseOrderReleaseId:           self::strOrNull($data, 'blanketPurchaseOrderReleaseId'),
             purchaseOrderRequestOfferItemId:         self::strOrNull($data, 'purchaseOrderRequestOfferItemId'),
             salesOrderItemId:                        self::strOrNull($data, 'salesOrderItemId'),
-
             reductionAdditionItems:                  array_map(
                 static fn(array $item) => ReductionAdditionItemDTO::fromArray($item),
                 self::arr($data, 'reductionAdditionItems'),

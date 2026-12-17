@@ -327,20 +327,46 @@ class CustomerResourceTest extends TestCase
             $cachedData
         );
 
-        $cache = new class($dtos) implements \Psr\SimpleCache\CacheInterface {
-            public function __construct(private readonly array $data) {}
+        $cache = new class ($dtos) implements \Psr\SimpleCache\CacheInterface {
+            public function __construct(private readonly array $data)
+            {
+            }
 
-            public function has(string $key): bool { return true; }
-            public function get(string $key, mixed $default = null): mixed { return $this->data; }
-            public function set(string $key, mixed $value, \DateInterval|int|null $ttl = null): bool { return true; }
-            public function delete(string $key): bool { return true; }
-            public function clear(): bool { return true; }
-            public function getMultiple(iterable $keys, mixed $default = null): iterable { return []; }
-            public function setMultiple(iterable $values, \DateInterval|int|null $ttl = null): bool { return true; }
-            public function deleteMultiple(iterable $keys): bool { return true; }
+            public function has(string $key): bool
+            {
+                return true;
+            }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return $this->data;
+            }
+            public function set(string $key, mixed $value, \DateInterval|int|null $ttl = null): bool
+            {
+                return true;
+            }
+            public function delete(string $key): bool
+            {
+                return true;
+            }
+            public function clear(): bool
+            {
+                return true;
+            }
+            public function getMultiple(iterable $keys, mixed $default = null): iterable
+            {
+                return [];
+            }
+            public function setMultiple(iterable $values, \DateInterval|int|null $ttl = null): bool
+            {
+                return true;
+            }
+            public function deleteMultiple(iterable $keys): bool
+            {
+                return true;
+            }
         };
 
-        // No HTTP responses queued — if it hits the network this test would fail
+        // No HTTP responses queued: if it hits the network this test would fail
         $mock   = new MockHandler([]);
         $guzzle = new GuzzleClient(['handler' => HandlerStack::create($mock), 'http_errors' => false]);
         $client = new WeclappClient(
@@ -358,20 +384,42 @@ class CustomerResourceTest extends TestCase
     public function test_list_all_stores_result_in_cache(): void
     {
         $stored = [];
-        $cache  = new class($stored) implements \Psr\SimpleCache\CacheInterface {
+        $cache  = new class ($stored) implements \Psr\SimpleCache\CacheInterface {
             public array $stored = [];
 
-            public function has(string $key): bool { return false; }
-            public function get(string $key, mixed $default = null): mixed { return $default; }
-            public function set(string $key, mixed $value, \DateInterval|int|null $ttl = null): bool {
+            public function has(string $key): bool
+            {
+                return false;
+            }
+            public function get(string $key, mixed $default = null): mixed
+            {
+                return $default;
+            }
+            public function set(string $key, mixed $value, \DateInterval|int|null $ttl = null): bool
+            {
                 $this->stored[$key] = $value;
                 return true;
             }
-            public function delete(string $key): bool { return true; }
-            public function clear(): bool { return true; }
-            public function getMultiple(iterable $keys, mixed $default = null): iterable { return []; }
-            public function setMultiple(iterable $values, \DateInterval|int|null $ttl = null): bool { return true; }
-            public function deleteMultiple(iterable $keys): bool { return true; }
+            public function delete(string $key): bool
+            {
+                return true;
+            }
+            public function clear(): bool
+            {
+                return true;
+            }
+            public function getMultiple(iterable $keys, mixed $default = null): iterable
+            {
+                return [];
+            }
+            public function setMultiple(iterable $values, \DateInterval|int|null $ttl = null): bool
+            {
+                return true;
+            }
+            public function deleteMultiple(iterable $keys): bool
+            {
+                return true;
+            }
         };
 
         $mock   = new MockHandler([

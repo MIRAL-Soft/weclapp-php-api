@@ -75,17 +75,15 @@ final class SalesOrderItemDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Article reference
         public readonly ?string $articleId,
         public readonly ?string $title,
         public readonly ?string $description,
-        public readonly bool    $descriptionFixed,
-
+        public readonly bool $descriptionFixed,
         // Quantities & pricing
         public readonly ?string $quantity,
         public readonly ?string $unitId,
@@ -94,7 +92,6 @@ final class SalesOrderItemDTO extends AbstractDTO
         public readonly ?string $unitCost,
         public readonly ?string $unitCostInCompanyCurrency,
         public readonly ?string $discountPercentage,
-
         // Computed amounts (readOnly)
         public readonly ?string $grossAmount,
         public readonly ?string $grossAmountInCompanyCurrency,
@@ -103,48 +100,43 @@ final class SalesOrderItemDTO extends AbstractDTO
         public readonly ?string $netAmountForStatistics,
         public readonly ?string $netAmountForStatisticsInCompanyCurrency,
         public readonly ?string $recommendedRetailPrice,
-
         // Fulfillment state (readOnly)
         public readonly ?string $invoicedQuantity,
         public readonly ?string $shippedQuantity,
-        public readonly bool    $shipped,
+        public readonly bool $shipped,
         public readonly ?string $returnedQuantity,
-
         // Item classification
-        public readonly int     $positionNumber,
+        public readonly int $positionNumber,
         public readonly ?string $itemType,
         public readonly ?string $invoicingType,
         public readonly ?string $note,
         public readonly ?string $groupName,
         public readonly ?string $parentItemId,
-        public readonly bool    $addPageBreakBefore,
+        public readonly bool $addPageBreakBefore,
         public readonly ?string $taxId,
-
         // Manual override flags
-        public readonly bool    $manualQuantity,
-        public readonly bool    $manualUnitPrice,
-        public readonly bool    $manualUnitCost,
-        public readonly bool    $manualPlannedWorkingTimePerUnit,
-
+        public readonly bool $manualQuantity,
+        public readonly bool $manualUnitPrice,
+        public readonly bool $manualUnitCost,
+        public readonly bool $manualPlannedWorkingTimePerUnit,
         // Dates
-        public readonly ?int    $servicePeriodFrom,
-        public readonly ?int    $servicePeriodTo,
-        public readonly ?int    $plannedDeliveryDate,
-        public readonly ?int    $plannedShippingDate,
-        public readonly ?int    $plannedWorkingTimePerUnit,
-
+        public readonly ?int $servicePeriodFrom,
+        public readonly ?int $servicePeriodTo,
+        public readonly ?int $plannedDeliveryDate,
+        public readonly ?int $plannedShippingDate,
+        public readonly ?int $plannedWorkingTimePerUnit,
         // Read-only references
         public readonly ?string $contractChargeId,
         public readonly ?string $serviceQuotaId,
-
         // Nested typed arrays
-        public readonly array   $commissionSalesPartners,
-        public readonly array   $ecommerceOrderItemIds,
-        public readonly array   $picks,
-        public readonly array   $tasks,
-        public readonly array   $reductionAdditionItems,
-        public readonly array   $customAttributes,
-    ) {}
+        public readonly array $commissionSalesPartners,
+        public readonly array $ecommerceOrderItemIds,
+        public readonly array $picks,
+        public readonly array $tasks,
+        public readonly array $reductionAdditionItems,
+        public readonly array $customAttributes,
+    ) {
+    }
 
     /**
      * Create a SalesOrderItemDTO from a raw weclapp API response array.
@@ -158,12 +150,10 @@ final class SalesOrderItemDTO extends AbstractDTO
             version:                                 self::str($data, 'version'),
             createdDate:                             self::int($data, 'createdDate'),
             lastModifiedDate:                        self::int($data, 'lastModifiedDate'),
-
             articleId:                               self::strOrNull($data, 'articleId'),
             title:                                   self::strOrNull($data, 'title'),
             description:                             self::strOrNull($data, 'description'),
             descriptionFixed:                        self::bool($data, 'descriptionFixed'),
-
             quantity:                                self::strOrNull($data, 'quantity'),
             unitId:                                  self::strOrNull($data, 'unitId'),
             unitPrice:                               self::strOrNull($data, 'unitPrice'),
@@ -171,7 +161,6 @@ final class SalesOrderItemDTO extends AbstractDTO
             unitCost:                                self::strOrNull($data, 'unitCost'),
             unitCostInCompanyCurrency:               self::strOrNull($data, 'unitCostInCompanyCurrency'),
             discountPercentage:                      self::strOrNull($data, 'discountPercentage'),
-
             grossAmount:                             self::strOrNull($data, 'grossAmount'),
             grossAmountInCompanyCurrency:            self::strOrNull($data, 'grossAmountInCompanyCurrency'),
             netAmount:                               self::strOrNull($data, 'netAmount'),
@@ -179,12 +168,10 @@ final class SalesOrderItemDTO extends AbstractDTO
             netAmountForStatistics:                  self::strOrNull($data, 'netAmountForStatistics'),
             netAmountForStatisticsInCompanyCurrency: self::strOrNull($data, 'netAmountForStatisticsInCompanyCurrency'),
             recommendedRetailPrice:                  self::strOrNull($data, 'recommendedRetailPrice'),
-
             invoicedQuantity:                        self::strOrNull($data, 'invoicedQuantity'),
             shippedQuantity:                         self::strOrNull($data, 'shippedQuantity'),
             shipped:                                 self::bool($data, 'shipped'),
             returnedQuantity:                        self::strOrNull($data, 'returnedQuantity'),
-
             positionNumber:                          self::int($data, 'positionNumber'),
             itemType:                                self::strOrNull($data, 'itemType'),
             invoicingType:                           self::strOrNull($data, 'invoicingType'),
@@ -193,21 +180,17 @@ final class SalesOrderItemDTO extends AbstractDTO
             parentItemId:                            self::strOrNull($data, 'parentItemId'),
             addPageBreakBefore:                      self::bool($data, 'addPageBreakBefore'),
             taxId:                                   self::strOrNull($data, 'taxId'),
-
             manualQuantity:                          self::bool($data, 'manualQuantity'),
             manualUnitPrice:                         self::bool($data, 'manualUnitPrice'),
             manualUnitCost:                          self::bool($data, 'manualUnitCost'),
             manualPlannedWorkingTimePerUnit:         self::bool($data, 'manualPlannedWorkingTimePerUnit'),
-
             servicePeriodFrom:                       self::intOrNull($data, 'servicePeriodFrom'),
             servicePeriodTo:                         self::intOrNull($data, 'servicePeriodTo'),
             plannedDeliveryDate:                     self::intOrNull($data, 'plannedDeliveryDate'),
             plannedShippingDate:                     self::intOrNull($data, 'plannedShippingDate'),
             plannedWorkingTimePerUnit:               self::intOrNull($data, 'plannedWorkingTimePerUnit'),
-
             contractChargeId:                        self::strOrNull($data, 'contractChargeId'),
             serviceQuotaId:                          self::strOrNull($data, 'serviceQuotaId'),
-
             commissionSalesPartners:                 array_map(
                 static fn(array $item) => CommissionSalesPartnerDTO::fromArray($item),
                 self::arr($data, 'commissionSalesPartners'),

@@ -87,20 +87,18 @@ final class ShipmentDTO extends AbstractDTO
      */
     public function __construct(
         // Identity
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         // Core
-        public readonly string  $shipmentNumber,
+        public readonly string $shipmentNumber,
         public readonly ?string $status,
         public readonly ?string $shipmentType,
         public readonly ?string $mainSalesOrderId,
         public readonly ?string $creatorId,
         public readonly ?string $responsibleUserId,
         public readonly ?string $description,
-
         // Delivery info
         public readonly ?string $additionalDeliveryInformation,
         public readonly ?string $commercialLanguage,
@@ -111,72 +109,61 @@ final class ShipmentDTO extends AbstractDTO
         public readonly ?string $dhlReceiverId,
         public readonly ?string $invoiceRecipientId,
         public readonly ?string $pickingInstructions,
-
         // Logistics references
         public readonly ?string $shipmentMethodId,
         public readonly ?string $shippingCarrierId,
         public readonly ?string $shippingReturnCarrierId,
         public readonly ?string $warehouseId,
-
         // Declared value / customs
         public readonly ?string $declaredValueAmount,
         public readonly ?string $declaredValueAmountCurrencyId,
-
         // Package tracking
         public readonly ?string $packageReferenceNumber,
         public readonly ?string $packageReturnTrackingNumber,
         public readonly ?string $packageReturnTrackingUrl,
         public readonly ?string $packageTrackingNumber,
         public readonly ?string $packageTrackingUrl,
-
         // Weight / dimensions
         public readonly ?string $packageWeight,
         public readonly ?string $totalWeight,
-        public readonly int     $packageHeight,
-        public readonly int     $packageLength,
-        public readonly int     $packageWidth,
-
+        public readonly int $packageHeight,
+        public readonly int $packageLength,
+        public readonly int $packageWidth,
         // Label counts
-        public readonly int     $shippingLabelsCount,
-        public readonly int     $shippingReturnLabelsCount,
-
+        public readonly int $shippingLabelsCount,
+        public readonly int $shippingReturnLabelsCount,
         // Record text
         public readonly ?string $recordComment,
         public readonly ?string $recordFreeText,
         public readonly ?string $recordOpening,
-
         // Recipient info (readOnly)
         public readonly ?string $recipientCustomerNumber,
         public readonly ?string $recipientPartyId,
         public readonly ?string $recipientSupplierNumber,
-
         // Flags
-        public readonly bool    $disableRecordEmailingRule,
-        public readonly bool    $picksComplete,
-        public readonly bool    $sentToRecipient,
-
+        public readonly bool $disableRecordEmailingRule,
+        public readonly bool $picksComplete,
+        public readonly bool $sentToRecipient,
         // Dates
-        public readonly ?int    $deliveryDate,
-        public readonly ?int    $shippingDate,
-
+        public readonly ?int $deliveryDate,
+        public readonly ?int $shippingDate,
         // Addresses (recordAddress schema)
         public readonly ?RecordAddressDTO $invoiceAddress,
         public readonly ?RecordAddressDTO $recipientAddress,
         public readonly ?RecordAddressDTO $shippedFromAddress,
-
         // Nested typed arrays
-        public readonly array   $shipmentItems,
-        public readonly array   $parcels,
-        public readonly array   $customAttributes,
-        public readonly array   $purchaseOrders,
-        public readonly array   $salesOrders,
-        public readonly array   $statusHistory,
-        public readonly array   $tags,
-
+        public readonly array $shipmentItems,
+        public readonly array $parcels,
+        public readonly array $customAttributes,
+        public readonly array $purchaseOrders,
+        public readonly array $salesOrders,
+        public readonly array $statusHistory,
+        public readonly array $tags,
         // Typed email address objects
         public readonly ?EmailAddressesDTO $recordEmailAddresses,
         public readonly ?EmailAddressesDTO $salesInvoiceEmailAddresses,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a ShipmentDTO from a raw weclapp API response array.
@@ -202,7 +189,6 @@ final class ShipmentDTO extends AbstractDTO
             version:                       self::str($data, 'version'),
             createdDate:                   self::int($data, 'createdDate'),
             lastModifiedDate:              self::int($data, 'lastModifiedDate'),
-
             shipmentNumber:                self::str($data, 'shipmentNumber'),
             status:                        self::strOrNull($data, 'status'),
             shipmentType:                  self::strOrNull($data, 'shipmentType'),
@@ -210,7 +196,6 @@ final class ShipmentDTO extends AbstractDTO
             creatorId:                     self::strOrNull($data, 'creatorId'),
             responsibleUserId:             self::strOrNull($data, 'responsibleUserId'),
             description:                   self::strOrNull($data, 'description'),
-
             additionalDeliveryInformation: self::strOrNull($data, 'additionalDeliveryInformation'),
             commercialLanguage:            self::strOrNull($data, 'commercialLanguage'),
             consolidationStoragePlaceId:   self::strOrNull($data, 'consolidationStoragePlaceId'),
@@ -220,49 +205,38 @@ final class ShipmentDTO extends AbstractDTO
             dhlReceiverId:                 self::strOrNull($data, 'dhlReceiverId'),
             invoiceRecipientId:            self::strOrNull($data, 'invoiceRecipientId'),
             pickingInstructions:           self::strOrNull($data, 'pickingInstructions'),
-
             shipmentMethodId:              self::strOrNull($data, 'shipmentMethodId'),
             shippingCarrierId:             self::strOrNull($data, 'shippingCarrierId'),
             shippingReturnCarrierId:       self::strOrNull($data, 'shippingReturnCarrierId'),
             warehouseId:                   self::strOrNull($data, 'warehouseId'),
-
             declaredValueAmount:           self::strOrNull($data, 'declaredValueAmount'),
             declaredValueAmountCurrencyId: self::strOrNull($data, 'declaredValueAmountCurrencyId'),
-
             packageReferenceNumber:        self::strOrNull($data, 'packageReferenceNumber'),
             packageReturnTrackingNumber:   self::strOrNull($data, 'packageReturnTrackingNumber'),
             packageReturnTrackingUrl:      self::strOrNull($data, 'packageReturnTrackingUrl'),
             packageTrackingNumber:         self::strOrNull($data, 'packageTrackingNumber'),
             packageTrackingUrl:            self::strOrNull($data, 'packageTrackingUrl'),
-
             packageWeight:                 self::strOrNull($data, 'packageWeight'),
             totalWeight:                   self::strOrNull($data, 'totalWeight'),
             packageHeight:                 self::int($data, 'packageHeight'),
             packageLength:                 self::int($data, 'packageLength'),
             packageWidth:                  self::int($data, 'packageWidth'),
-
             shippingLabelsCount:           self::int($data, 'shippingLabelsCount'),
             shippingReturnLabelsCount:     self::int($data, 'shippingReturnLabelsCount'),
-
             recordComment:                 self::strOrNull($data, 'recordComment'),
             recordFreeText:                self::strOrNull($data, 'recordFreeText'),
             recordOpening:                 self::strOrNull($data, 'recordOpening'),
-
             recipientCustomerNumber:       self::strOrNull($data, 'recipientCustomerNumber'),
             recipientPartyId:              self::strOrNull($data, 'recipientPartyId'),
             recipientSupplierNumber:       self::strOrNull($data, 'recipientSupplierNumber'),
-
             disableRecordEmailingRule:     self::bool($data, 'disableRecordEmailingRule'),
             picksComplete:                 self::bool($data, 'picksComplete'),
             sentToRecipient:               self::bool($data, 'sentToRecipient'),
-
             deliveryDate:                  self::intOrNull($data, 'deliveryDate'),
             shippingDate:                  self::intOrNull($data, 'shippingDate'),
-
             invoiceAddress:                $invoiceAddress,
             recipientAddress:              $recipientAddress,
             shippedFromAddress:            $shippedFromAddress,
-
             shipmentItems:                 array_map(
                 static fn(array $item) => ShipmentItemDTO::fromArray($item),
                 self::arr($data, 'shipmentItems'),
@@ -279,7 +253,6 @@ final class ShipmentDTO extends AbstractDTO
             salesOrders:                   self::arr($data, 'salesOrders'),
             statusHistory:                 self::arr($data, 'statusHistory'),
             tags:                          self::arr($data, 'tags'),
-
             recordEmailAddresses:          isset($data['recordEmailAddresses']) && is_array($data['recordEmailAddresses'])
                                                ? EmailAddressesDTO::fromArray($data['recordEmailAddresses'])
                                                : null,

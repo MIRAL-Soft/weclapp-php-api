@@ -32,7 +32,7 @@ class ShipmentResourceIntegrationTest extends IntegrationTestCase
         } catch (WeclappApiException $e) {
             if (str_contains($e->getMessage(), 'HTTP 403')) {
                 $this->markTestSkipped(
-                    'shipment endpoint returned HTTP 403 — API token lacks permission. ' .
+                    'shipment endpoint returned HTTP 403, API token lacks permission. ' .
                     'Grant the "Shipments" read right in weclapp → Settings → Users.',
                 );
             }

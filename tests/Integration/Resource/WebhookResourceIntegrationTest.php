@@ -11,7 +11,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
 /**
  * Live integration tests for WebhookResource (/api/v2/webhook).
  *
- * All tests are read-only — no webhooks are registered or deleted.
+ * All tests are read-only: no webhooks are registered or deleted.
  * The register() method is intentionally excluded to avoid side-effects.
  */
 class WebhookResourceIntegrationTest extends IntegrationTestCase
@@ -23,7 +23,7 @@ class WebhookResourceIntegrationTest extends IntegrationTestCase
         );
 
         self::assertIsArray($result->items);
-        // A tenant may have zero webhooks — assertContainsOnlyInstancesOf passes for empty arrays
+        // A tenant may have zero webhooks: assertContainsOnlyInstancesOf passes for empty arrays
         self::assertContainsOnlyInstancesOf(WebhookDTO::class, $result->items);
     }
 

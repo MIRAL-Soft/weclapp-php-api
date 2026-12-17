@@ -39,10 +39,10 @@ class ContactResourceIntegrationTest extends IntegrationTestCase
         self::assertNotEmpty($contact->id);
         self::assertIsInt($contact->createdDate);
         // Contacts should be linked to a parent party via parentPartyId.
-        // Some tenants may have contacts with no parentPartyId set — skip in that case.
+        // Some tenants may have contacts with no parentPartyId set: skip in that case.
         if ($contact->parentPartyId === null) {
             $this->markTestSkipped(
-                'First contact has no parentPartyId — the NOT_NULL filter may not be enforced for all records in this tenant.',
+                'First contact has no parentPartyId, the NOT_NULL filter may not be enforced for all records in this tenant.',
             );
         }
         self::assertNotEmpty($contact->parentPartyId);
@@ -75,7 +75,7 @@ class ContactResourceIntegrationTest extends IntegrationTestCase
 
     public function test_load_from_stubs_returns_contact_dtos(): void
     {
-        // Prefer the configured test customer — its contacts array is a reliable source
+        // Prefer the configured test customer: its contacts array is a reliable source
         // of stubs (array of ["id" => "..."] objects embedded in the customer response).
         $customer = $this->testCustomer();
 
@@ -97,7 +97,7 @@ class ContactResourceIntegrationTest extends IntegrationTestCase
 
         $contacts = $this->client()->contacts()->loadFromStubs($customer->contacts);
 
-        // loadFromStubs() silently skips stubs that no longer resolve — so an empty
+        // loadFromStubs() silently skips stubs that no longer resolve: so an empty
         // result is technically valid if all stubs are stale. We assert the type of
         // whatever was returned.
         self::assertIsArray($contacts);

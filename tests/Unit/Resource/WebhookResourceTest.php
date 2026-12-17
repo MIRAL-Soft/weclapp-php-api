@@ -385,7 +385,7 @@ class WebhookResourceTest extends TestCase
         $inactive['deactivatedDate'] = 1711500000000;
 
         $client = $this->makeClient([
-            new Response(200, [], json_encode($inactive)),  // find() only — no PUT expected
+            new Response(200, [], json_encode($inactive)),  // find() only, no PUT expected
         ]);
 
         $result = $client->webhooks()->deactivate('wh-1');
@@ -420,7 +420,7 @@ class WebhookResourceTest extends TestCase
         $active = $this->webhookPayload('wh-1');  // deactivatedDate = null
 
         $client = $this->makeClient([
-            new Response(200, [], json_encode($active)),  // find() only — no PUT expected
+            new Response(200, [], json_encode($active)),  // find() only, no PUT expected
         ]);
 
         $result = $client->webhooks()->reactivate('wh-1');

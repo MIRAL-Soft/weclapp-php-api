@@ -33,25 +33,26 @@ final class DocumentDTO extends AbstractDTO
      * @param int                       $lastModifiedDate Last modification timestamp in epoch milliseconds.
      * @param string|null               $description      Optional document description (max 4000 chars).
      * @param int|null                  $documentSize     File size in bytes (read-only).
-     * @param string                    $documentType     Document type — see DocumentType enum.
+     * @param string                    $documentType     Document type: see DocumentType enum.
      * @param string|null               $mediaType        MIME type (e.g. "application/pdf", max 255 chars).
      * @param string|null               $name             File name (e.g. "Storno-CLX1061-...pdf", max 1000 chars).
      * @param string|null               $userId           ID of the user who created this document (read-only).
-     * @param list<DocumentVersionDTO>  $versions         Version history — oldest first.
+     * @param list<DocumentVersionDTO>  $versions         Version history: oldest first.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $description,
-        public readonly ?int    $documentSize,
-        public readonly string  $documentType,
+        public readonly ?int $documentSize,
+        public readonly string $documentType,
         public readonly ?string $mediaType,
         public readonly ?string $name,
         public readonly ?string $userId,
-        public readonly array   $versions,
-    ) {}
+        public readonly array $versions,
+    ) {
+    }
 
     /**
      * Create a DocumentDTO from a raw weclapp API response array.

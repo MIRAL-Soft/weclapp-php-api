@@ -15,7 +15,7 @@ use InvalidArgumentException;
  * @example Constructor:
  * $config = new WeclappConfig(
  *     tenant: 'miralsoft',
- *     token:  'your-api-token-here'
+ *     token:  'your-token'
  * );
  *
  * @example From environment variables:
@@ -25,7 +25,7 @@ use InvalidArgumentException;
  * @example From an array (e.g. loaded from a config file):
  * $config = WeclappConfig::fromArray([
  *     'tenant' => 'miralsoft',
- *     'token'  => 'your-api-token-here',
+ *     'token'  => 'your-token',
  * ]);
  */
 final class WeclappConfig
@@ -46,10 +46,10 @@ final class WeclappConfig
     public function __construct(
         private readonly string $tenant,
         private readonly string $token,
-        private readonly string $version        = 'v2',
-        private readonly int    $timeout        = 30,
-        private readonly int    $connectTimeout = 10,
-        private readonly int    $maxRetries     = 3,
+        private readonly string $version = 'v2',
+        private readonly int $timeout = 30,
+        private readonly int $connectTimeout = 10,
+        private readonly int $maxRetries = 3,
     ) {
         if (trim($tenant) === '') {
             throw new InvalidArgumentException('Weclapp tenant must not be empty.');
@@ -90,14 +90,14 @@ final class WeclappConfig
      * Create a WeclappConfig from environment variables.
      *
      * Required environment variables:
-     *   WECLAPP_TENANT  — Your weclapp tenant subdomain (e.g. "miralsoft").
-     *   WECLAPP_TOKEN   — Your API authentication token.
+     *   WECLAPP_TENANT: Your weclapp tenant subdomain (e.g. "miralsoft").
+     *   WECLAPP_TOKEN: Your API authentication token.
      *
      * Optional environment variables:
-     *   WECLAPP_VERSION         — API version, default "v2".
-     *   WECLAPP_TIMEOUT         — Request timeout in seconds, default 30.
-     *   WECLAPP_CONNECT_TIMEOUT — Connect timeout in seconds, default 10.
-     *   WECLAPP_MAX_RETRIES     — Max retry attempts, default 3.
+     *   WECLAPP_VERSION: API version, default "v2".
+     *   WECLAPP_TIMEOUT: Request timeout in seconds, default 30.
+     *   WECLAPP_CONNECT_TIMEOUT: Connect timeout in seconds, default 10.
+     *   WECLAPP_MAX_RETRIES: Max retry attempts, default 3.
      *
      * @throws InvalidArgumentException If required variables are not set.
      */
@@ -120,8 +120,8 @@ final class WeclappConfig
      * Create a WeclappConfig from an associative array.
      *
      * Required keys:
-     *   'tenant' — Your weclapp tenant subdomain.
-     *   'token'  — Your API authentication token.
+     *   'tenant': Your weclapp tenant subdomain.
+     *   'token': Your API authentication token.
      *
      * Optional keys: 'version', 'timeout', 'connectTimeout', 'maxRetries'.
      *
@@ -211,7 +211,7 @@ final class WeclappConfig
     /**
      * Builds the browser (web UI) base URL for this tenant.
      *
-     * This is the host root of the weclapp web application — the detail-page
+     * This is the host root of the weclapp web application: the detail-page
      * deep links live under `/app/...` below it. Unlike getBaseUrl() (the REST
      * API base) this is meant for human-clickable browser links, not API calls.
      *

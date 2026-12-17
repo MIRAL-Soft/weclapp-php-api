@@ -120,7 +120,7 @@ class ArticleResourceTest extends TestCase
     }
 
     // -------------------------------------------------------------------------
-    // findRaw — public raw backup
+    // findRaw: public raw backup
     // -------------------------------------------------------------------------
 
     public function test_find_raw_returns_plain_array(): void
@@ -142,7 +142,7 @@ class ArticleResourceTest extends TestCase
     public function test_find_raw_can_be_passed_to_update_unchanged(): void
     {
         // Demonstrates the backup/restore pattern:
-        // findRaw() → (store) → update() — two HTTP calls.
+        // findRaw() → (store) → update(): two HTTP calls.
         $payload = $this->articlePayload('art-1', 'ART-001');
 
         $client = $this->makeClient([
@@ -158,7 +158,7 @@ class ArticleResourceTest extends TestCase
     }
 
     // -------------------------------------------------------------------------
-    // patch — Read-Modify-Write
+    // patch: Read-Modify-Write
     // -------------------------------------------------------------------------
 
     public function test_patch_sends_full_record_with_merged_field(): void
@@ -182,7 +182,7 @@ class ArticleResourceTest extends TestCase
 
         self::assertInstanceOf(ArticleDTO::class, $result);
         self::assertSame('New Name', $result->name);
-        // articleNumber must be unchanged — it came from the raw GET response
+        // articleNumber must be unchanged: it came from the raw GET response
         self::assertSame('ART-001', $result->articleNumber);
     }
 
@@ -196,14 +196,14 @@ class ArticleResourceTest extends TestCase
 
         // We use GuzzleHttp's MockHandler but cannot inspect the request body here.
         // The test verifies no exception is thrown (version collision would cause 409
-        // from the real API — in unit tests the mock always succeeds). The important
+        // from the real API: in unit tests the mock always succeeds). The important
         // guarantee tested by the integration test is that findRaw()'s version wins.
         $client = $this->makeClient([
             new Response(200, [], json_encode($original)),
             new Response(200, [], json_encode($putResponse)),
         ]);
 
-        // Caller passes a stale version and a stale id — both must be ignored
+        // Caller passes a stale version and a stale id: both must be ignored
         $result = $client->articles()->patch('art-1', [
             'id'      => '__wrong__',
             'version' => '0',

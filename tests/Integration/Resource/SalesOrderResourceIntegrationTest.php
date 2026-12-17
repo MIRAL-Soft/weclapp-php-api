@@ -57,7 +57,7 @@ class SalesOrderResourceIntegrationTest extends IntegrationTestCase
             $status = SalesOrderStatus::tryFrom($order->status);
             self::assertNotNull(
                 $status,
-                "Unknown status '{$order->status}' on order {$order->orderNumber} — " .
+                "Unknown status '{$order->status}' on order {$order->orderNumber}, " .
                 'update SalesOrderStatus enum if weclapp added a new value.',
             );
         }

@@ -10,7 +10,7 @@ use DateTimeImmutable;
  * Represents a single component entry in an Article's bill of materials.
  *
  * Maps to both the billOfMaterial and salesBillOfMaterialArticleItem schemas
- * in the weclapp API (they are structurally identical — 7 fields each).
+ * in the weclapp API (they are structurally identical: 7 fields each).
  *
  * Used in two contexts:
  *   - ArticleDTO::$productionBillOfMaterialItems  (API key: productionBillOfMaterialItems)
@@ -30,14 +30,15 @@ final class BillOfMaterialItemDTO extends AbstractDTO
      * @param int          $positionNumber Display position within the BOM (readOnly).
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $articleId,
         public readonly ?string $quantity,
-        public readonly int     $positionNumber,
-    ) {}
+        public readonly int $positionNumber,
+    ) {
+    }
 
     /**
      * Create a BillOfMaterialItemDTO from a raw weclapp API response array.

@@ -27,13 +27,14 @@ final class CustomerSpecificArticleAttributesDTO extends AbstractDTO
      * @param string|null  $customerArticleNumber Article number as used by this specific customer.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $customerId,
         public readonly ?string $customerArticleNumber,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a CustomerSpecificArticleAttributesDTO from a raw weclapp API response array.

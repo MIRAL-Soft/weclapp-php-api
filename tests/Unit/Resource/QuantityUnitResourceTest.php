@@ -36,10 +36,10 @@ class QuantityUnitResourceTest extends TestCase
 
     /** Build a unit payload matching the live API structure. */
     private function unitPayload(
-        string  $id,
-        string  $name,
+        string $id,
+        string $name,
         ?string $description = null,
-        ?int    $timeUnitAmount = null,
+        ?int $timeUnitAmount = null,
     ): array {
         $data = [
             'id'               => $id,
@@ -185,7 +185,7 @@ class QuantityUnitResourceTest extends TestCase
     {
         $client = $this->makeClient([
             new Response(200, [], json_encode(['result' => [
-                $this->unitPayload('2221', 'h',    'Stunde', 3600),
+                $this->unitPayload('2221', 'h', 'Stunde', 3600),
                 $this->unitPayload('2220', 'Stk.', 'Stück'),        // no timeUnitAmount
                 $this->unitPayload('9458', 'Jahr'),                  // no timeUnitAmount
                 $this->unitPayload('9459', 'Monat'),                 // no timeUnitAmount
@@ -238,7 +238,7 @@ class QuantityUnitResourceTest extends TestCase
     }
 
     // -------------------------------------------------------------------------
-    // method_exists() guard — Docbee fail-soft check
+    // method_exists() guard: Docbee fail-soft check
     // -------------------------------------------------------------------------
 
     public function test_client_exposes_quantity_units_method(): void

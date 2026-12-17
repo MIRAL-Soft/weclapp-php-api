@@ -29,18 +29,19 @@ final class SalesOrderPaymentDTO extends AbstractDTO
      * @param list<array<string, mixed>> $salesInvoices List of linked sales invoice references [{id}].
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $amount,
         public readonly ?string $condition,
-        public readonly bool    $conditionMet,
-        public readonly ?int    $dueDate,
-        public readonly int     $positionNumber,
+        public readonly bool $conditionMet,
+        public readonly ?int $dueDate,
+        public readonly int $positionNumber,
         public readonly ?string $salesInvoiceId,
-        public readonly array   $salesInvoices,
-    ) {}
+        public readonly array $salesInvoices,
+    ) {
+    }
 
     /**
      * Create a SalesOrderPaymentDTO from a raw weclapp API response array.

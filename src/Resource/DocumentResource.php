@@ -15,7 +15,7 @@ use miralsoft\weclapp\api\Util\ResponseParser;
  *
  * Documents are file attachments that belong to other weclapp entities
  * (e.g. salesInvoice, salesOrder, customer). Unlike most resources they
- * are not embedded in their parent entity — they must be queried
+ * are not embedded in their parent entity: they must be queried
  * separately using entityId + entityName.
  *
  * Document IDs use a compound dot-notation format:
@@ -34,7 +34,7 @@ use miralsoft\weclapp\api\Util\ResponseParser;
  * // List all documents attached to a sales invoice
  * $docs = $client->documents()->findByEntity($invoiceId, 'salesInvoice');
  * foreach ($docs as $doc) {
- *     echo $doc->documentType . ' — ' . $doc->name . PHP_EOL;
+ *     echo $doc->documentType . ': ' . $doc->name . PHP_EOL;
  * }
  *
  * @see \miralsoft\weclapp\api\DTO\DocumentDTO
@@ -55,7 +55,7 @@ class DocumentResource extends AbstractResource
      * Find all documents attached to a specific weclapp entity.
      *
      * This is the primary way to retrieve documents. Documents cannot be found
-     * by listing all documents — they must be queried by entity.
+     * by listing all documents. They must be queried by entity.
      *
      * @param string            $entityId   The weclapp UUID of the parent entity.
      * @param string            $entityName The entity type name, e.g. "salesInvoice", "salesOrder", "customer".
@@ -173,7 +173,7 @@ class DocumentResource extends AbstractResource
     /**
      * Download the binary content of a document by its ID.
      *
-     * The document ID may contain dots (e.g. "salesInvoice.926104.926166") —
+     * The document ID may contain dots (e.g. "salesInvoice.926104.926166"),
      * it is URL-encoded automatically before building the request path.
      *
      * @param string $id The compound document ID.
@@ -300,7 +300,7 @@ class DocumentResource extends AbstractResource
      * Upload a new version of an existing document.
      *
      * Adds a new version entry to the document's version history.
-     * The document ID may contain dots — it is URL-encoded automatically.
+     * The document ID may contain dots: it is URL-encoded automatically.
      *
      * @param string $id          The compound document ID (e.g. "salesInvoice.926104.926166").
      * @param string $binary      Raw binary content of the new version.
@@ -342,7 +342,7 @@ class DocumentResource extends AbstractResource
     }
 
     // -------------------------------------------------------------------------
-    // Standard CRUD — with URL-encoded ID
+    // Standard CRUD: with URL-encoded ID
     // -------------------------------------------------------------------------
 
     /**

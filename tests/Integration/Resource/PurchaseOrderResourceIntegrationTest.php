@@ -32,7 +32,7 @@ class PurchaseOrderResourceIntegrationTest extends IntegrationTestCase
         } catch (WeclappApiException $e) {
             if (str_contains($e->getMessage(), 'HTTP 403')) {
                 $this->markTestSkipped(
-                    'purchaseOrder endpoint returned HTTP 403 — API token lacks permission. ' .
+                    'purchaseOrder endpoint returned HTTP 403, API token lacks permission. ' .
                     'Grant the "Purchase orders" read right in weclapp → Settings → Users.',
                 );
             }

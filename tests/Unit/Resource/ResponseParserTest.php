@@ -151,7 +151,7 @@ class ResponseParserTest extends TestCase
 
     public function test_extract_total_count_ignores_result_when_it_is_an_array(): void
     {
-        // List response: {"result": [...], "recordCount": 5} — result is an array, not an integer
+        // List response: {"result": [...], "recordCount": 5}, result is an array, not an integer
         $count = ResponseParser::extractTotalCount(['result' => [['id' => '1']], 'recordCount' => 5]);
 
         self::assertSame(5, $count);

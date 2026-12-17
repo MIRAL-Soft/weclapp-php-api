@@ -28,10 +28,11 @@ final class EcommerceOrderDTO extends AbstractDTO
         public readonly ?string $amazonFeedSubmissionId,
         public readonly ?string $amazonInvoiceUploadSuccess,
         public readonly ?string $amazonSalesChannel,
-        public readonly bool    $easyShipped,
+        public readonly bool $easyShipped,
         public readonly ?string $ecommerceId,
         public readonly ?string $externalConnectionId,
-    ) {}
+    ) {
+    }
 
     /**
      * Create an EcommerceOrderDTO from a raw weclapp API response array.

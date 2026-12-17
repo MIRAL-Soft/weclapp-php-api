@@ -10,7 +10,7 @@ namespace miralsoft\weclapp\api\Enum;
  * Used as the entry in a custom attribute definition's `entities` array to scope
  * the definition to one or more entity types (e.g. `salesOrder`).
  *
- * **Important:** weclapp scopes a definition via the `entities` array — NOT via a
+ * **Important:** weclapp scopes a definition via the `entities` array, NOT via a
  * separate `attributeEntityType` field. Passing `attributeEntityType` on create
  * triggers a validation error.
  *

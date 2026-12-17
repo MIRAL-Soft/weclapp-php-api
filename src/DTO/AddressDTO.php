@@ -47,31 +47,32 @@ final class AddressDTO extends AbstractDTO
      * @param string|null $zipcode               Postal zip code.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $city,
         public readonly ?string $company,
         public readonly ?string $company2,
         public readonly ?string $countryCode,
-        public readonly bool    $deliveryAddress,
+        public readonly bool $deliveryAddress,
         public readonly ?string $firstName,
         public readonly ?string $globalLocationNumber,
-        public readonly bool    $invoiceAddress,
+        public readonly bool $invoiceAddress,
         public readonly ?string $lastName,
         public readonly ?string $phoneNumber,
         public readonly ?string $postOfficeBoxCity,
         public readonly ?string $postOfficeBoxNumber,
         public readonly ?string $postOfficeBoxZipCode,
-        public readonly bool    $primaryAddress,
+        public readonly bool $primaryAddress,
         public readonly ?string $salutation,
         public readonly ?string $state,
         public readonly ?string $street1,
         public readonly ?string $street2,
         public readonly ?string $titleId,
         public readonly ?string $zipcode,
-    ) {}
+    ) {
+    }
 
     /**
      * Create an AddressDTO from a raw weclapp API response array.

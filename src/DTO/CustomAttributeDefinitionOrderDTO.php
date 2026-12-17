@@ -22,9 +22,10 @@ final class CustomAttributeDefinitionOrderDTO extends AbstractDTO
      * @param string|null $overrideGroupName Optional UI group name override for this position.
      */
     public function __construct(
-        public readonly string  $id,
+        public readonly string $id,
         public readonly ?string $overrideGroupName,
-    ) {}
+    ) {
+    }
 
     /**
      * Create a CustomAttributeDefinitionOrderDTO from a raw weclapp API response array.

@@ -29,11 +29,12 @@ final class SupplySourceDTO extends AbstractDTO
     public function __construct(
         public readonly string $id,
         public readonly string $version,
-        public readonly int    $createdDate,
-        public readonly int    $lastModifiedDate,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly string $articleSupplySourceId,
-        public readonly int    $positionNumber,
-    ) {}
+        public readonly int $positionNumber,
+    ) {
+    }
 
     /**
      * Create a SupplySourceDTO from a raw weclapp API response array.

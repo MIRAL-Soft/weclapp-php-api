@@ -32,8 +32,8 @@ class WeclappApiException extends RuntimeException
      */
     public function __construct(
         string $message,
-        private readonly int    $statusCode   = 0,
-        private readonly string $requestUrl   = '',
+        private readonly int $statusCode = 0,
+        private readonly string $requestUrl = '',
         private readonly string $responseBody = '',
         ?\Throwable $previous = null,
     ) {

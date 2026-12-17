@@ -38,10 +38,10 @@ class SupplierResourceIntegrationTest extends IntegrationTestCase
 
         self::assertNotEmpty($supplier->id);
         // Suppliers should have a supplierNumber set.
-        // Some tenants may have supplier parties without a number — skip in that case.
+        // Some tenants may have supplier parties without a number: skip in that case.
         if (empty($supplier->supplierNumber)) {
             $this->markTestSkipped(
-                'First supplier has no supplierNumber — the NOT_NULL filter may not be enforced for all records in this tenant.',
+                'First supplier has no supplierNumber, the NOT_NULL filter may not be enforced for all records in this tenant.',
             );
         }
         self::assertNotEmpty($supplier->supplierNumber);

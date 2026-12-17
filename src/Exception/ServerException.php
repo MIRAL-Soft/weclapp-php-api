@@ -19,4 +19,6 @@ namespace miralsoft\weclapp\api\Exception;
  *     // Implement retry logic or alert
  * }
  */
-class ServerException extends WeclappApiException {}
+class ServerException extends WeclappApiException
+{
+}

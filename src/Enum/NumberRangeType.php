@@ -13,7 +13,7 @@ namespace miralsoft\weclapp\api\Enum;
  * /api/v2/numberRangeValue endpoints.
  *
  * The most relevant case for DATEV-style integrations is ProformaInvoice:
- * proforma invoices are not stored with a dedicated salesInvoiceType value —
+ * proforma invoices are not stored with a dedicated salesInvoiceType value,
  * they are identified solely by their invoiceNumber prefix (e.g. "PR-").
  * Use NumberRangeResource::getProformaInvoicePrefix() to retrieve the
  * tenant-specific configured prefix at runtime.

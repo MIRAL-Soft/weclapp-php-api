@@ -11,7 +11,7 @@ use miralsoft\weclapp\api\Tests\Integration\IntegrationTestCase;
 /**
  * Live integration tests for CustomerResource.
  *
- * All tests are read-only — no data is created or modified.
+ * All tests are read-only: no data is created or modified.
  */
 class CustomerResourceIntegrationTest extends IntegrationTestCase
 {
@@ -63,7 +63,7 @@ class CustomerResourceIntegrationTest extends IntegrationTestCase
     public function test_count_returns_positive_integer(): void
     {
         // count() calls /party/count and returns the real total.
-        // list().total is NOT the global count — weclapp list responses do not
+        // list().total is NOT the global count: weclapp list responses do not
         // include a recordCount field, so total falls back to items-on-page.
         $count = $this->client()->customers()->count();
 

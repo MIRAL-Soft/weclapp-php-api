@@ -43,10 +43,10 @@ class NumberRangeResourceTest extends TestCase
     }
 
     private function rangeValuePayload(
-        string  $numberRangeId = 'nr-1',
-        string  $prefix = 'PR-',
-        ?int    $validFromDate = null,
-        ?int    $validToDate = null,
+        string $numberRangeId = 'nr-1',
+        string $prefix = 'PR-',
+        ?int $validFromDate = null,
+        ?int $validToDate = null,
     ): array {
         return [
             'id'                     => 'nrv-1',

@@ -23,7 +23,7 @@ use miralsoft\weclapp\api\Enum\RecurringInvoiceIntervalType;
  * **Interval model:** the repeat cadence is expressed by the numeric `interval`
  * combined with the `intervalType` period (e.g. interval=1 + MONTHLY = monthly,
  * interval=3 + MONTHLY = quarterly). `nextInvoiceDate` holds the next scheduled
- * run. There is no explicit "active" flag in the schema — a future
+ * run. There is no explicit "active" flag in the schema: a future
  * `nextInvoiceDate` is the practical signal that generation is ongoing.
  *
  * @see \miralsoft\weclapp\api\Resource\RecurringInvoiceResource
@@ -56,33 +56,29 @@ final class RecurringInvoiceDTO extends AbstractDTO
      * @param list<CustomAttributeDTO>       $customAttributes      Custom attribute values.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
-
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $recurringInvoiceNumber,
-        public readonly string  $customerId,
-
-        public readonly ?int    $interval,
+        public readonly string $customerId,
+        public readonly ?int $interval,
         public readonly ?string $intervalType,
-        public readonly ?int    $intervalDayOfMonth,
-        public readonly ?int    $nextInvoiceDate,
+        public readonly ?int $intervalDayOfMonth,
+        public readonly ?int $nextInvoiceDate,
         public readonly ?string $desiredInvoiceStatus,
         public readonly ?string $servicePeriodFromKey,
         public readonly ?string $servicePeriodToKey,
-
         public readonly ?string $netAmount,
         public readonly ?string $grossAmount,
-
         public readonly ?string $responsibleUserId,
         public readonly ?string $mailTemplateId,
         public readonly ?string $mailAccountId,
-        public readonly bool    $sentToRecipient,
-
-        public readonly array   $recurringInvoiceItems,
-        public readonly array   $customAttributes,
-    ) {}
+        public readonly bool $sentToRecipient,
+        public readonly array $recurringInvoiceItems,
+        public readonly array $customAttributes,
+    ) {
+    }
 
     /**
      * Create a RecurringInvoiceDTO from a raw weclapp API response array.
@@ -96,10 +92,8 @@ final class RecurringInvoiceDTO extends AbstractDTO
             version:                self::str($data, 'version'),
             createdDate:            self::int($data, 'createdDate'),
             lastModifiedDate:       self::int($data, 'lastModifiedDate'),
-
             recurringInvoiceNumber: self::strOrNull($data, 'recurringInvoiceNumber'),
             customerId:             self::str($data, 'customerId'),
-
             interval:               self::intOrNull($data, 'interval'),
             intervalType:           self::strOrNull($data, 'intervalType'),
             intervalDayOfMonth:     self::intOrNull($data, 'intervalDayOfMonth'),
@@ -107,15 +101,12 @@ final class RecurringInvoiceDTO extends AbstractDTO
             desiredInvoiceStatus:   self::strOrNull($data, 'desiredInvoiceStatus'),
             servicePeriodFromKey:   self::strOrNull($data, 'servicePeriodFromKey'),
             servicePeriodToKey:     self::strOrNull($data, 'servicePeriodToKey'),
-
             netAmount:              self::strOrNull($data, 'netAmount'),
             grossAmount:            self::strOrNull($data, 'grossAmount'),
-
             responsibleUserId:      self::strOrNull($data, 'responsibleUserId'),
             mailTemplateId:         self::strOrNull($data, 'mailTemplateId'),
             mailAccountId:          self::strOrNull($data, 'mailAccountId'),
             sentToRecipient:        self::bool($data, 'sentToRecipient'),
-
             recurringInvoiceItems:  array_map(
                 static fn (array $item) => RecurringInvoiceItemDTO::fromArray($item),
                 self::arr($data, 'recurringInvoiceItems'),

@@ -33,16 +33,17 @@ final class ArticleCalculationPriceDTO extends AbstractDTO
      * @param int|null     $endDate                     Valid-until date in epoch milliseconds.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $articleCalculationPriceType,
         public readonly ?string $price,
         public readonly ?string $salesChannel,
-        public readonly ?int    $startDate,
-        public readonly ?int    $endDate,
-    ) {}
+        public readonly ?int $startDate,
+        public readonly ?int $endDate,
+    ) {
+    }
 
     /**
      * Create an ArticleCalculationPriceDTO from a raw weclapp API response array.

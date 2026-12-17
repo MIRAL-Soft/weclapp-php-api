@@ -41,30 +41,31 @@ final class ParcelDTO extends AbstractDTO
      * @param list<CustomAttributeDTO> $customAttributes          Custom attribute values.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $declaredValueAmount,
         public readonly ?string $declaredValueCurrencyId,
-        public readonly bool    $dhlGoGreenPlusService,
-        public readonly bool    $dhlPostalDeliveredDutyPaidService,
-        public readonly bool    $dhlPremiumInternationalService,
-        public readonly int     $height,
-        public readonly int     $length,
-        public readonly int     $positionNumber,
+        public readonly bool $dhlGoGreenPlusService,
+        public readonly bool $dhlPostalDeliveredDutyPaidService,
+        public readonly bool $dhlPremiumInternationalService,
+        public readonly int $height,
+        public readonly int $length,
+        public readonly int $positionNumber,
         public readonly ?string $reference,
-        public readonly bool    $saturdayDelivery,
+        public readonly bool $saturdayDelivery,
         public readonly ?string $shippingCarrierAddition,
         public readonly ?string $shippingCarrierId,
-        public readonly int     $shippingLabelsCount,
+        public readonly int $shippingLabelsCount,
         public readonly ?string $trackingId,
         public readonly ?string $trackingUrl,
-        public readonly bool    $useDeliveryDateAsPreferredDeliveryDate,
+        public readonly bool $useDeliveryDateAsPreferredDeliveryDate,
         public readonly ?string $weight,
-        public readonly int     $width,
-        public readonly array   $customAttributes,
-    ) {}
+        public readonly int $width,
+        public readonly array $customAttributes,
+    ) {
+    }
 
     /**
      * Create a ParcelDTO from a raw weclapp API response array.

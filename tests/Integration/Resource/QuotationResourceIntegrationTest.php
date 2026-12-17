@@ -60,7 +60,7 @@ class QuotationResourceIntegrationTest extends IntegrationTestCase
             $status = QuotationStatus::tryFrom($quotation->status);
             self::assertNotNull(
                 $status,
-                "Unknown quotation status '{$quotation->status}' on quotation {$quotation->quotationNumber} — " .
+                "Unknown quotation status '{$quotation->status}' on quotation {$quotation->quotationNumber}, " .
                 'update QuotationStatus enum if weclapp added a new value.',
             );
         }

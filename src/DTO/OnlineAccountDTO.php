@@ -27,14 +27,15 @@ final class OnlineAccountDTO extends AbstractDTO
      * @param string|null  $url              URL or profile link for the online account.
      */
     public function __construct(
-        public readonly string  $id,
-        public readonly string  $version,
-        public readonly int     $createdDate,
-        public readonly int     $lastModifiedDate,
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
         public readonly ?string $accountName,
         public readonly ?string $accountType,
         public readonly ?string $url,
-    ) {}
+    ) {
+    }
 
     /**
      * Create an OnlineAccountDTO from a raw weclapp API response array.
