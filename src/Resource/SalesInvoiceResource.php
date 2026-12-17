@@ -117,7 +117,8 @@ class SalesInvoiceResource extends AbstractResource
     /**
      * Fetch a PartyDTO by ID, using the in-memory cache.
      *
-     * @throws WeclappApiException
+     * Returns null when the party cannot be fetched: the API error is caught here on
+     * purpose, so that one missing party does not fail the listing that asked for it.
      */
     private function fetchParty(string $partyId): ?PartyDTO
     {
