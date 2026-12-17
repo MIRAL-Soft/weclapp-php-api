@@ -1,25 +1,43 @@
+# Build gates: coding standard, unit tests and static analysis.
+# The repository checks that do not depend on the language live in repository-checks.yml.
+
 name: CI
 
 on:
   push:
     branches: ['**']
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# A workflow that only reads cannot write.
+permissions:
+  contents: read
 
 jobs:
   test:
-    name: Unit tests & static analysis (PHP ${{ matrix.php }})
-    runs-on: ubuntu-latest
+    name: Gates (PHP ${{ matrix.php }})
+    # A named image, not ubuntu-latest. The actions below are pinned to commits so that
+    # nothing changes under this workflow without a commit saying so, and a moving runner
+    # label would undo that one level down.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         php: ['8.3', '8.4']
 
     steps:
+      # Pinned to an immutable commit, not to a tag. A tag is movable, so a tag reference
+      # is somebody else's code running with this repository's token at a moment of their
+      # choosing. Update the digest and the version comment together.
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 
       - name: Setup PHP ${{ matrix.php }}
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none
@@ -28,8 +46,6 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Run unit tests
-        run: vendor/bin/phpunit --testsuite Unit
-
-      - name: Run PHPStan (level 6)
-        run: vendor/bin/phpstan analyse --no-progress --error-format=github
+      # The same command a contributor runs locally, so the two cannot drift apart.
+      - name: Run the gates
+        run: composer gates
