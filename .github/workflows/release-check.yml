@@ -1,0 +1,56 @@
+# The tag is this library's version. There is no version field in composer.json, by Composer's
+# own convention, and no version constant in the source, so the only other place the number is
+# written down is the newest changelog heading. This checks the two against each other instead
+# of trusting that whoever cut the release updated both.
+
+name: Release check
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to check the changelog against, without the leading v'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Tag and changelog agree
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: The newest changelog heading is this version, and carries a date
+        env:
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          set -eu
+          version=${VERSION#v}
+          heading=$(grep -m1 -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | tr -d '#[] ' || true)
+
+          if [ -z "$heading" ]; then
+            echo "CHANGELOG.md has no released version heading of the form '## [x.y.z]'." >&2
+            exit 1
+          fi
+
+          echo "version under release: $version"
+          echo "newest changelog heading: $heading"
+
+          if [ "$version" != "$heading" ]; then
+            echo "They disagree. The changelog still has to be closed for $version, or the tag" >&2
+            echo "is not the one that was meant." >&2
+            exit 1
+          fi
+
+          # A heading without a date means the section was renamed but never dated, which is the
+          # usual half-done state.
+          if ! grep -qE "^## \[$version\] - [0-9]{4}-[0-9]{2}-[0-9]{2}\$" CHANGELOG.md; then
+            echo "The heading for $version has no ISO date: expected '## [$version] - YYYY-MM-DD'." >&2
+            exit 1
+          fi

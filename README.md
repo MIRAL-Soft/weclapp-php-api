@@ -22,7 +22,7 @@ articles, sales orders, invoices, quotations and webhooks, without writing a sin
 ## Installation
 
 ```bash
-composer require miralsoft/weclapp-api
+composer require miralsoft/weclapp-api:^2.0
 ```
 
 ---

@@ -5,7 +5,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [Unreleased]: Branch `WeclappAPIv2`
+## [2.0.0] - 2026-12-17
+
+The weclapp API v2 client. A major version because the API v1 classes this library began as are
+gone: `APICall`, `WeclappAPICall`, `Config`, `Util`, `Article`, `ArticleCategory`, `Contact`,
+`Customer`, `SalesInvoice` and `SalesOrder` in the root namespace no longer exist. What replaces
+them is a typed client under `miralsoft\weclapp\api\`, described in the README under "Migration
+from v1".
+
+The sections below are in the order the work happened, newest first. They were written while this
+was still a branch, which is why they read as a running account rather than as one release note.
+The detail is kept on purpose: it records what was checked against the live API, and how.
+
+### Upgrading from 1.x
+
+- Require `^2.0`. The `1.1.x` line stays where it is and keeps resolving for anybody not ready
+  to move.
+- A constraint naming the development branch instead of a version still resolves, because that
+  branch is not deleted. It is a moving target and gets no releases, so move it to `^2.0`.
+- If the new version does not show up, run `composer clear-cache`. Packagist publishes a tag
+  within minutes of it being pushed, but a local Composer cache can still be serving the
+  metadata it fetched before that.
 
 ### Added: Web UI deep-link builder (browser URLs for entities)
 
@@ -1737,9 +1757,13 @@ New helper method: `isActive()`, `getSupplierMinimumPurchaseOrderAmount()`, `get
 
 ---
 
-## [1.0.0]: Initial Release (weclapp API v1 → v2 Migration)
+### The first state of the v2 client
 
-### Added
+Written as `[1.0.0]` while the rewrite was still on a branch, before it was settled that the
+released line had already reached `v1.1.2` and that the rewrite would therefore be `2.0.0`. It
+never carried a tag of its own. It is kept as a section because everything above builds on it.
+
+#### Added
 
 - `WeclappClient`: central factory/entry point with PSR-16 cache and PSR-3 logger injection
 - `WeclappConfig`: immutable configuration VO; `fromEnv()` and `fromArray()` factory methods
@@ -1757,4 +1781,4 @@ New helper method: `isActive()`, `getSupplierMinimumPurchaseOrderAmount()`, `get
 - `ValidationException`: typed exception for HTTP 400 weclapp v2 validation errors
 - Legacy v1 wrappers retained as `@deprecated` for backward compatibility
 
-[Unreleased]: https://github.com/MIRAL-Soft/weclapp-php-api/compare/HEAD...WeclappAPIv2
+[2.0.0]: https://github.com/MIRAL-Soft/weclapp-php-api/compare/v1.1.2...v2.0.0
