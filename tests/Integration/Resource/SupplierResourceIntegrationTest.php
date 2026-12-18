@@ -37,13 +37,9 @@ class SupplierResourceIntegrationTest extends IntegrationTestCase
         $supplier = $result->items[0];
 
         self::assertNotEmpty($supplier->id);
-        // Suppliers should have a supplierNumber set.
-        // Some tenants may have supplier parties without a number: skip in that case.
-        if (empty($supplier->supplierNumber)) {
-            $this->markTestSkipped(
-                'First supplier has no supplierNumber, the NOT_NULL filter may not be enforced for all records in this tenant.',
-            );
-        }
+        // Every record this resource returns has a supplier number, because the default filter
+        // asks for exactly that. Until 2.1.0 the filter was spelled in a way weclapp ignores, so
+        // the listing was every party and this assertion was skipped away instead of failing.
         self::assertNotEmpty($supplier->supplierNumber);
     }
 

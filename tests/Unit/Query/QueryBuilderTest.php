@@ -193,7 +193,7 @@ class QueryBuilderTest extends TestCase
             ->filter('deletedDate', \miralsoft\weclapp\api\Query\FilterOperator::IS_NULL)
             ->build();
 
-        self::assertStringContainsString('deletedDate-is-null=true', $query);
+        self::assertStringContainsString('deletedDate-null=true', $query);
     }
 
     public function test_builds_not_null_filter(): void
@@ -202,7 +202,54 @@ class QueryBuilderTest extends TestCase
             ->filter('externalId', \miralsoft\weclapp\api\Query\FilterOperator::NOT_NULL)
             ->build();
 
-        self::assertStringContainsString('externalId-not-null=true', $query);
+        self::assertStringContainsString('externalId-notnull=true', $query);
+    }
+
+    public function test_builds_not_in_filter(): void
+    {
+        $query = QueryBuilder::new()
+            ->filter('status', \miralsoft\weclapp\api\Query\FilterOperator::NOT_IN, ['CANCELLED', 'VOID'])
+            ->build();
+
+        self::assertStringContainsString('status-notin=', $query);
+    }
+
+    /**
+     * weclapp drops a filter whose operator it does not recognise instead of rejecting the
+     * request, so a misspelled suffix does not fail: it silently returns unfiltered results.
+     * Three of the twelve operators were misspelled until 2.1.0 and nothing noticed for as long
+     * as the library existed. These are the suffixes the live API was measured to honour on
+     * 2026-12-18, each against a tenant with a known distribution, so a wrong one cannot come
+     * back unseen.
+     *
+     * @return array<string, array{\miralsoft\weclapp\api\Query\FilterOperator, string}>
+     */
+    public static function operatorSuffixes(): array
+    {
+        $op = '\miralsoft\weclapp\api\Query\FilterOperator';
+
+        return [
+            'eq'       => [constant("$op::EQ"), '-eq'],
+            'ne'       => [constant("$op::NEQ"), '-ne'],
+            'gt'       => [constant("$op::GT"), '-gt'],
+            'ge'       => [constant("$op::GTE"), '-ge'],
+            'lt'       => [constant("$op::LT"), '-lt'],
+            'le'       => [constant("$op::LTE"), '-le'],
+            'like'     => [constant("$op::LIKE"), '-like'],
+            'ilike'    => [constant("$op::ILIKE"), '-ilike'],
+            'in'       => [constant("$op::IN"), '-in'],
+            'not in'   => [constant("$op::NOT_IN"), '-notin'],
+            'is null'  => [constant("$op::IS_NULL"), '-null'],
+            'not null' => [constant("$op::NOT_NULL"), '-notnull'],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('operatorSuffixes')]
+    public function test_operator_matches_the_suffix_the_api_honours(
+        \miralsoft\weclapp\api\Query\FilterOperator $operator,
+        string $expected,
+    ): void {
+        self::assertSame($expected, $operator->value);
     }
 
     public function test_fluent_interface_returns_same_instance(): void

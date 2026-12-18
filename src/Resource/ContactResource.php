@@ -7,7 +7,6 @@ namespace miralsoft\weclapp\api\Resource;
 use miralsoft\weclapp\api\DTO\ContactDTO;
 use miralsoft\weclapp\api\Exception\NotFoundException;
 use miralsoft\weclapp\api\Exception\WeclappApiException;
-use miralsoft\weclapp\api\Query\FilterOperator;
 use miralsoft\weclapp\api\Query\QueryBuilder;
 
 /**
@@ -28,12 +27,22 @@ class ContactResource extends AbstractResource
     protected string $dtoClass = ContactDTO::class;
 
     /**
-     * Restrict all queries to parties that have a parentPartyId (i.e. are contacts
-     * linked to a parent organisation, not standalone customer/supplier records).
+     * Restrict all queries to persons.
+     *
+     * This used to filter on `parentPartyId` being set, which is what a contact is. That
+     * cannot be done: weclapp returns `parentPartyId: null` on every party, linked contacts
+     * included, so the filter matches nothing. Verified against a live tenant on 2026-12-18 on
+     * an organisation whose own record lists the contact as a stub, while the contact itself
+     * reports no parent and carries no other field naming one.
+     *
+     * `partyType` is the closest thing the API can filter on and it is honest about what it
+     * does: every contact is a person, so no contact is lost, but a private customer is a
+     * person too and is included here. To get the contacts of one organisation, and nothing
+     * else, use {@see findByParentPartyId()}.
      */
     protected function applyDefaultFilters(QueryBuilder $query): QueryBuilder
     {
-        return $query->filter('parentPartyId', FilterOperator::NOT_NULL);
+        return $query->filterEq('partyType', 'PERSON');
     }
 
     /**
@@ -90,22 +99,31 @@ class ContactResource extends AbstractResource
     }
 
     /**
-     * @deprecated Does not work reliably. The weclapp API returns contact objects
-     *             with `parentPartyId: null` even for linked contacts, so this filter
-     *             always returns zero results. Use {@see loadFromStubs()} instead,
-     *             passing CustomerDTO::$contacts.
+     * Load every contact that belongs to the given parent organisation.
      *
-     * @param string $parentPartyId The weclapp UUID of the parent organisation.
+     * Until 2.1.0 this filtered on `parentPartyId-eq` and always returned an empty list,
+     * because weclapp does not populate `parentPartyId` on contact records. The link is only
+     * visible from the other side: the organisation's own record carries its contacts as
+     * stubs. This method therefore reads the parent and resolves those stubs, which is one
+     * request for the parent plus one per contact. For a parent you have already loaded,
+     * call {@see loadFromStubs()} with its `$contacts` directly and save the first request.
+     *
+     * This is a workaround for a defect in the weclapp API, kept deliberately: the filter
+     * cannot be made to work from here. If weclapp ever populates the field, the body of this
+     * method becomes a one-line filter again and nothing else changes.
+     *
+     * @param string $parentPartyId The weclapp ID of the parent organisation.
      * @return list<ContactDTO>
      *
-     * @throws WeclappApiException
+     * @throws NotFoundException   If no party with that ID exists.
+     * @throws WeclappApiException On any other API error.
      */
     public function findByParentPartyId(string $parentPartyId): array
     {
-        /** @var list<ContactDTO> */
-        return $this->listAll(
-            QueryBuilder::new()->filterEq('parentPartyId', $parentPartyId)
-        );
+        $parent = $this->findRaw($parentPartyId);
+        $stubs  = $parent['contacts'] ?? null;
+
+        return is_array($stubs) ? $this->loadFromStubs($stubs) : [];
     }
 
     /**

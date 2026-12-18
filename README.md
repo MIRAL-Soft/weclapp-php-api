@@ -196,7 +196,21 @@ $result = $client->customers()->list(
 // ->filterLte()   less than or equal
 // ->filterIn()    value in list
 // ->filter($field, FilterOperator::IS_NULL)   field is null
+// ->filter($field, FilterOperator::NOT_NULL)  field is set
+// ->filter($field, FilterOperator::NOT_IN, [...])  value not in list
 ```
+
+> **If you are coming from 2.0.0 or earlier, read this.** weclapp drops a filter whose
+> operator it does not recognise instead of rejecting the request, and three of the twelve
+> operators were spelled in a way it does not recognise: `IS_NULL`, `NOT_NULL` and
+> `NOT_IN`. A query using one of them was sent without that condition and came back
+> **unfiltered**, which looks like a result rather than like an error. Corrected in 2.1.0.
+>
+> This affected the library's own resources as well: `customers()`, `suppliers()` and
+> `contacts()` each list and count every party in the tenant up to 2.0.0. On the tenant this
+> was measured on, `customers()->count()` answered 2653 where 2303 is correct,
+> `suppliers()->count()` answered 2653 where 67 is correct. If you stored or compared those
+> numbers, they were wrong, and they change when you update.
 
 ---
 
@@ -348,15 +362,25 @@ foreach ($contacts as $contact) {
 $byEmail = $client->contacts()->findByEmail('max@acme.de');
 ```
 
-> **Why not filter by parentPartyId?**
-> The weclapp API returns contact objects with `parentPartyId: null` even for linked
-> contacts, the `parentPartyId-eq` filter always returns zero results. `loadFromStubs()`
-> using the IDs from the customer's embedded `contacts` array is the only reliable way
-> to load a customer's contacts.
+> **Why the contacts of an organisation cannot be filtered for**
+> weclapp returns `parentPartyId: null` on every contact record, even one that is linked,
+> and the contact carries no other field naming its parent. The link is only visible from
+> the other side: the organisation's own record lists its contacts as stubs. Measured
+> against a live tenant, not inferred from the specification.
 
-> **Deprecated methods:** `findByParentPartyId()` (broken, see above) and
-> `findByCustomer()` (wrong filter field) are both `@deprecated` and will be removed
-> in a future major release.
+`findByParentPartyId()` works again since 2.1.0. It reads the parent and resolves the stubs it
+carries, so it costs one request for the parent plus one per contact. If you already hold the
+parent, pass its `$contacts` to `loadFromStubs()` and save the first request:
+
+```php
+// Both return the same thing. The second one is cheaper if you already have the customer.
+$contacts = $client->contacts()->findByParentPartyId($customer->id);
+$contacts = $client->contacts()->loadFromStubs($customer->contacts);
+```
+
+> **Still deprecated:** `findByCustomer()` filters on `customerId`, which is an internal
+> assignment field and not the party ID, so it returns an empty list for most callers. It will
+> be removed in a future major release.
 
 `loadFromStubs()` skips a stub whose contact has been deleted, because a dangling stub is
 normal. It does not skip anything else: an authentication failure, a 5xx or an exhausted rate
@@ -1649,12 +1673,20 @@ party-specific fields). They always declare the same fields: a unit test compare
 constructors and fails if one of them gains or loses a field on its own. Each corresponds to a
 different endpoint:
 
-| DTO | Endpoint | Key identifier field |
+All four read `/api/v2/party`: weclapp has no `/customer`, `/contact` or `/supplier` endpoint.
+The resources differ in the filter they apply by default.
+
+| DTO | Resource filters to | Key identifier field |
 |---|---|---|
-| `CustomerDTO` | `/api/v2/customer` | `$customerNumber` |
-| `ContactDTO` | `/api/v2/contact` | `$parentPartyId` (parent company) |
-| `SupplierDTO` | `/api/v2/supplier` | `$supplierNumber` |
-| `PartyDTO` | `/api/v2/party` | `$customerNumber` or `$supplierNumber` |
+| `CustomerDTO` | parties with a customer number | `$customerNumber` |
+| `SupplierDTO` | parties with a supplier number | `$supplierNumber` |
+| `ContactDTO` | parties of type `PERSON` | `$firstName` / `$lastName` |
+| `PartyDTO` | nothing, every party | `$customerNumber` or `$supplierNumber` |
+
+`ContactResource` cannot filter to contacts proper, because the field that would say so is
+never populated: see *Contacts* above. Every contact is a person, so none is missed, but a
+private customer is a person too and appears here as well. Use `findByParentPartyId()` when you
+want the contacts of one organisation and nothing else.
 
 **Common / identity fields (all 4 DTOs):**
 
