@@ -10,6 +10,7 @@ use miralsoft\weclapp\api\DTO\PartyDTO;
 use miralsoft\weclapp\api\DTO\SalesInvoiceDTO;
 use miralsoft\weclapp\api\Enum\PaymentStatus;
 use miralsoft\weclapp\api\Enum\SalesInvoiceType;
+use miralsoft\weclapp\api\Exception\NotFoundException;
 use miralsoft\weclapp\api\Exception\WeclappApiException;
 use miralsoft\weclapp\api\Query\QueryBuilder;
 use miralsoft\weclapp\api\Util\WebUrlBuilder;
@@ -117,8 +118,10 @@ class SalesInvoiceResource extends AbstractResource
     /**
      * Fetch a PartyDTO by ID, using the in-memory cache.
      *
-     * Returns null when the party cannot be fetched: the API error is caught here on
-     * purpose, so that one missing party does not fail the listing that asked for it.
+     * Returns null when the party does not exist, so that one deleted party does not fail
+     * the listing that asked for it. Only a 404 is treated that way: an authentication
+     * failure, a 5xx or an exhausted rate limit travels on, because a listing in which every
+     * party silently reads as null is worse than one that fails.
      */
     private function fetchParty(string $partyId): ?PartyDTO
     {
@@ -134,7 +137,7 @@ class SalesInvoiceResource extends AbstractResource
             $this->partyCache[$partyId] = $party;
 
             return $party;
-        } catch (WeclappApiException) {
+        } catch (NotFoundException) {
             return null;
         }
     }

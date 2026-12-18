@@ -20,7 +20,7 @@ use DateTimeImmutable;
  * - $mobile renamed to $mobilePhone1 (correct API key)
  * - $blocked renamed to $customerBlocked (correct API key)
  * - $insolvent renamed to $customerInsolvent (correct API key)
- * - $active removed: use !$customerBlocked or $supplierActive instead
+ * - $active removed: use $customerActive (since 2.1.0), or $supplierActive for the supplier side
  * - $vatRegistrationNumber removed: use $vatIdentificationNumber or $taxId
  * - $currencyName removed: does not exist in the party schema
  * - $paymentTermId renamed to $customerTermOfPaymentId (correct API key)
@@ -170,6 +170,7 @@ final class CustomerDTO extends AbstractDTO
      * @param list<array>                                                                $customerSalesStageHistory         List of sales stage history entries (raw).
      * @param list<array>                                                                $tags                              List of tag objects (raw).
      * @param list<array>                                                                $topics                            List of topic objects (raw).
+     * @param bool         $customerActive                              Whether the party is currently active as a customer.
      */
     public function __construct(
         public readonly string $id,
@@ -309,6 +310,7 @@ final class CustomerDTO extends AbstractDTO
         public readonly array $customerSalesStageHistory,
         public readonly array $tags,
         public readonly array $topics,
+        public readonly bool $customerActive = false,
     ) {
     }
 
@@ -475,6 +477,7 @@ final class CustomerDTO extends AbstractDTO
             customerSalesStageHistory:               self::arr($data, 'customerSalesStageHistory'),
             tags:                                    self::arr($data, 'tags'),
             topics:                                  self::arr($data, 'topics'),
+            customerActive:                          self::bool($data, 'customerActive'),
         );
     }
 

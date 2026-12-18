@@ -44,10 +44,54 @@ The four enum-typed fields are exposed as the raw string, the way `status` alrea
 values they can take are listed on each `@param`, read from the schema: for example
 `reminderSendType` is `MAIL` or `NOTIFICATION`.
 
-**`PartyDTO`**: `customerActive`. **`BankAccountDTO`**: `paymentProviderConnectionId`.
+**`PartyDTO`, `CustomerDTO`, `SupplierDTO`, `ContactDTO`**: `customerActive`, see *Fixed*
+below. **`BankAccountDTO`**: `paymentProviderConnectionId`.
 **`ItemPickDTO`**: `customAttributes`, hydrated into `CustomAttributeDTO`.
 **`SalesOrderItemDTO`**: `costCenterItems`, hydrated into
 `CostCenterWithDistributionPercentageDTO`.
+
+### Fixed
+
+**`customerActive` reaches all four party DTOs.** `PartyDTO`, `CustomerDTO`, `SupplierDTO` and
+`ContactDTO` are four views of one `party` payload and had identical 137-parameter constructors.
+The new field was first carried into `PartyDTO` alone, which left a customer loaded through
+`CustomerResource`, the usual path, unable to see it. All four now declare 138 fields, and a unit
+test compares the four constructors against each other, so the next field cannot land in one of
+them only.
+
+**`QuotationDTO::getDateReminder()` was missing.** Every other date in that class is stored as
+epoch milliseconds and read through an accessor returning `?DateTimeImmutable`:
+`getQuotationDate()`, `getValidFrom()`, `getValidTo()` and the rest. `dateReminder` shipped without
+its counterpart.
+
+### Changed: two error handlers stop swallowing everything
+
+Both caught `WeclappApiException`, the base class of the whole hierarchy, where only a missing
+record was meant. They now catch `NotFoundException`:
+
+- `ContactResource::loadFromStubs()` skipped a stub whose contact no longer exists, which is
+  intended, but it skipped authentication failures, 5xx responses and exhausted rate limits the
+  same way, and returned a short list that looked complete.
+- `SalesInvoiceResource::fetchParty()` returned `null` for a party it could not fetch, whatever the
+  reason, so a listing could come back with every party silently absent.
+
+If you relied on either never throwing, they now can. That is the point: an incomplete result that
+reports success is worse than a failure.
+
+### Security: the API token stays on the tenant host
+
+The token is sent in weclapp's custom `AuthenticationToken` header, installed as a Guzzle default
+header and therefore attached to every request the client makes. Guzzle follows redirects on its
+own and removes `Authorization` and `Cookie` when a redirect changes host, but it has no reason to
+know about a vendor's custom header, so the token would have followed a redirect to any host.
+
+`TokenHostGuard` now sits below the redirect middleware and strips the header from any request not
+addressed to `{tenant}.weclapp.com`. Same-host redirects stay authenticated. The weclapp API does
+not redirect today, which was checked against the heaviest case: an invoice PDF download answers
+200 directly with no redirect hop. A unit test pins both halves, the leak without the guard and the
+stripped header with it, so the guard can be removed again if Guzzle ever handles custom headers
+itself. Injecting your own `GuzzleClient` into `HttpClient` bypasses it; the README shows how to
+install it there.
 
 ### Not included
 

@@ -419,6 +419,15 @@ final class QuotationDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['plannedDeliveryDate' => $this->plannedDeliveryDate], 'plannedDeliveryDate');
     }
+    /**
+     * Returns the follow-up reminder date as a DateTimeImmutable object, or null if not set.
+     *
+     * @since 2.1.0
+     */
+    public function getDateReminder(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['dateReminder' => $this->dateReminder], 'dateReminder');
+    }
 
     /**
      * Returns the net amount as a float, or null if not set.

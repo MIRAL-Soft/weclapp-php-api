@@ -473,7 +473,7 @@ final class PartyDTO extends AbstractDTO
             customerSalesStageHistory:               self::arr($data, 'customerSalesStageHistory'),
             tags:                                    self::arr($data, 'tags'),
             topics:                                  self::arr($data, 'topics'),
-            customerActive:  self::bool($data, 'customerActive'),
+            customerActive:                          self::bool($data, 'customerActive'),
         );
     }
 

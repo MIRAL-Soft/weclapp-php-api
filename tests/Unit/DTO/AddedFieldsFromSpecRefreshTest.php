@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace miralsoft\weclapp\api\Tests\Unit\DTO;
 
 use miralsoft\weclapp\api\DTO\BankAccountDTO;
+use miralsoft\weclapp\api\DTO\ContactDTO;
 use miralsoft\weclapp\api\DTO\CostCenterWithDistributionPercentageDTO;
+use miralsoft\weclapp\api\DTO\CustomerDTO;
 use miralsoft\weclapp\api\DTO\CustomAttributeDTO;
 use miralsoft\weclapp\api\DTO\ItemPickDTO;
 use miralsoft\weclapp\api\DTO\PartyDTO;
@@ -13,6 +15,7 @@ use miralsoft\weclapp\api\DTO\QuotationDTO;
 use miralsoft\weclapp\api\DTO\SalesInvoiceDTO;
 use miralsoft\weclapp\api\DTO\SalesOrderDTO;
 use miralsoft\weclapp\api\DTO\SalesOrderItemDTO;
+use miralsoft\weclapp\api\DTO\SupplierDTO;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -79,6 +82,9 @@ class AddedFieldsFromSpecRefreshTest extends TestCase
                 'ccUserReminder' => [],
             ],
             PartyDTO::class => ['customerActive' => false],
+            CustomerDTO::class => ['customerActive' => false],
+            SupplierDTO::class => ['customerActive' => false],
+            ContactDTO::class => ['customerActive' => false],
             BankAccountDTO::class => ['paymentProviderConnectionId' => null],
             ItemPickDTO::class => ['customAttributes' => []],
             SalesOrderItemDTO::class => ['costCenterItems' => []],
@@ -187,6 +193,11 @@ class AddedFieldsFromSpecRefreshTest extends TestCase
         self::assertSame('sales@example.com', $dto->ccMailReminder);
         self::assertCount(2, $dto->ccUserReminder);
         self::assertSame('tpl-9', $dto->taskTemplateId);
+
+        // dateReminder follows the convention of every other date in this DTO: stored raw,
+        // read through an accessor that converts the epoch milliseconds.
+        self::assertSame('2025-12-17', $dto->getDateReminder()?->format('Y-m-d'));
+        self::assertNull(QuotationDTO::fromArray([])->getDateReminder());
     }
 
     public function test_party_and_bank_account_map_their_new_fields(): void
