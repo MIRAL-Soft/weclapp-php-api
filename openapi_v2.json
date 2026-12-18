@@ -29,6 +29,200 @@
   ],
   "tags": [],
   "paths": {
+    "/absenceType": {
+      "get": {
+        "description": "query absenceType",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offset_qi"
+          },
+          {
+            "$ref": "#/components/parameters/page_qi"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize_qi"
+          },
+          {
+            "$ref": "#/components/parameters/serializeNulls_qb"
+          },
+          {
+            "$ref": "#/components/parameters/sort_qs"
+          },
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          },
+          {
+            "$ref": "#/components/parameters/properties_qs"
+          },
+          {
+            "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/absenceTypeQueryResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query absenceType",
+        "tags": [
+          "absenceType"
+        ]
+      },
+      "post": {
+        "description": "create a absenceType",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/absenceType"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/absenceType"
+                }
+              }
+            },
+            "description": "absenceType create response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "create a absenceType",
+        "tags": [
+          "absenceType"
+        ]
+      }
+    },
+    "/absenceType/count": {
+      "get": {
+        "description": "count absenceType",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/countResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "count absenceType",
+        "tags": [
+          "absenceType"
+        ]
+      }
+    },
+    "/absenceType/id/{id}": {
+      "delete": {
+        "description": "delete a absenceType",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "absenceType delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a absenceType",
+        "tags": [
+          "absenceType"
+        ]
+      },
+      "get": {
+        "description": "query a specific absenceType",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/absenceType"
+                }
+              }
+            },
+            "description": "get by id"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query a specific absenceType",
+        "tags": [
+          "absenceType"
+        ]
+      },
+      "put": {
+        "description": "update absenceType",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/absenceType"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/absenceType"
+                }
+              }
+            },
+            "description": "absenceType update response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "update a absenceType",
+        "tags": [
+          "absenceType"
+        ]
+      }
+    },
     "/accountingTransaction": {
       "get": {
         "description": "query accountingTransaction",
@@ -210,6 +404,488 @@
         "summary": "query a specific accountingTransaction",
         "tags": [
           "accountingTransaction"
+        ]
+      }
+    },
+    "/approval": {
+      "get": {
+        "description": "query approval",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offset_qi"
+          },
+          {
+            "$ref": "#/components/parameters/page_qi"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize_qi"
+          },
+          {
+            "$ref": "#/components/parameters/serializeNulls_qb"
+          },
+          {
+            "$ref": "#/components/parameters/sort_qs"
+          },
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          },
+          {
+            "$ref": "#/components/parameters/properties_qs"
+          },
+          {
+            "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/approvalQueryResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query approval",
+        "tags": [
+          "approval"
+        ]
+      }
+    },
+    "/approval/count": {
+      "get": {
+        "description": "count approval",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/countResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "count approval",
+        "tags": [
+          "approval"
+        ]
+      }
+    },
+    "/approval/id/{id}": {
+      "get": {
+        "description": "query a specific approval",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approval"
+                }
+              }
+            },
+            "description": "get by id"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query a specific approval",
+        "tags": [
+          "approval"
+        ]
+      }
+    },
+    "/approvalGroup": {
+      "get": {
+        "description": "query approvalGroup",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offset_qi"
+          },
+          {
+            "$ref": "#/components/parameters/page_qi"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize_qi"
+          },
+          {
+            "$ref": "#/components/parameters/serializeNulls_qb"
+          },
+          {
+            "$ref": "#/components/parameters/sort_qs"
+          },
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          },
+          {
+            "$ref": "#/components/parameters/properties_qs"
+          },
+          {
+            "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/approvalGroupQueryResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query approvalGroup",
+        "tags": [
+          "approvalGroup"
+        ]
+      },
+      "post": {
+        "description": "create a approvalGroup",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/approvalGroup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approvalGroup"
+                }
+              }
+            },
+            "description": "approvalGroup create response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "create a approvalGroup",
+        "tags": [
+          "approvalGroup"
+        ]
+      }
+    },
+    "/approvalGroup/count": {
+      "get": {
+        "description": "count approvalGroup",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/countResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "count approvalGroup",
+        "tags": [
+          "approvalGroup"
+        ]
+      }
+    },
+    "/approvalGroup/id/{id}": {
+      "delete": {
+        "description": "delete a approvalGroup",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "approvalGroup delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a approvalGroup",
+        "tags": [
+          "approvalGroup"
+        ]
+      },
+      "get": {
+        "description": "query a specific approvalGroup",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approvalGroup"
+                }
+              }
+            },
+            "description": "get by id"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query a specific approvalGroup",
+        "tags": [
+          "approvalGroup"
+        ]
+      },
+      "put": {
+        "description": "update approvalGroup",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/approvalGroup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approvalGroup"
+                }
+              }
+            },
+            "description": "approvalGroup update response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "update a approvalGroup",
+        "tags": [
+          "approvalGroup"
+        ]
+      }
+    },
+    "/approvalRule": {
+      "get": {
+        "description": "query approvalRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offset_qi"
+          },
+          {
+            "$ref": "#/components/parameters/page_qi"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize_qi"
+          },
+          {
+            "$ref": "#/components/parameters/serializeNulls_qb"
+          },
+          {
+            "$ref": "#/components/parameters/sort_qs"
+          },
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          },
+          {
+            "$ref": "#/components/parameters/properties_qs"
+          },
+          {
+            "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/approvalRuleQueryResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query approvalRule",
+        "tags": [
+          "approvalRule"
+        ]
+      },
+      "post": {
+        "description": "create a approvalRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/approvalRule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approvalRule"
+                }
+              }
+            },
+            "description": "approvalRule create response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "create a approvalRule",
+        "tags": [
+          "approvalRule"
+        ]
+      }
+    },
+    "/approvalRule/count": {
+      "get": {
+        "description": "count approvalRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/countResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "count approvalRule",
+        "tags": [
+          "approvalRule"
+        ]
+      }
+    },
+    "/approvalRule/id/{id}": {
+      "delete": {
+        "description": "delete a approvalRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "approvalRule delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a approvalRule",
+        "tags": [
+          "approvalRule"
+        ]
+      },
+      "get": {
+        "description": "query a specific approvalRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approvalRule"
+                }
+              }
+            },
+            "description": "get by id"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query a specific approvalRule",
+        "tags": [
+          "approvalRule"
+        ]
+      },
+      "put": {
+        "description": "update approvalRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/approvalRule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approvalRule"
+                }
+              }
+            },
+            "description": "approvalRule update response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "update a approvalRule",
+        "tags": [
+          "approvalRule"
         ]
       }
     },
@@ -2619,7 +3295,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/articlePrice"
+                  "$ref": "#/components/schemas/standaloneSalesPrice"
                 }
               }
             },
@@ -3349,6 +4025,44 @@
         ]
       }
     },
+    "/attendance/endBreak": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "result": {
+                      "$ref": "#/components/schemas/attendance"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "endBreak response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "attendance"
+        ]
+      }
+    },
     "/attendance/id/{id}": {
       "delete": {
         "description": "delete a attendance",
@@ -3507,6 +4221,44 @@
               }
             },
             "description": "logOn response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "attendance"
+        ]
+      }
+    },
+    "/attendance/startBreak": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "result": {
+                      "$ref": "#/components/schemas/attendance"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "startBreak response"
           },
           "default": {
             "$ref": "#/components/responses/errorResponse"
@@ -3869,6 +4621,43 @@
         "tags": [
           "blanketSalesOrder"
         ]
+      },
+      "post": {
+        "description": "create a blanketSalesOrder",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/blanketSalesOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/blanketSalesOrder"
+                }
+              }
+            },
+            "description": "blanketSalesOrder create response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "create a blanketSalesOrder",
+        "tags": [
+          "blanketSalesOrder"
+        ]
       }
     },
     "/blanketSalesOrder/count": {
@@ -3894,6 +4683,29 @@
       }
     },
     "/blanketSalesOrder/id/{id}": {
+      "delete": {
+        "description": "delete a blanketSalesOrder",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "blanketSalesOrder delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a blanketSalesOrder",
+        "tags": [
+          "blanketSalesOrder"
+        ]
+      },
       "get": {
         "description": "query a specific blanketSalesOrder",
         "parameters": [
@@ -3919,6 +4731,485 @@
         "summary": "query a specific blanketSalesOrder",
         "tags": [
           "blanketSalesOrder"
+        ]
+      },
+      "put": {
+        "description": "update blanketSalesOrder",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/blanketSalesOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/blanketSalesOrder"
+                }
+              }
+            },
+            "description": "blanketSalesOrder update response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "update a blanketSalesOrder",
+        "tags": [
+          "blanketSalesOrder"
+        ]
+      }
+    },
+    "/blanketSalesOrder/id/{id}/downloadLatestBlanketSalesOrderPdf": {
+      "get": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "downloadLatestBlanketSalesOrderPdf response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "blanketSalesOrder"
+        ]
+      }
+    },
+    "/blanketSalesOrder/id/{id}/generateReleases": {
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "firstScheduledDeliveryDate": {
+                    "format": "timestamp",
+                    "type": "integer"
+                  },
+                  "fixReleasedQuantity": {
+                    "type": "boolean"
+                  },
+                  "releasedQuantity": {
+                    "format": "decimal",
+                    "type": "string"
+                  },
+                  "repeatInterval": {
+                    "format": "int32",
+                    "type": "integer"
+                  },
+                  "repeatType": {
+                    "enum": [
+                      "DAY",
+                      "MONTH",
+                      "WEEK",
+                      "YEAR"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "firstScheduledDeliveryDate",
+                  "fixReleasedQuantity",
+                  "repeatInterval",
+                  "repeatType"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "result": {
+                      "$ref": "#/components/schemas/blanketSalesOrder"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "generateReleases response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "blanketSalesOrder"
+        ]
+      }
+    },
+    "/blanketSalesOrder/id/{id}/updateStatus": {
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "CANCELLED",
+                      "CLOSED",
+                      "CONFIRMED",
+                      "ENTRY_IN_PROGRESS"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "result": {
+                      "$ref": "#/components/schemas/blanketSalesOrder"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "updateStatus response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "blanketSalesOrder"
+        ]
+      }
+    },
+    "/businessHolidays": {
+      "get": {
+        "description": "query businessHolidays",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offset_qi"
+          },
+          {
+            "$ref": "#/components/parameters/page_qi"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize_qi"
+          },
+          {
+            "$ref": "#/components/parameters/serializeNulls_qb"
+          },
+          {
+            "$ref": "#/components/parameters/sort_qs"
+          },
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          },
+          {
+            "$ref": "#/components/parameters/properties_qs"
+          },
+          {
+            "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/businessHolidaysQueryResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query businessHolidays",
+        "tags": [
+          "businessHolidays"
+        ]
+      },
+      "post": {
+        "description": "create a businessHolidays",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/businessHolidays"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/businessHolidays"
+                }
+              }
+            },
+            "description": "businessHolidays create response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "create a businessHolidays",
+        "tags": [
+          "businessHolidays"
+        ]
+      }
+    },
+    "/businessHolidays/count": {
+      "get": {
+        "description": "count businessHolidays",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/countResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "count businessHolidays",
+        "tags": [
+          "businessHolidays"
+        ]
+      }
+    },
+    "/businessHolidays/id/{id}": {
+      "delete": {
+        "description": "delete a businessHolidays",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "businessHolidays delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a businessHolidays",
+        "tags": [
+          "businessHolidays"
+        ]
+      },
+      "get": {
+        "description": "query a specific businessHolidays",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/businessHolidays"
+                }
+              }
+            },
+            "description": "get by id"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query a specific businessHolidays",
+        "tags": [
+          "businessHolidays"
+        ]
+      },
+      "put": {
+        "description": "update businessHolidays",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/businessHolidays"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/businessHolidays"
+                }
+              }
+            },
+            "description": "businessHolidays update response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "update a businessHolidays",
+        "tags": [
+          "businessHolidays"
+        ]
+      }
+    },
+    "/businessHolidays/id/{id}/importCalendarData": {
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "in": "query",
+            "name": "employeeId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "*/*": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            },
+            "application/pdf": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            },
+            "image/png": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "result": {
+                      "$ref": "#/components/schemas/calendarImportResult"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "importCalendarData response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "businessHolidays"
         ]
       }
     },
@@ -4900,6 +6191,29 @@
       }
     },
     "/cashAccount/id/{id}": {
+      "delete": {
+        "description": "delete a cashAccount",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "cashAccount delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a cashAccount",
+        "tags": [
+          "cashAccount"
+        ]
+      },
       "get": {
         "description": "query a specific cashAccount",
         "parameters": [
@@ -7449,6 +8763,7 @@
                       "contractItem",
                       "crmEvent",
                       "customer",
+                      "incomingBooking",
                       "incomingGoods",
                       "incomingGoodsItem",
                       "opportunity",
@@ -7456,6 +8771,7 @@
                       "party",
                       "performanceRecord",
                       "performanceRecordItem",
+                      "pick",
                       "productionOrder",
                       "productionOrderItem",
                       "project",
@@ -8933,6 +10249,100 @@
         ]
       }
     },
+    "/employee": {
+      "get": {
+        "description": "query employee",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offset_qi"
+          },
+          {
+            "$ref": "#/components/parameters/page_qi"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize_qi"
+          },
+          {
+            "$ref": "#/components/parameters/serializeNulls_qb"
+          },
+          {
+            "$ref": "#/components/parameters/sort_qs"
+          },
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          },
+          {
+            "$ref": "#/components/parameters/properties_qs"
+          },
+          {
+            "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/employeeQueryResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query employee",
+        "tags": [
+          "employee"
+        ]
+      }
+    },
+    "/employee/count": {
+      "get": {
+        "description": "count employee",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/countResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "count employee",
+        "tags": [
+          "employee"
+        ]
+      }
+    },
+    "/employee/id/{id}": {
+      "get": {
+        "description": "query a specific employee",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/employee"
+                }
+              }
+            },
+            "description": "get by id"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query a specific employee",
+        "tags": [
+          "employee"
+        ]
+      }
+    },
     "/externalConnection": {
       "get": {
         "description": "query externalConnection",
@@ -9417,6 +10827,73 @@
         "tags": [
           "fulfillmentProvider"
         ]
+      },
+      "post": {
+        "description": "create a fulfillmentProvider",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/fulfillmentProvider"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/fulfillmentProvider"
+                }
+              }
+            },
+            "description": "fulfillmentProvider create response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "create a fulfillmentProvider",
+        "tags": [
+          "fulfillmentProvider"
+        ]
+      }
+    },
+    "/fulfillmentProvider/activeFulfillmentProviders": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "result": {
+                      "items": {
+                        "$ref": "#/components/schemas/fulfillmentProvider"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "activeFulfillmentProviders response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "fulfillmentProvider"
+        ]
       }
     },
     "/fulfillmentProvider/count": {
@@ -9442,6 +10919,29 @@
       }
     },
     "/fulfillmentProvider/id/{id}": {
+      "delete": {
+        "description": "delete a fulfillmentProvider",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "fulfillmentProvider delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a fulfillmentProvider",
+        "tags": [
+          "fulfillmentProvider"
+        ]
+      },
       "get": {
         "description": "query a specific fulfillmentProvider",
         "parameters": [
@@ -9468,145 +10968,45 @@
         "tags": [
           "fulfillmentProvider"
         ]
-      }
-    },
-    "/internalTransportReference": {
-      "get": {
-        "description": "query internalTransportReference",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/offset_qi"
-          },
-          {
-            "$ref": "#/components/parameters/page_qi"
-          },
-          {
-            "$ref": "#/components/parameters/pageSize_qi"
-          },
-          {
-            "$ref": "#/components/parameters/serializeNulls_qb"
-          },
-          {
-            "$ref": "#/components/parameters/sort_qs"
-          },
-          {
-            "$ref": "#/components/parameters/filter_qs"
-          },
-          {
-            "$ref": "#/components/parameters/properties_qs"
-          },
-          {
-            "$ref": "#/components/parameters/includeReferencedEntities_qs"
-          }
-        ],
-        "responses": {
-          "200": {
-            "$ref": "#/components/responses/internalTransportReferenceQueryResponse"
-          },
-          "default": {
-            "$ref": "#/components/responses/errorResponse"
-          }
-        },
-        "summary": "query internalTransportReference",
-        "tags": [
-          "internalTransportReference"
-        ]
-      }
-    },
-    "/internalTransportReference/count": {
-      "get": {
-        "description": "count internalTransportReference",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/filter_qs"
-          }
-        ],
-        "responses": {
-          "200": {
-            "$ref": "#/components/responses/countResponse"
-          },
-          "default": {
-            "$ref": "#/components/responses/errorResponse"
-          }
-        },
-        "summary": "count internalTransportReference",
-        "tags": [
-          "internalTransportReference"
-        ]
-      }
-    },
-    "/internalTransportReference/id/{id}": {
-      "get": {
-        "description": "query a specific internalTransportReference",
+      },
+      "put": {
+        "description": "update fulfillmentProvider",
         "parameters": [
           {
             "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/fulfillmentProvider"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/internalTransportReference"
+                  "$ref": "#/components/schemas/fulfillmentProvider"
                 }
               }
             },
-            "description": "get by id"
+            "description": "fulfillmentProvider update response"
           },
           "default": {
             "$ref": "#/components/responses/errorResponse"
           }
         },
-        "summary": "query a specific internalTransportReference",
+        "summary": "update a fulfillmentProvider",
         "tags": [
-          "internalTransportReference"
-        ]
-      }
-    },
-    "/internalTransportReference/id/{id}/downloadLatestLabel": {
-      "get": {
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/id_ps"
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "*/*": {
-                "schema": {
-                  "format": "binary",
-                  "type": "string"
-                }
-              },
-              "application/pdf": {
-                "schema": {
-                  "format": "binary",
-                  "type": "string"
-                }
-              },
-              "image/jpeg": {
-                "schema": {
-                  "format": "binary",
-                  "type": "string"
-                }
-              },
-              "image/png": {
-                "schema": {
-                  "format": "binary",
-                  "type": "string"
-                }
-              }
-            },
-            "description": "downloadLatestLabel response"
-          },
-          "default": {
-            "$ref": "#/components/responses/errorResponse"
-          }
-        },
-        "tags": [
-          "internalTransportReference"
+          "fulfillmentProvider"
         ]
       }
     },
@@ -10460,100 +11860,6 @@
         ]
       }
     },
-    "/loadingEquipmentIdentifier": {
-      "get": {
-        "description": "query loadingEquipmentIdentifier",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/offset_qi"
-          },
-          {
-            "$ref": "#/components/parameters/page_qi"
-          },
-          {
-            "$ref": "#/components/parameters/pageSize_qi"
-          },
-          {
-            "$ref": "#/components/parameters/serializeNulls_qb"
-          },
-          {
-            "$ref": "#/components/parameters/sort_qs"
-          },
-          {
-            "$ref": "#/components/parameters/filter_qs"
-          },
-          {
-            "$ref": "#/components/parameters/properties_qs"
-          },
-          {
-            "$ref": "#/components/parameters/includeReferencedEntities_qs"
-          }
-        ],
-        "responses": {
-          "200": {
-            "$ref": "#/components/responses/loadingEquipmentIdentifierQueryResponse"
-          },
-          "default": {
-            "$ref": "#/components/responses/errorResponse"
-          }
-        },
-        "summary": "query loadingEquipmentIdentifier",
-        "tags": [
-          "loadingEquipmentIdentifier"
-        ]
-      }
-    },
-    "/loadingEquipmentIdentifier/count": {
-      "get": {
-        "description": "count loadingEquipmentIdentifier",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/filter_qs"
-          }
-        ],
-        "responses": {
-          "200": {
-            "$ref": "#/components/responses/countResponse"
-          },
-          "default": {
-            "$ref": "#/components/responses/errorResponse"
-          }
-        },
-        "summary": "count loadingEquipmentIdentifier",
-        "tags": [
-          "loadingEquipmentIdentifier"
-        ]
-      }
-    },
-    "/loadingEquipmentIdentifier/id/{id}": {
-      "get": {
-        "description": "query a specific loadingEquipmentIdentifier",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/id_ps"
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/loadingEquipmentIdentifier"
-                }
-              }
-            },
-            "description": "get by id"
-          },
-          "default": {
-            "$ref": "#/components/responses/errorResponse"
-          }
-        },
-        "summary": "query a specific loadingEquipmentIdentifier",
-        "tags": [
-          "loadingEquipmentIdentifier"
-        ]
-      }
-    },
     "/mailTemplate": {
       "get": {
         "description": "query mailTemplate",
@@ -11281,6 +12587,43 @@
         "tags": [
           "numberRange"
         ]
+      },
+      "post": {
+        "description": "create a numberRange",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/numberRange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/numberRange"
+                }
+              }
+            },
+            "description": "numberRange create response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "create a numberRange",
+        "tags": [
+          "numberRange"
+        ]
       }
     },
     "/numberRange/count": {
@@ -11306,6 +12649,29 @@
       }
     },
     "/numberRange/id/{id}": {
+      "delete": {
+        "description": "delete a numberRange",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "numberRange delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a numberRange",
+        "tags": [
+          "numberRange"
+        ]
+      },
       "get": {
         "description": "query a specific numberRange",
         "parameters": [
@@ -11329,6 +12695,46 @@
           }
         },
         "summary": "query a specific numberRange",
+        "tags": [
+          "numberRange"
+        ]
+      },
+      "put": {
+        "description": "update numberRange",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/numberRange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/numberRange"
+                }
+              }
+            },
+            "description": "numberRange update response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "update a numberRange",
         "tags": [
           "numberRange"
         ]
@@ -15134,6 +16540,9 @@
           },
           {
             "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          },
+          {
+            "$ref": "#/components/parameters/additionalProperties_qs"
           }
         ],
         "responses": {
@@ -15725,6 +17134,66 @@
         ]
       }
     },
+    "/purchaseInvoice/id/{id}/updateStatus": {
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "CANCELLED",
+                      "DOCUMENT_CREATED",
+                      "ENTRY_COMPLETED",
+                      "INVOICE_CHECKED",
+                      "INVOICE_RECEIVED",
+                      "INVOICE_VERIFICATION",
+                      "NEW",
+                      "OPEN_ITEM_CREATED"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "result": {
+                      "$ref": "#/components/schemas/statusUpdateResult"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "updateStatus response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "purchaseInvoice"
+        ]
+      }
+    },
     "/purchaseInvoice/startInvoiceDocumentProcessing/multipartUpload": {
       "post": {
         "requestBody": {
@@ -16000,6 +17469,9 @@
           },
           {
             "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          },
+          {
+            "$ref": "#/components/parameters/additionalProperties_qs"
           }
         ],
         "responses": {
@@ -16918,6 +18390,64 @@
               }
             },
             "description": "updatePrices response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "tags": [
+          "quotation"
+        ]
+      }
+    },
+    "/quotation/id/{id}/updateStatus": {
+      "post": {
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "ACCEPTED",
+                      "CANCELLED",
+                      "ENTRY_COMPLETED",
+                      "INQUIRED",
+                      "OPEN",
+                      "REJECTED"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "result": {
+                      "$ref": "#/components/schemas/statusUpdateResult"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "updateStatus response"
           },
           "default": {
             "$ref": "#/components/responses/errorResponse"
@@ -18110,6 +19640,200 @@
         ]
       }
     },
+    "/salesChannelAccountingData": {
+      "get": {
+        "description": "query salesChannelAccountingData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offset_qi"
+          },
+          {
+            "$ref": "#/components/parameters/page_qi"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize_qi"
+          },
+          {
+            "$ref": "#/components/parameters/serializeNulls_qb"
+          },
+          {
+            "$ref": "#/components/parameters/sort_qs"
+          },
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          },
+          {
+            "$ref": "#/components/parameters/properties_qs"
+          },
+          {
+            "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/salesChannelAccountingDataQueryResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query salesChannelAccountingData",
+        "tags": [
+          "salesChannelAccountingData"
+        ]
+      },
+      "post": {
+        "description": "create a salesChannelAccountingData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/distributionChannelAccountingData"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/distributionChannelAccountingData"
+                }
+              }
+            },
+            "description": "salesChannelAccountingData create response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "create a salesChannelAccountingData",
+        "tags": [
+          "salesChannelAccountingData"
+        ]
+      }
+    },
+    "/salesChannelAccountingData/count": {
+      "get": {
+        "description": "count salesChannelAccountingData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/countResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "count salesChannelAccountingData",
+        "tags": [
+          "salesChannelAccountingData"
+        ]
+      }
+    },
+    "/salesChannelAccountingData/id/{id}": {
+      "delete": {
+        "description": "delete a salesChannelAccountingData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "salesChannelAccountingData delete response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "delete a salesChannelAccountingData",
+        "tags": [
+          "salesChannelAccountingData"
+        ]
+      },
+      "get": {
+        "description": "query a specific salesChannelAccountingData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/distributionChannelAccountingData"
+                }
+              }
+            },
+            "description": "get by id"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query a specific salesChannelAccountingData",
+        "tags": [
+          "salesChannelAccountingData"
+        ]
+      },
+      "put": {
+        "description": "update salesChannelAccountingData",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          },
+          {
+            "$ref": "#/components/parameters/dryRun_qb"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/distributionChannelAccountingData"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/distributionChannelAccountingData"
+                }
+              }
+            },
+            "description": "salesChannelAccountingData update response"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "update a salesChannelAccountingData",
+        "tags": [
+          "salesChannelAccountingData"
+        ]
+      }
+    },
     "/salesInvoice": {
       "get": {
         "description": "query salesInvoice",
@@ -18137,6 +19861,9 @@
           },
           {
             "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          },
+          {
+            "$ref": "#/components/parameters/additionalProperties_qs"
           }
         ],
         "responses": {
@@ -26505,6 +28232,100 @@
           "workScheduleProfile"
         ]
       }
+    },
+    "/workingTimeRule": {
+      "get": {
+        "description": "query workingTimeRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/offset_qi"
+          },
+          {
+            "$ref": "#/components/parameters/page_qi"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize_qi"
+          },
+          {
+            "$ref": "#/components/parameters/serializeNulls_qb"
+          },
+          {
+            "$ref": "#/components/parameters/sort_qs"
+          },
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          },
+          {
+            "$ref": "#/components/parameters/properties_qs"
+          },
+          {
+            "$ref": "#/components/parameters/includeReferencedEntities_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/workingTimeRuleQueryResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query workingTimeRule",
+        "tags": [
+          "workingTimeRule"
+        ]
+      }
+    },
+    "/workingTimeRule/count": {
+      "get": {
+        "description": "count workingTimeRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/filter_qs"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/countResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "count workingTimeRule",
+        "tags": [
+          "workingTimeRule"
+        ]
+      }
+    },
+    "/workingTimeRule/id/{id}": {
+      "get": {
+        "description": "query a specific workingTimeRule",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/id_ps"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/workingTimeRule"
+                }
+              }
+            },
+            "description": "get by id"
+          },
+          "default": {
+            "$ref": "#/components/responses/errorResponse"
+          }
+        },
+        "summary": "query a specific workingTimeRule",
+        "tags": [
+          "workingTimeRule"
+        ]
+      }
     }
   },
   "components": {
@@ -26607,6 +28428,24 @@
     },
     "requestBodies": {},
     "responses": {
+      "absenceTypeQueryResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "$ref": "#/components/schemas/absenceType"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "absenceType response"
+      },
       "accountingTransactionQueryResponse": {
         "content": {
           "application/json": {
@@ -26624,6 +28463,60 @@
           }
         },
         "description": "accountingTransaction response"
+      },
+      "approvalGroupQueryResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "$ref": "#/components/schemas/approvalGroup"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "approvalGroup response"
+      },
+      "approvalQueryResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "$ref": "#/components/schemas/approval"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "approval response"
+      },
+      "approvalRuleQueryResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "$ref": "#/components/schemas/approvalRule"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "approvalRule response"
       },
       "archivedEmailQueryResponse": {
         "content": {
@@ -26722,7 +28615,7 @@
               "properties": {
                 "result": {
                   "items": {
-                    "$ref": "#/components/schemas/articlePrice"
+                    "$ref": "#/components/schemas/standaloneSalesPrice"
                   },
                   "type": "array"
                 }
@@ -26911,6 +28804,24 @@
           }
         },
         "description": "blanketSalesOrder response"
+      },
+      "businessHolidaysQueryResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "$ref": "#/components/schemas/businessHolidays"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "businessHolidays response"
       },
       "calendarEventQueryResponse": {
         "content": {
@@ -27342,6 +29253,24 @@
         },
         "description": "document response"
       },
+      "employeeQueryResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "$ref": "#/components/schemas/employee"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "employee response"
+      },
       "errorResponse": {
         "content": {
           "application/json": {
@@ -27405,24 +29334,6 @@
           }
         },
         "description": "fulfillmentProvider response"
-      },
-      "internalTransportReferenceQueryResponse": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "properties": {
-                "result": {
-                  "items": {
-                    "$ref": "#/components/schemas/internalTransportReference"
-                  },
-                  "type": "array"
-                }
-              },
-              "type": "object"
-            }
-          }
-        },
-        "description": "internalTransportReference response"
       },
       "leadRatingQueryResponse": {
         "content": {
@@ -27495,24 +29406,6 @@
           }
         },
         "description": "legalForm response"
-      },
-      "loadingEquipmentIdentifierQueryResponse": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "properties": {
-                "result": {
-                  "items": {
-                    "$ref": "#/components/schemas/loadingEquipmentIdentifier"
-                  },
-                  "type": "array"
-                }
-              },
-              "type": "object"
-            }
-          }
-        },
-        "description": "loadingEquipmentIdentifier response"
       },
       "mailTemplateQueryResponse": {
         "content": {
@@ -27919,6 +29812,13 @@
                         "type": "boolean"
                       },
                       "type": "array"
+                    },
+                    "itemCount": {
+                      "items": {
+                        "format": "int32",
+                        "type": "integer"
+                      },
+                      "type": "array"
                     }
                   },
                   "type": "object"
@@ -28049,6 +29949,18 @@
           "application/json": {
             "schema": {
               "properties": {
+                "additionalProperties": {
+                  "properties": {
+                    "itemCount": {
+                      "items": {
+                        "format": "int32",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
                 "result": {
                   "items": {
                     "$ref": "#/components/schemas/purchaseInvoice"
@@ -28085,6 +29997,24 @@
           "application/json": {
             "schema": {
               "properties": {
+                "additionalProperties": {
+                  "properties": {
+                    "itemCount": {
+                      "items": {
+                        "format": "int32",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "legacy": {
+                      "items": {
+                        "type": "boolean"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
                 "result": {
                   "items": {
                     "$ref": "#/components/schemas/quotation"
@@ -28188,11 +30118,41 @@
         },
         "description": "remotePrintJob response"
       },
+      "salesChannelAccountingDataQueryResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "$ref": "#/components/schemas/distributionChannelAccountingData"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "salesChannelAccountingData response"
+      },
       "salesInvoiceQueryResponse": {
         "content": {
           "application/json": {
             "schema": {
               "properties": {
+                "additionalProperties": {
+                  "properties": {
+                    "itemCount": {
+                      "items": {
+                        "format": "int32",
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
                 "result": {
                   "items": {
                     "$ref": "#/components/schemas/salesInvoice"
@@ -28276,6 +30236,13 @@
                     "invoicedServices": {
                       "items": {
                         "$ref": "#/components/schemas/amount"
+                      },
+                      "type": "array"
+                    },
+                    "itemCount": {
+                      "items": {
+                        "format": "int32",
+                        "type": "integer"
                       },
                       "type": "array"
                     },
@@ -28826,9 +30793,143 @@
           }
         },
         "description": "workScheduleProfile response"
+      },
+      "workingTimeRuleQueryResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "result": {
+                  "items": {
+                    "$ref": "#/components/schemas/workingTimeRule"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            }
+          }
+        },
+        "description": "workingTimeRule response"
       }
     },
     "schemas": {
+      "absenceType": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "abbreviation": {
+                "maxLength": 3,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "active": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "allowHalfDayRequests": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "filterable": false,
+                  "required": true
+                }
+              },
+              "color": {
+                "$ref": "#/components/schemas/absenceTypeColor",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "ignoredInResourceUtilization": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "name": {
+                "maxLength": 1000,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "reducesLeaveEntitlement": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "workTimeTrackingNecessary": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "filterable": false,
+                  "required": true
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "absenceTypeColor": {
+        "enum": [
+          "CALENDAR_BLUE",
+          "CALENDAR_BLUE_GREY",
+          "CALENDAR_BROWN",
+          "CALENDAR_CYAN",
+          "CALENDAR_DEEP_ORANGE",
+          "CALENDAR_GLACIER",
+          "CALENDAR_GREEN",
+          "CALENDAR_GREY",
+          "CALENDAR_INDIGO",
+          "CALENDAR_LIME",
+          "CALENDAR_ORANGE",
+          "CALENDAR_PINK",
+          "CALENDAR_PURPLE",
+          "CALENDAR_RED",
+          "CALENDAR_TEAL",
+          "CALENDAR_YELLOW",
+          "NO_COLOR"
+        ],
+        "type": "string"
+      },
+      "abstractApprover": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "groupId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "approvalGroup",
+                  "service": "approvalGroup"
+                }
+              },
+              "personId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "service": "user"
+                }
+              },
+              "positionNumber": {
+                "format": "int32",
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
       "abstractBillOfMaterial": {
         "allOf": [
           {
@@ -28861,7 +30962,7 @@
       "abstractBookRecord": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/abstractEntity"
+            "$ref": "#/components/schemas/abstractEntityWithCustomAttributes"
           },
           {
             "properties": {
@@ -28912,6 +31013,29 @@
                 "x-weclapp": {
                   "entity": "storagePlace",
                   "service": "storagePlace"
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "abstractEmployeeTemporalAssignment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "endDate": {
+                "format": "timestamp",
+                "type": "integer"
+              },
+              "startDate": {
+                "format": "timestamp",
+                "type": "integer",
+                "x-weclapp": {
+                  "required": true
                 }
               }
             },
@@ -29495,6 +31619,270 @@
         ],
         "type": "string"
       },
+      "approval": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "active": {
+                "readOnly": true,
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "approverStatuses": {
+                "items": {
+                  "$ref": "#/components/schemas/approverStatus"
+                },
+                "readOnly": true,
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "currentApproverStatusId": {
+                "readOnly": true,
+                "type": "string"
+              },
+              "currentStatusType": {
+                "$ref": "#/components/schemas/approvalStatusType",
+                "readOnly": true,
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "entityId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "entityName": {
+                "maxLength": 255,
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "note": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "requesterId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "required": true,
+                  "service": "user"
+                }
+              },
+              "ruleId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "approvalRule",
+                  "required": true,
+                  "service": "approvalRule"
+                }
+              }
+            },
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "approverStatuses": "approverStatus"
+            }
+          }
+        ]
+      },
+      "approvalGroup": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "description": {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              "members": {
+                "items": {
+                  "$ref": "#/components/schemas/onlyId"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "entity": "user",
+                  "filterable": false,
+                  "service": "user"
+                }
+              },
+              "name": {
+                "maxLength": 1000,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              }
+            },
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "members": "user",
+              "members.userRoles": "userRole"
+            }
+          }
+        ]
+      },
+      "approvalRule": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "active": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "approvers": {
+                "items": {
+                  "$ref": "#/components/schemas/approver"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "conditionAmount": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "type": "string"
+              },
+              "conditionType": {
+                "$ref": "#/components/schemas/approvalRuleConditionType"
+              },
+              "event": {
+                "$ref": "#/components/schemas/approvalRuleEvent",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "name": {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              "requesterGroupId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "approvalGroup",
+                  "service": "approvalGroup"
+                }
+              },
+              "requesterPersonId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "service": "user"
+                }
+              },
+              "salesInvoiceTypes": {
+                "items": {
+                  "$ref": "#/components/schemas/salesInvoiceType"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              }
+            },
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "approvers": "abstractApprover"
+            }
+          }
+        ]
+      },
+      "approvalRuleConditionType": {
+        "enum": [
+          "HEADER_DISCOUNT_FROM",
+          "HEADER_SURCHARGE_FROM",
+          "ITEM_DISCOUNT_FROM",
+          "MARGIN_AMOUNT_FROM",
+          "MARGIN_PERCENTAGE_FROM",
+          "TOTAL_GROSS_AMOUNT_FROM",
+          "TOTAL_NET_AMOUNT_FROM"
+        ],
+        "type": "string"
+      },
+      "approvalRuleEvent": {
+        "enum": [
+          "PURCHASE_INVOICE_CHECKED",
+          "PURCHASE_INVOICE_ENTRY_COMPLETED",
+          "PURCHASE_INVOICE_OPEN_ITEM_CREATED",
+          "PURCHASE_INVOICE_VERIFICATION_STARTED",
+          "PURCHASE_ORDER_CONFIRMED",
+          "PURCHASE_ORDER_DOCUMENTS_PRINTED",
+          "PURCHASE_ORDER_ENTRY_COMPLETED",
+          "QUOTATION_ENTRY_COMPLETED",
+          "SALES_INVOICE_DOCUMENT_CREATED",
+          "SALES_INVOICE_ENTRY_COMPLETED",
+          "SALES_INVOICE_OPEN_ITEM_CREATED",
+          "SALES_ORDER_ORDER_CONFIRMATION_PRINTED"
+        ],
+        "type": "string"
+      },
+      "approvalStatusType": {
+        "enum": [
+          "APPROVED",
+          "OPEN",
+          "REJECTED"
+        ],
+        "type": "string"
+      },
+      "approver": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractApprover"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "approverStatus": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractApprover"
+          },
+          {
+            "properties": {
+              "status": {
+                "$ref": "#/components/schemas/approvalStatusType",
+                "readOnly": true,
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "userId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "filterable": false,
+                  "service": "user"
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
       "archivedEmail": {
         "allOf": [
           {
@@ -29653,7 +32041,7 @@
               },
               "articlePrices": {
                 "items": {
-                  "$ref": "#/components/schemas/articlePriceWithoutArticleReference"
+                  "$ref": "#/components/schemas/salesPrice"
                 },
                 "type": "array",
                 "x-weclapp": {
@@ -30018,8 +32406,13 @@
               "articleAlternativeQuantities": "articleAlternativeQuantity",
               "articleCalculationPrices": "articleCalculationPrice",
               "articleCategory": "articleCategory",
+              "articleCategory.articleAccountingCode": "customValue",
+              "articleCategory.costType": "costType",
+              "articleCategory.parentCategory": "articleCategory",
+              "articleCategory.purchaseCostCenter": "costCenter",
+              "articleCategory.salesCostCenter": "costCenter",
               "articleImages": "articleImage",
-              "articlePrices": "articlePriceWithoutArticleReference",
+              "articlePrices": "salesPrice",
               "articlePrices.currency": "currency",
               "articlePrices.customer": "party",
               "articlePrices.reductionAdditions": "reductionAddition",
@@ -30028,7 +32421,7 @@
               "baseArticlePackagingUnitStructure.articleCalculationPrices": "articleCalculationPrice",
               "baseArticlePackagingUnitStructure.articleCategory": "articleCategory",
               "baseArticlePackagingUnitStructure.articleImages": "articleImage",
-              "baseArticlePackagingUnitStructure.articlePrices": "articlePriceWithoutArticleReference",
+              "baseArticlePackagingUnitStructure.articlePrices": "salesPrice",
               "baseArticlePackagingUnitStructure.customerArticleNumbers": "customerSpecificArticleAttributes",
               "baseArticlePackagingUnitStructure.defaultStoragePlaces": "storagePlace",
               "baseArticlePackagingUnitStructure.loadingEquipmentIdentifiers": "loadingEquipmentIdentifier",
@@ -30215,7 +32608,19 @@
                 }
               }
             },
-            "type": "object"
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "articleAccountingCode": "customValue",
+              "costType": "costType",
+              "parentCategory": "articleCategory",
+              "parentCategory.articleAccountingCode": "customValue",
+              "parentCategory.costType": "costType",
+              "parentCategory.parentCategory": "articleCategory",
+              "parentCategory.purchaseCostCenter": "costCenter",
+              "parentCategory.salesCostCenter": "costCenter",
+              "purchaseCostCenter": "costCenter",
+              "salesCostCenter": "costCenter"
+            }
           }
         ]
       },
@@ -30306,163 +32711,6 @@
           }
         ]
       },
-      "articlePrice": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/articlePriceWithoutArticleReference"
-          },
-          {
-            "properties": {
-              "articleId": {
-                "type": "string",
-                "x-weclapp": {
-                  "entity": "article",
-                  "required": true,
-                  "service": "article"
-                }
-              }
-            },
-            "type": "object",
-            "x-weclapp-filterPaths": {
-              "article": "article",
-              "article.articleAlternativeQuantities": "articleAlternativeQuantity",
-              "article.articleCalculationPrices": "articleCalculationPrice",
-              "article.articleCategory": "articleCategory",
-              "article.articleImages": "articleImage",
-              "article.articlePrices": "articlePriceWithoutArticleReference",
-              "article.customerArticleNumbers": "customerSpecificArticleAttributes",
-              "article.defaultStoragePlaces": "storagePlace",
-              "article.loadingEquipmentIdentifiers": "loadingEquipmentIdentifier",
-              "article.productionBillOfMaterialItems": "abstractBillOfMaterial",
-              "article.quantityConversions": "quantityConversion",
-              "article.salesBillOfMaterialItems": "abstractBillOfMaterial",
-              "article.stocks": "warehouseStock",
-              "article.supplySources": "supplySource",
-              "article.unit": "unit",
-              "currency": "currency",
-              "customer": "party",
-              "customer.addresses": "address",
-              "customer.bankAccounts": "partyBankAccount",
-              "customer.commissionSalesPartners": "commissionSalesPartner",
-              "customer.contacts": "party",
-              "customer.currency": "currency",
-              "customer.customerCategory": "customValue",
-              "customer.deliveryAddress": "address",
-              "customer.invoiceAddress": "address",
-              "customer.invoiceRecipient": "party",
-              "customer.leadSource": "customValue",
-              "customer.onlineAccounts": "onlineAccount",
-              "customer.parentParty": "party",
-              "customer.partyEmailAddresses": "partyEmailAddresses",
-              "customer.partyHabitualExporterLettersOfIntent": "partyHabitualExporterLetterOfIntent",
-              "customer.personDepartment": "customValue",
-              "customer.personRole": "customValue",
-              "customer.primaryAddress": "address",
-              "customer.primaryContact": "party",
-              "customer.region": "region",
-              "customer.responsibleUser": "user",
-              "reductionAdditions": "reductionAddition"
-            }
-          }
-        ]
-      },
-      "articlePriceWithoutArticleReference": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/articlePriceWithoutSalesChannel"
-          },
-          {
-            "properties": {
-              "salesChannel": {
-                "$ref": "#/components/schemas/distributionChannel",
-                "x-weclapp": {
-                  "required": true
-                }
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "articlePriceWithoutSalesChannel": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/abstractEntity"
-          },
-          {
-            "properties": {
-              "currencyId": {
-                "type": "string",
-                "x-weclapp": {
-                  "entity": "currency",
-                  "required": true,
-                  "service": "currency"
-                }
-              },
-              "customerId": {
-                "type": "string",
-                "x-weclapp": {
-                  "entity": "party",
-                  "service": "party"
-                }
-              },
-              "description": {
-                "maxLength": 255,
-                "type": "string"
-              },
-              "endDate": {
-                "format": "timestamp",
-                "type": "integer"
-              },
-              "lastModifiedByUserId": {
-                "readOnly": true,
-                "type": "string",
-                "x-weclapp": {
-                  "entity": "user",
-                  "required": true,
-                  "service": "user"
-                }
-              },
-              "price": {
-                "format": "decimal",
-                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
-                "type": "string",
-                "x-weclapp": {
-                  "required": true
-                }
-              },
-              "priceScaleType": {
-                "$ref": "#/components/schemas/priceScaleType",
-                "x-weclapp": {
-                  "required": true
-                }
-              },
-              "priceScaleValue": {
-                "format": "decimal",
-                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
-                "type": "string",
-                "x-weclapp": {
-                  "required": true
-                }
-              },
-              "reductionAdditions": {
-                "items": {
-                  "$ref": "#/components/schemas/reductionAddition"
-                },
-                "type": "array",
-                "x-weclapp": {
-                  "filterable": false
-                }
-              },
-              "startDate": {
-                "format": "timestamp",
-                "type": "integer"
-              }
-            },
-            "type": "object"
-          }
-        ]
-      },
       "articleSupplySource": {
         "allOf": [
           {
@@ -30472,7 +32720,7 @@
             "properties": {
               "articlePrices": {
                 "items": {
-                  "$ref": "#/components/schemas/articlePriceWithoutSalesChannel"
+                  "$ref": "#/components/schemas/purchasePrice"
                 },
                 "type": "array",
                 "x-weclapp": {
@@ -30506,7 +32754,7 @@
             },
             "type": "object",
             "x-weclapp-filterPaths": {
-              "articlePrices": "articlePriceWithoutSalesChannel",
+              "articlePrices": "purchasePrice",
               "articlePrices.currency": "currency",
               "articlePrices.customer": "party",
               "articlePrices.reductionAdditions": "reductionAddition",
@@ -30536,6 +32784,23 @@
           },
           {
             "properties": {
+              "breaks": {
+                "items": {
+                  "$ref": "#/components/schemas/attendanceBreak"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "employeeId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "employee",
+                  "required": true,
+                  "service": "employee"
+                }
+              },
               "endTime": {
                 "format": "timestamp",
                 "type": "integer"
@@ -30546,14 +32811,36 @@
                 "x-weclapp": {
                   "required": true
                 }
+              }
+            },
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "breaks": "attendanceBreak",
+              "employee": "employee",
+              "employee.privateAddress": "address",
+              "employee.user": "user",
+              "employee.workScheduleProfileAssignments": "workScheduleProfileAssignment",
+              "employee.workingTimeRuleAssignments": "workingTimeRuleAssignment"
+            }
+          }
+        ]
+      },
+      "attendanceBreak": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "endDate": {
+                "format": "timestamp",
+                "type": "integer"
               },
-              "userId": {
-                "readOnly": true,
-                "type": "string",
+              "startDate": {
+                "format": "timestamp",
+                "type": "integer",
                 "x-weclapp": {
-                  "entity": "user",
-                  "required": true,
-                  "service": "user"
+                  "required": true
                 }
               }
             },
@@ -30635,7 +32922,6 @@
               "automaticProcessing": {
                 "$ref": "#/components/schemas/moneyTransactionProcessingStrategy",
                 "x-weclapp": {
-                  "filterable": false,
                   "required": true
                 }
               },
@@ -30715,6 +33001,10 @@
                 "readOnly": true,
                 "type": "integer"
               },
+              "paymentProviderConnectionId": {
+                "readOnly": true,
+                "type": "string"
+              },
               "primary": {
                 "type": "boolean",
                 "x-weclapp": {
@@ -30736,7 +33026,9 @@
             },
             "type": "object",
             "x-weclapp-filterPaths": {
-              "currency": "currency"
+              "account": "ledgerAccount",
+              "currency": "currency",
+              "paymentProviderConnection": "paymentProviderConnection"
             }
           }
         ]
@@ -30780,6 +33072,14 @@
                 "type": "string",
                 "x-weclapp": {
                   "required": true
+                }
+              },
+              "bankAccountId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "bankAccount",
+                  "service": "bankAccount"
                 }
               },
               "cleared": {
@@ -31029,6 +33329,14 @@
           },
           {
             "properties": {
+              "lastStatusChangeUserId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "service": "user"
+                }
+              },
               "recordEmailAddresses": {
                 "$ref": "#/components/schemas/emailAddresses",
                 "x-weclapp": {
@@ -31285,49 +33593,112 @@
               "currencyConversionDate": {
                 "format": "timestamp",
                 "readOnly": true,
-                "type": "integer"
+                "type": "integer",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "currencyConversionLocked": {
-                "type": "boolean"
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "currencyConversionRate": {
                 "format": "decimal",
                 "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "grossAmount": {
                 "format": "decimal",
                 "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
                 "readOnly": true,
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "grossAmountInCompanyCurrency": {
                 "format": "decimal",
                 "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
                 "readOnly": true,
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "grossAmountWithoutShippingCosts": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "grossAmountWithoutShippingCostsInCompanyCurrency": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "headerDiscount": {
                 "format": "decimal",
                 "pattern": "^([0-9]{1,13})([.][0-9]{1,5})?$",
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "headerSurcharge": {
                 "format": "decimal",
                 "pattern": "^([0-9]{1,13})([.][0-9]{1,5})?$",
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "netAmount": {
                 "format": "decimal",
                 "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
                 "readOnly": true,
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "netAmountInCompanyCurrency": {
                 "format": "decimal",
                 "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
                 "readOnly": true,
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "netAmountWithoutShippingCosts": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "netAmountWithoutShippingCostsInCompanyCurrency": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "nonStandardTaxId": {
                 "type": "string",
@@ -31347,6 +33718,7 @@
                 "type": "string",
                 "x-weclapp": {
                   "entity": "currency",
+                  "required": true,
                   "service": "currency"
                 }
               },
@@ -31355,6 +33727,24 @@
                 "x-weclapp": {
                   "entity": "termOfPayment",
                   "service": "termOfPayment"
+                }
+              },
+              "vatAmount": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "vatAmountInCompanyCurrency": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
                 }
               }
             },
@@ -31382,6 +33772,12 @@
                   "filterable": false
                 }
               },
+              "cost": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "readOnly": true,
+                "type": "string"
+              },
               "customerId": {
                 "type": "string",
                 "x-weclapp": {
@@ -31396,6 +33792,14 @@
                 "type": "boolean",
                 "x-weclapp": {
                   "filterable": false
+                }
+              },
+              "lastStatusChangeUserId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "service": "user"
                 }
               },
               "pricingDate": {
@@ -31773,6 +34177,37 @@
                   "filterable": false
                 }
               },
+              "creatorId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "filterable": false,
+                  "service": "user"
+                }
+              },
+              "currencyConversionDate": {
+                "format": "timestamp",
+                "readOnly": true,
+                "type": "integer",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "currencyConversionLocked": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "currencyConversionRate": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
               "customerId": {
                 "type": "string",
                 "x-weclapp": {
@@ -31790,7 +34225,7 @@
                 "pattern": "^([0-9]{1,13})([.][0-9]{1,5})?$",
                 "type": "string",
                 "x-weclapp": {
-                  "filterable": false
+                  "required": true
                 }
               },
               "defaultHeaderSurcharge": {
@@ -31798,7 +34233,7 @@
                 "pattern": "^([0-9]{1,13})([.][0-9]{1,5})?$",
                 "type": "string",
                 "x-weclapp": {
-                  "filterable": false
+                  "required": true
                 }
               },
               "defaultShippingCarrierId": {
@@ -31871,10 +34306,17 @@
                   "service": "party"
                 }
               },
+              "lastStatusChangeUserId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "service": "user"
+                }
+              },
               "manualUnitPrice": {
                 "type": "boolean",
                 "x-weclapp": {
-                  "filterable": false,
                   "required": true
                 }
               },
@@ -31887,25 +34329,18 @@
               },
               "note": {
                 "maxLength": 512,
-                "type": "string",
-                "x-weclapp": {
-                  "filterable": false
-                }
+                "type": "string"
               },
               "orderDate": {
                 "format": "timestamp",
                 "type": "integer",
                 "x-weclapp": {
-                  "filterable": false,
                   "required": true
                 }
               },
               "orderNumberAtCustomer": {
                 "maxLength": 30,
-                "type": "string",
-                "x-weclapp": {
-                  "filterable": false
-                }
+                "type": "string"
               },
               "orderQuantity": {
                 "format": "decimal",
@@ -31924,6 +34359,7 @@
               },
               "recipientCountryCode": {
                 "$ref": "#/components/schemas/country",
+                "deprecated": true,
                 "x-weclapp": {
                   "required": true
                 }
@@ -31933,6 +34369,10 @@
                 "x-weclapp": {
                   "filterable": false
                 }
+              },
+              "recordComment": {
+                "format": "html",
+                "type": "string"
               },
               "recordCurrencyId": {
                 "type": "string",
@@ -31946,6 +34386,14 @@
                 "x-weclapp": {
                   "filterable": false
                 }
+              },
+              "recordFreeText": {
+                "format": "html",
+                "type": "string"
+              },
+              "recordOpening": {
+                "format": "html",
+                "type": "string"
               },
               "reductionAdditionItems": {
                 "items": {
@@ -31962,6 +34410,14 @@
                   "$ref": "#/components/schemas/blanketSalesOrderItem"
                 },
                 "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "residualQuantity": {
+                "format": "decimal",
+                "readOnly": true,
+                "type": "string",
                 "x-weclapp": {
                   "filterable": false
                 }
@@ -32001,6 +34457,7 @@
               },
               "status": {
                 "$ref": "#/components/schemas/blanketSalesOrderStatusType",
+                "readOnly": true,
                 "x-weclapp": {
                   "required": true
                 }
@@ -32077,25 +34534,27 @@
                 "format": "timestamp",
                 "type": "integer",
                 "x-weclapp": {
-                  "filterable": false,
                   "required": true
                 }
               },
               "orderItemId": {
                 "readOnly": true,
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "salesOrder",
+                  "service": "salesOrder"
+                }
               },
               "plannedShippingDate": {
                 "format": "timestamp",
-                "type": "integer",
-                "x-weclapp": {
-                  "filterable": false,
-                  "required": true
-                }
+                "type": "integer"
               },
               "positionNumber": {
                 "format": "int32",
-                "type": "integer"
+                "type": "integer",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "releasedQuantity": {
                 "format": "decimal",
@@ -32104,6 +34563,14 @@
                 "x-weclapp": {
                   "required": true
                 }
+              },
+              "servicePeriodFrom": {
+                "format": "timestamp",
+                "type": "integer"
+              },
+              "servicePeriodTo": {
+                "format": "timestamp",
+                "type": "integer"
               }
             },
             "type": "object"
@@ -32115,6 +34582,15 @@
           "status": {
             "$ref": "#/components/schemas/blanketSalesOrderStatusType",
             "readOnly": true,
+            "x-weclapp": {
+              "filterable": false,
+              "required": true
+            }
+          },
+          "statusDate": {
+            "format": "timestamp",
+            "readOnly": true,
+            "type": "integer",
             "x-weclapp": {
               "filterable": false,
               "required": true
@@ -32154,6 +34630,95 @@
           "OUTGOING_INVOICE",
           "OUTGOING_MANUAL_ENTRY",
           "OUTGOING_PAYMENT"
+        ],
+        "type": "string"
+      },
+      "businessHolidays": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "businessTimesDayOffs": {
+                "items": {
+                  "$ref": "#/components/schemas/businessTimesDayOff"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "description": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 63,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "businessTimesDayOff": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "absenceTypeId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "absenceType",
+                  "service": "absenceType"
+                }
+              },
+              "businessHolidaysId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "businessHolidays",
+                  "service": "businessHolidays"
+                }
+              },
+              "dayOffDate": {
+                "format": "timestamp",
+                "type": "integer",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "dayOffTimePeriod": {
+                "$ref": "#/components/schemas/businessTimesDayOffTimePeriod",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "description": {
+                "type": "string"
+              },
+              "employeeId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "employee",
+                  "service": "employee"
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "businessTimesDayOffTimePeriod": {
+        "enum": [
+          "ALL_DAY",
+          "FIRST_HALF_OF_DAY",
+          "SECOND_HALF_OF_DAY"
         ],
         "type": "string"
       },
@@ -32422,6 +34987,25 @@
           }
         ]
       },
+      "calendarImportResult": {
+        "properties": {
+          "countAdded": {
+            "format": "int32",
+            "type": "integer",
+            "x-weclapp": {
+              "filterable": false
+            }
+          },
+          "countSkipped": {
+            "format": "int32",
+            "type": "integer",
+            "x-weclapp": {
+              "filterable": false
+            }
+          }
+        },
+        "type": "object"
+      },
       "calendarSharingPermissionType": {
         "enum": [
           "ADMIN",
@@ -32491,6 +35075,35 @@
                 "format": "html",
                 "type": "string"
               },
+              "expectedCost": {
+                "format": "decimal",
+                "pattern": "^([0-9]{1,13})([.][0-9]{1,5})?$",
+                "type": "string"
+              },
+              "expectedCostCurrencyId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "currency",
+                  "service": "currency"
+                }
+              },
+              "expectedResponseRate": {
+                "format": "decimal",
+                "pattern": "^([0-9]{1,13})([.][0-9]{1,5})?$",
+                "type": "string"
+              },
+              "expectedRevenue": {
+                "format": "decimal",
+                "pattern": "^([0-9]{1,13})([.][0-9]{1,5})?$",
+                "type": "string"
+              },
+              "expectedRevenueCurrencyId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "currency",
+                  "service": "currency"
+                }
+              },
               "responsibleUserId": {
                 "type": "string",
                 "x-weclapp": {
@@ -32499,7 +35112,16 @@
                 }
               }
             },
-            "type": "object"
+            "type": "object",
+            "x-weclapp-filterProperties": {
+              "participantCount": {
+                "format": "int64",
+                "type": "integer",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
+              }
+            }
           }
         ]
       },
@@ -32597,12 +35219,29 @@
                   "required": true
                 }
               },
+              "cashAccountSheets": {
+                "items": {
+                  "$ref": "#/components/schemas/onlyId"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "entity": "cashAccountSheet",
+                  "filterable": false,
+                  "service": "cashAccountSheet"
+                }
+              },
               "currencyId": {
                 "type": "string",
                 "x-weclapp": {
                   "entity": "currency",
                   "required": true,
                   "service": "currency"
+                }
+              },
+              "dcoCashLedger": {
+                "type": "string",
+                "x-weclapp": {
+                  "filterable": false
                 }
               },
               "description": {
@@ -32626,7 +35265,14 @@
                 }
               }
             },
-            "type": "object"
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "account": "ledgerAccount",
+              "cashAccountSheets": "cashAccountSheet",
+              "currency": "currency",
+              "treasurer": "user",
+              "treasurer.userRoles": "userRole"
+            }
           }
         ]
       },
@@ -33682,10 +36328,7 @@
                 "items": {
                   "type": "string"
                 },
-                "type": "array",
-                "x-weclapp": {
-                  "filterable": false
-                }
+                "type": "array"
               },
               "groupName": {
                 "maxLength": 1000,
@@ -33844,7 +36487,8 @@
                 "format": "int32",
                 "type": "integer",
                 "x-weclapp": {
-                  "filterable": false
+                  "filterable": false,
+                  "required": true
                 }
               },
               "value": {
@@ -33997,6 +36641,7 @@
           "contractItem",
           "crmEvent",
           "customer",
+          "incomingBooking",
           "incomingGoods",
           "incomingGoodsItem",
           "opportunity",
@@ -34004,6 +36649,7 @@
           "party",
           "performanceRecord",
           "performanceRecordItem",
+          "pick",
           "productionOrder",
           "productionOrderItem",
           "project",
@@ -34789,6 +37435,61 @@
         ],
         "type": "string"
       },
+      "distributionChannelAccountingData": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "creditorAccountId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "ledgerAccount",
+                  "service": "ledgerAccount"
+                }
+              },
+              "creditorCodeId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "customValue",
+                  "service": "personalAccountingCode"
+                }
+              },
+              "customerPersonalAccountAssignmentMode": {
+                "$ref": "#/components/schemas/personalAccountAssignmentMode",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "debtorAccountId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "ledgerAccount",
+                  "service": "ledgerAccount"
+                }
+              },
+              "debtorCodeId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "customValue",
+                  "service": "personalAccountingCode"
+                }
+              },
+              "salesChannel": {
+                "$ref": "#/components/schemas/distributionChannel"
+              },
+              "supplierPersonalAccountAssignmentMode": {
+                "$ref": "#/components/schemas/personalAccountAssignmentMode",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
       "document": {
         "allOf": [
           {
@@ -35029,8 +37730,18 @@
           "KUEHNE_NAGEL",
           "OTHER",
           "PARCEL_ONE",
+          "POSTE_ITALIANE",
           "TNT",
           "UPS"
+        ],
+        "type": "string"
+      },
+      "educationLevel": {
+        "enum": [
+          "HIGH_SCHOOL",
+          "NONE",
+          "SECONDARY_OR_EQUIVALENT",
+          "SECONDARY_SCHOOL"
         ],
         "type": "string"
       },
@@ -35047,6 +37758,225 @@
           }
         },
         "type": "object"
+      },
+      "employee": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "birthDate": {
+                "format": "timestamp",
+                "type": "integer"
+              },
+              "businessFaxNumber": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "businessHolidaysId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "businessHolidays",
+                  "service": "businessHolidays"
+                }
+              },
+              "businessMobileNumber": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "businessPhoneNumber": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "childAllowance": {
+                "format": "decimal",
+                "pattern": "^([0-9]{1,2})([.][0-9]{1,1})?$",
+                "type": "string"
+              },
+              "department": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "emergencyContact": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "employeeNumber": {
+                "maxLength": 255,
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "employmentStatus": {
+                "$ref": "#/components/schemas/employmentStatus"
+              },
+              "employmentType": {
+                "$ref": "#/components/schemas/employmentType"
+              },
+              "endOfProbationPeriodDate": {
+                "format": "timestamp",
+                "type": "integer"
+              },
+              "enrollmentCertValidUntilDate": {
+                "format": "timestamp",
+                "type": "integer"
+              },
+              "entryDate": {
+                "format": "timestamp",
+                "type": "integer"
+              },
+              "exitDate": {
+                "format": "timestamp",
+                "type": "integer"
+              },
+              "gender": {
+                "$ref": "#/components/schemas/gender"
+              },
+              "healthInsuranceName": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "healthInsuranceType": {
+                "$ref": "#/components/schemas/healthInsuranceType"
+              },
+              "highestEducationLevel": {
+                "$ref": "#/components/schemas/educationLevel"
+              },
+              "highestProfessionalEducation": {
+                "$ref": "#/components/schemas/professionalEducationLevel"
+              },
+              "incomeTaxClass": {
+                "$ref": "#/components/schemas/incomeTaxClass"
+              },
+              "marriageStatus": {
+                "$ref": "#/components/schemas/marriageStatus"
+              },
+              "nationalityCountryCode": {
+                "$ref": "#/components/schemas/country"
+              },
+              "occupationType": {
+                "$ref": "#/components/schemas/occupationType"
+              },
+              "office": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "placeOfBirth": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "privateAddress": {
+                "$ref": "#/components/schemas/address",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "privateEmailAddress": {
+                "format": "email",
+                "maxLength": 255,
+                "type": "string"
+              },
+              "privatePhoneNumber": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "religion": {
+                "$ref": "#/components/schemas/religion"
+              },
+              "salaryType": {
+                "$ref": "#/components/schemas/salaryType"
+              },
+              "salutation": {
+                "$ref": "#/components/schemas/salutation"
+              },
+              "socialSecurityNumber": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "supervisorId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "employee",
+                  "service": "employee"
+                }
+              },
+              "taxNumber": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "userId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "required": true,
+                  "service": "user"
+                }
+              },
+              "workScheduleProfileAssignments": {
+                "items": {
+                  "$ref": "#/components/schemas/workScheduleProfileAssignment"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "workingTimeRuleAssignments": {
+                "items": {
+                  "$ref": "#/components/schemas/workingTimeRuleAssignment"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              }
+            },
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "privateAddress": "address",
+              "user": "user",
+              "user.userRoles": "userRole",
+              "workScheduleProfileAssignments": "workScheduleProfileAssignment",
+              "workingTimeRuleAssignments": "workingTimeRuleAssignment"
+            },
+            "x-weclapp-filterProperties": {
+              "email": {
+                "type": "string"
+              },
+              "firstName": {
+                "type": "string"
+              },
+              "fullUserName": {
+                "type": "string"
+              },
+              "lastName": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "employmentStatus": {
+        "enum": [
+          "ACTIVE",
+          "INACTIVE",
+          "LEAVE_OF_ABSENCE",
+          "ONBOARDING"
+        ],
+        "type": "string"
+      },
+      "employmentType": {
+        "enum": [
+          "EXTERNAL",
+          "INTERNAL"
+        ],
+        "type": "string"
       },
       "entityReference": {
         "properties": {
@@ -35218,6 +38148,7 @@
             "properties": {
               "fulfillmentProviderType": {
                 "$ref": "#/components/schemas/fulfillmentProviderType",
+                "readOnly": true,
                 "x-weclapp": {
                   "required": true
                 }
@@ -35261,6 +38192,34 @@
         ],
         "type": "string"
       },
+      "gender": {
+        "enum": [
+          "DIVERSE",
+          "FEMALE",
+          "MALE",
+          "UNDEFINED"
+        ],
+        "type": "string"
+      },
+      "healthInsuranceType": {
+        "enum": [
+          "OTHER",
+          "PRIVATE",
+          "PUBLIC"
+        ],
+        "type": "string"
+      },
+      "incomeTaxClass": {
+        "enum": [
+          "CLASS_1",
+          "CLASS_2",
+          "CLASS_3",
+          "CLASS_4",
+          "CLASS_5",
+          "CLASS_6"
+        ],
+        "type": "string"
+      },
       "internalShippingCarrier": {
         "enum": [
           "ANGEL_DE",
@@ -35274,18 +38233,10 @@
           "CARGO_INTERNATIONAL_STANDARD",
           "DEUTSCHE_POST_STANDARD",
           "DHL_1_MAN_HANDLING_RETURN",
-          "DHL_1_MAN_HANDLING_RETURN_PREMIUM",
           "DHL_2_MAN_HANDLING_RETURN",
-          "DHL_2_MAN_HANDLING_RETURN_PREMIUM",
           "DHL_COMPLETE_RETURN_PARCEL_CONNECT",
           "DHL_DE_ECOMMERCE_RETURN",
-          "DHL_DE_ECOMMERCE_RETURN_LABELLESS",
-          "DHL_DE_ECOMMERCE_RETURN_NON_CONVEYABLE",
-          "DHL_DE_ECOMMERCE_RETURN_NON_CONVEYABLE_LABELLESS",
           "DHL_DE_RETOURE",
-          "DHL_DE_RETOURE_ECO_DELIVERY",
-          "DHL_DE_RETOURE_ECO_DELIVERY_LABELLESS",
-          "DHL_DE_RETOURE_LABELLESS",
           "DHL_EUROPAKET",
           "DHL_EUROPAKET_EV",
           "DHL_EXPRESS_ECONOMY_SELECT",
@@ -35304,41 +38255,18 @@
           "DPD_CLASSIC_RETURN",
           "DPD_EXPRESS_ONE_DAY",
           "DPD_EXPRESS_ONE_DAY_EARLY",
-          "DPD_LOCAL_RETURN_WITHIN_24_H",
-          "DPD_LOCAL_RETURN_WITHIN_48_H",
+          "DPD_LOCAL_RETURN",
+          "DPD_RETURN",
           "DPD_RETURNS",
-          "DPD_RETURN_LABELLESS",
-          "DPD_RETURN_RETURN",
           "DPD_STANDARD",
           "FEDEX_DOMESTIC_RETURN",
-          "FEDEX_DOMESTIC_RETURN_DELIVERY_BEFORE_1000",
-          "FEDEX_DOMESTIC_RETURN_DELIVERY_BEFORE_1200",
-          "FEDEX_DOMESTIC_RETURN_ECONOMY",
-          "FEDEX_DOMESTIC_RETURN_KG68",
-          "FEDEX_DOMESTIC_RETURN_KG68_BEFORE_1000",
-          "FEDEX_DOMESTIC_RETURN_KG68_BEFORE_1200",
-          "FEDEX_DOMESTIC_RETURN_KG68_ECONOMY",
           "FEDEX_EUROPE_RETURN",
-          "FEDEX_EUROPE_RETURN_INCOTERM_DAP",
-          "FEDEX_EUROPE_RETURN_INCOTERM_DAP_KG68",
-          "FEDEX_EUROPE_RETURN_INCOTERM_DDP",
-          "FEDEX_EUROPE_RETURN_INCOTERM_DDP_KG68",
-          "FEDEX_EUROPE_RETURN_KG68",
           "FEDEX_EXPRESS_ONE_DAY_EARLY",
           "FEDEX_INTERNATIONALCONNECT_RETURNS",
-          "FEDEX_INTERNATIONALCONNECT_RETURNS_INCOTERM_DAP",
-          "FEDEX_INTERNATIONALCONNECT_RETURNS_INCOTERM_DDP",
-          "FEDEX_INTERNATIONALCONNECT_RETURNS_KG32",
-          "FEDEX_INTERNATIONALCONNECT_RETURNS_KG32_INCOTERM_DAP",
-          "FEDEX_INTERNATIONALCONNECT_RETURNS_KG32_INCOTERM_DDP",
           "FEDEX_INTERNATIONAL_ECONOMY",
           "FEDEX_INTERNATIONAL_ECONOMY_RETURNS",
-          "FEDEX_INTERNATIONAL_ECONOMY_RETURNS_INCOTERM_DAP",
-          "FEDEX_INTERNATIONAL_ECONOMY_RETURNS_INCOTERM_DDP",
           "FEDEX_INTERNATIONAL_PRIORITY",
           "FEDEX_INTERNATIONAL_PRIORITY_RETURNS",
-          "FEDEX_INTERNATIONAL_PRIORITY_RETURNS_INCOTERM_DAP",
-          "FEDEX_INTERNATIONAL_PRIORITY_RETURNS_INCOTERM_DDP",
           "FEDEX_PRIORITY_RETURNS",
           "FEDEX_STANDARD",
           "FEDEX_STANDARD_RETURNS",
@@ -35352,7 +38280,6 @@
           "GLS_STANDARD",
           "GO_ONE_DAY",
           "HERMES_DE_RETURN",
-          "HERMES_DE_RETURN_LABELLESS",
           "HERMES_RETURNS",
           "HERMES_STANDARD",
           "ILOXX_STANDARD",
@@ -35372,109 +38299,11 @@
           "UPS_EXPRESS_ONE_DAY",
           "UPS_EXPRESS_ONE_DAY_EARLY",
           "UPS_EXPRESS_SAVER_RETURN",
-          "UPS_EXPRESS_SAVER_RETURN_EXCHANGE",
-          "UPS_EXPRESS_SAVER_RETURN_EXCHANGE_INCOTERM_DAP",
-          "UPS_EXPRESS_SAVER_RETURN_EXCHANGE_INCOTERM_DDP",
-          "UPS_EXPRESS_SAVER_RETURN_INCOTERM_DAP",
-          "UPS_EXPRESS_SAVER_RETURN_INCOTERM_DAP_LABELLESS",
-          "UPS_EXPRESS_SAVER_RETURN_INCOTERM_DDP",
-          "UPS_EXPRESS_SAVER_RETURN_INCOTERM_DDP_LABELLESS",
-          "UPS_EXPRESS_SAVER_RETURN_LABELLESS",
-          "UPS_EXPRESS_SAVER_RETURN_PERFUMES",
-          "UPS_EXPRESS_SAVER_RETURN_PERFUMES_INCOTERM_DAP",
-          "UPS_EXPRESS_SAVER_RETURN_PERFUMES_INCOTERM_DDP",
           "UPS_RETURNS",
           "UPS_STANDARD",
-          "UPS_STANDARD_RETURN",
-          "UPS_STANDARD_RETURN_EXCHANGE",
-          "UPS_STANDARD_RETURN_EXCHANGE_INCOTERM_DAP",
-          "UPS_STANDARD_RETURN_EXCHANGE_INCOTERM_DDP",
-          "UPS_STANDARD_RETURN_INCOTERM_DAP",
-          "UPS_STANDARD_RETURN_INCOTERM_DAP_LABELLESS",
-          "UPS_STANDARD_RETURN_INCOTERM_DDP",
-          "UPS_STANDARD_RETURN_INCOTERM_DDP_LABELLESS",
-          "UPS_STANDARD_RETURN_LABELLESS",
-          "UPS_STANDARD_RETURN_PRINT_LABEL"
+          "UPS_STANDARD_RETURN"
         ],
         "type": "string"
-      },
-      "internalTransportReference": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/abstractEntity"
-          },
-          {
-            "properties": {
-              "active": {
-                "type": "boolean",
-                "x-weclapp": {
-                  "required": true
-                }
-              },
-              "internalTransportReferenceNumber": {
-                "maxLength": 1000,
-                "type": "string",
-                "x-weclapp": {
-                  "required": true
-                }
-              },
-              "loadingEquipmentArticleId": {
-                "type": "string",
-                "x-weclapp": {
-                  "entity": "article",
-                  "required": true,
-                  "service": "article"
-                }
-              },
-              "loadingEquipmentIdentifierId": {
-                "type": "string",
-                "x-weclapp": {
-                  "entity": "loadingEquipmentIdentifier",
-                  "required": true,
-                  "service": "loadingEquipmentIdentifier"
-                }
-              },
-              "permanent": {
-                "readOnly": true,
-                "type": "boolean",
-                "x-weclapp": {
-                  "required": true
-                }
-              },
-              "warehouseId": {
-                "type": "string",
-                "x-weclapp": {
-                  "entity": "warehouse",
-                  "required": true,
-                  "service": "warehouse"
-                }
-              }
-            },
-            "type": "object",
-            "x-weclapp-filterPaths": {
-              "warehouseStocks": "warehouseStock",
-              "warehouseStocks.article": "article",
-              "warehouseStocks.batchNumber": "batchNumber",
-              "warehouseStocks.internalTransportReference": "internalTransportReference",
-              "warehouseStocks.packagingUnits": "packagingUnit",
-              "warehouseStocks.picks": "pick",
-              "warehouseStocks.serialNumbers": "serialNumber",
-              "warehouseStocks.storagePlace": "storagePlace",
-              "warehouseStocks.warehouse": "warehouse"
-            },
-            "x-weclapp-filterProperties": {
-              "isDirectBookingInternalTransportReference": {
-                "type": "boolean"
-              },
-              "isUsedInTransportationOrder": {
-                "type": "boolean",
-                "x-weclapp": {
-                  "filterableInPath": false
-                }
-              }
-            }
-          }
-        ]
       },
       "invoicingType": {
         "enum": [
@@ -35524,6 +38353,7 @@
         "enum": [
           "DEFAULT",
           "FREE_TEXT",
+          "SAMPLE",
           "SERVICE",
           "SERVICE_QUOTA"
         ],
@@ -35687,6 +38517,7 @@
           "MASS_ADVANCE_PAYMENT_INVOICE_COMPLETE_WORKFLOW",
           "MASS_ADVANCE_PAYMENT_INVOICE_CREATION",
           "MASS_AMAZON_SHIPMENT_CREATION",
+          "MASS_APPROVE_APPROVAL",
           "MASS_ARTICLE_CREATE_BLANKET_PURCHASE_ORDER",
           "MASS_ARTICLE_CREATE_BLANKET_SALES_ORDER",
           "MASS_ARTICLE_CUSTOM_ATTRIBUTE_UPDATE",
@@ -35708,7 +38539,6 @@
           "MASS_BLANKET_SALES_ORDER_COMPLETE",
           "MASS_BLANKET_SALES_ORDER_CREATE_CONFIRMATION",
           "MASS_BLANKET_SALES_ORDER_CUSTOM_ATTRIBUTE_UPDATE",
-          "MASS_BLANKET_SALES_ORDER_DELETION",
           "MASS_BLANKET_SALES_ORDER_REOPEN",
           "MASS_BLANKET_SALES_ORDER_SEND_EMAIL",
           "MASS_BLANKET_SALES_ORDER_UPDATE",
@@ -35732,6 +38562,10 @@
           "MASS_CREATE_DROPSHIPPING_ORDER",
           "MASS_CREATE_SALES_ORDER_COMMISSION",
           "MASS_CREATE_TRANSPORTATION_ORDER_FROM_PICKING_BOOKS",
+          "MASS_CREDIT_ADVICE_COMPLETE_ENTRY",
+          "MASS_CREDIT_ADVICE_COMPLETE_WORKFLOW",
+          "MASS_CREDIT_ADVICE_CUSTOM_ATTRIBUTE_UPDATE",
+          "MASS_CREDIT_ADVICE_ITEM_CUSTOM_ATTRIBUTE_UPDATE",
           "MASS_CREDIT_NOTE_COMPLETE_WORKFLOW",
           "MASS_CRM_EVENT_CUSTOM_ATTRIBUTE_UPDATE",
           "MASS_CRM_EVENT_UPDATE",
@@ -35756,6 +38590,7 @@
           "MASS_IT_SCOPE_ORDER_SYNC",
           "MASS_LEDGER_ACCOUNT_UPDATE",
           "MASS_OFFER_ACCEPT",
+          "MASS_OFFER_CONFIRMATION",
           "MASS_OFFER_CUSTOM_ATTRIBUTE_UPDATE",
           "MASS_OFFER_ITEM_CUSTOM_ATTRIBUTE_UPDATE",
           "MASS_OFFER_ITEM_UPDATE",
@@ -35780,7 +38615,6 @@
           "MASS_ORDER_UPDATE_FORM_TEXTS",
           "MASS_PARTY_CUSTOM_ATTRIBUTE_UPDATE",
           "MASS_PARTY_MERGE",
-          "MASS_PARTY_SET_PRIMARY_CONTACT",
           "MASS_PARTY_UPDATE",
           "MASS_PART_PAYMENT_INVOICE_COMPLETE_WORKFLOW",
           "MASS_PART_PAYMENT_INVOICE_CREATION",
@@ -35809,6 +38643,7 @@
           "MASS_PRODUCTION_ORDER_CUSTOM_ATTRIBUTE_UPDATE",
           "MASS_PRODUCTION_ORDER_ITEM_ARTICLE_EXCHANGE",
           "MASS_PRODUCTION_ORDER_ITEM_CUSTOM_ATTRIBUTE_UPDATE",
+          "MASS_PRODUCTION_ORDER_ITEM_UPDATE",
           "MASS_PRODUCTION_ORDER_MATERIAL_ITEMS_UPDATE",
           "MASS_PRODUCTION_ORDER_PICKING_LIST_CREATION",
           "MASS_PRODUCTION_ORDER_REOPEN",
@@ -35816,6 +38651,15 @@
           "MASS_PRODUCTION_ORDER_UPDATE_FORM_TEXTS",
           "MASS_PROJECT_CUSTOM_ATTRIBUTE_UPDATE",
           "MASS_PROJECT_UPDATE",
+          "MASS_PURCHASE_CREDIT_ADVICE_BACK_TO_ENTRY",
+          "MASS_PURCHASE_CREDIT_ADVICE_BOOK_INVOICES_ACCOUNTING",
+          "MASS_PURCHASE_CREDIT_ADVICE_CREATE_OPEN_ITEM",
+          "MASS_PURCHASE_CREDIT_ADVICE_DELETE",
+          "MASS_PURCHASE_CREDIT_ADVICE_DOCUMENT_CREATION",
+          "MASS_PURCHASE_CREDIT_ADVICE_ITEM_UPDATE",
+          "MASS_PURCHASE_CREDIT_ADVICE_SEND_CANCELLATION_EMAIL",
+          "MASS_PURCHASE_CREDIT_ADVICE_SEND_EMAIL",
+          "MASS_PURCHASE_CREDIT_ADVICE_UPDATE",
           "MASS_PURCHASE_CREDIT_NOTE_COMPLETE_WORKFLOW",
           "MASS_PURCHASE_INVOICE_BACK_TO_ENTRY",
           "MASS_PURCHASE_INVOICE_BOOK_ACCOUNTING",
@@ -35856,6 +38700,7 @@
           "MASS_RECURRING_INVOICE_UPDATE_FORM_TEXTS",
           "MASS_RECURRING_RECALCULATION_COST",
           "MASS_REGION_UPDATE",
+          "MASS_REJECT_APPROVAL",
           "MASS_REMINDER_UPDATE",
           "MASS_RESET_CLEAR_OPEN_ITEM",
           "MASS_SALES_BILL_OF_MATERIAL_ITEM_UPDATE",
@@ -35888,7 +38733,6 @@
           "MASS_SERVICE_QUOTA_CLOSE",
           "MASS_SERVICE_QUOTA_CREATE_PERFORMANCE_RECORD",
           "MASS_SERVICE_QUOTA_CUSTOM_ATTRIBUTE_UPDATE",
-          "MASS_SERVICE_QUOTA_DELETE",
           "MASS_SERVICE_QUOTA_REOPEN",
           "MASS_SERVICE_QUOTA_UPDATE",
           "MASS_SET_ORDERS_SHIPPED",
@@ -35948,6 +38792,7 @@
           "MASS_TIME_RECORD_CREATE_PERFORMANCE_RECORD",
           "MASS_TIME_RECORD_CREATE_RECORDED_PERFORMANCE_RECORD_AND_INVOICE",
           "MASS_TIME_RECORD_CUSTOM_ATTRIBUTE_UPDATE",
+          "MASS_TIME_RECORD_DELETE",
           "MASS_TIME_RECORD_MOVE",
           "MASS_TIME_RECORD_UPDATE",
           "MASS_TRANSACTION_BOOKING",
@@ -36066,6 +38911,8 @@
           "articleSupplySource_delete",
           "article_delete",
           "blanketPurchaseOrder_delete",
+          "blanketSalesOrder_delete",
+          "campaign_delete",
           "contract_delete",
           "crmEvent_delete",
           "internalTransportReference_delete",
@@ -36078,9 +38925,11 @@
           "purchaseOrderRequest_delete",
           "purchaseOrder_delete",
           "quotation_delete",
+          "region_delete",
           "reminder_delete",
           "salesInvoice_delete",
           "salesOrder_delete",
+          "serviceQuota_delete",
           "storagePlace_delete",
           "tag_delete",
           "task_create",
@@ -36174,57 +39023,6 @@
         },
         "type": "object"
       },
-      "loadingEquipmentIdentifier": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/abstractEntity"
-          },
-          {
-            "properties": {
-              "description": {
-                "maxLength": 1000,
-                "type": "string"
-              },
-              "loadingEquipmentArticles": {
-                "items": {
-                  "$ref": "#/components/schemas/onlyId"
-                },
-                "type": "array",
-                "x-weclapp": {
-                  "entity": "article",
-                  "filterable": false,
-                  "service": "article"
-                }
-              },
-              "name": {
-                "maxLength": 1000,
-                "type": "string",
-                "x-weclapp": {
-                  "required": true
-                }
-              }
-            },
-            "type": "object",
-            "x-weclapp-filterPaths": {
-              "loadingEquipmentArticles": "article",
-              "loadingEquipmentArticles.articleAlternativeQuantities": "articleAlternativeQuantity",
-              "loadingEquipmentArticles.articleCalculationPrices": "articleCalculationPrice",
-              "loadingEquipmentArticles.articleCategory": "articleCategory",
-              "loadingEquipmentArticles.articleImages": "articleImage",
-              "loadingEquipmentArticles.articlePrices": "articlePriceWithoutArticleReference",
-              "loadingEquipmentArticles.customerArticleNumbers": "customerSpecificArticleAttributes",
-              "loadingEquipmentArticles.defaultStoragePlaces": "storagePlace",
-              "loadingEquipmentArticles.loadingEquipmentIdentifiers": "loadingEquipmentIdentifier",
-              "loadingEquipmentArticles.productionBillOfMaterialItems": "abstractBillOfMaterial",
-              "loadingEquipmentArticles.quantityConversions": "quantityConversion",
-              "loadingEquipmentArticles.salesBillOfMaterialItems": "abstractBillOfMaterial",
-              "loadingEquipmentArticles.stocks": "warehouseStock",
-              "loadingEquipmentArticles.supplySources": "supplySource",
-              "loadingEquipmentArticles.unit": "unit"
-            }
-          }
-        ]
-      },
       "mailTemplate": {
         "allOf": [
           {
@@ -36289,7 +39087,16 @@
                 }
               }
             },
-            "type": "object"
+            "type": "object",
+            "x-weclapp-filterProperties": {
+              "documentCount": {
+                "format": "int64",
+                "type": "integer",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
+              }
+            }
           }
         ]
       },
@@ -36337,6 +39144,13 @@
           "EMPLOYEE_COST",
           "MOVING_AVERAGE",
           "PURCHASE_PRICE_PRODUCTION_COST"
+        ],
+        "type": "string"
+      },
+      "marriageStatus": {
+        "enum": [
+          "MARRIED",
+          "NOT_MARRIED"
         ],
         "type": "string"
       },
@@ -36592,6 +39406,13 @@
           }
         ]
       },
+      "occupationType": {
+        "enum": [
+          "MAIN_OCCUPATION",
+          "SECONDARY_OCCUPATION"
+        ],
+        "type": "string"
+      },
       "offerOutType": {
         "enum": [
           "BLANKET_SALES_ORDER",
@@ -36607,6 +39428,7 @@
         "enum": [
           "ACCEPTED",
           "CANCELLED",
+          "ENTRY_COMPLETED",
           "INQUIRED",
           "OPEN",
           "REJECTED"
@@ -37221,6 +40043,12 @@
                 }
               },
               "customer": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "customerActive": {
                 "type": "boolean",
                 "x-weclapp": {
                   "required": true
@@ -37920,6 +40748,7 @@
                 "type": "string"
               },
               "partyId": {
+                "deprecated": true,
                 "type": "string",
                 "x-weclapp": {
                   "entity": "party",
@@ -38389,6 +41218,14 @@
                   "service": "party"
                 }
               },
+              "lastStatusChangeUserId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "service": "user"
+                }
+              },
               "orderNumberAtCustomer": {
                 "maxLength": 255,
                 "type": "string"
@@ -38532,6 +41369,15 @@
               "recordAddress": "recordAddress",
               "recordEmailAddresses": "emailAddresses",
               "salesInvoiceEmailAddresses": "emailAddresses"
+            },
+            "x-weclapp-filterProperties": {
+              "itemCount": {
+                "format": "int64",
+                "type": "integer",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
+              }
             }
           }
         ]
@@ -38711,9 +41557,6 @@
       },
       "permissionString": {
         "enum": [
-          "entity-absenceQuota-delete",
-          "entity-absenceQuota-read",
-          "entity-absenceQuota-update",
           "entity-absenceType-customize",
           "entity-absenceType-delete",
           "entity-absenceType-read",
@@ -38725,9 +41568,18 @@
           "entity-accountingTransaction-import",
           "entity-accountingTransaction-read",
           "entity-accountingTransaction-update",
+          "entity-apiRequestLogEntry-read",
           "entity-appSettings-delete",
           "entity-appSettings-read",
           "entity-appSettings-update",
+          "entity-approval-approve",
+          "entity-approval-approveAll",
+          "entity-approvalGroup-delete",
+          "entity-approvalGroup-read",
+          "entity-approvalGroup-update",
+          "entity-approvalRule-delete",
+          "entity-approvalRule-read",
+          "entity-approvalRule-update",
           "entity-archivedEmail-delete",
           "entity-archivedEmail-read",
           "entity-archivedEmail-update",
@@ -38791,6 +41643,7 @@
           "entity-attendance-delete",
           "entity-attendance-readAll",
           "entity-attendance-settings",
+          "entity-attendance-track",
           "entity-attendance-update",
           "entity-authenticationToken-read",
           "entity-authenticationToken-update",
@@ -38823,6 +41676,9 @@
           "entity-cashAccountSheet-read",
           "entity-cashAccountSheet-update",
           "entity-cashAccountSheet-updateClose",
+          "entity-commentTemplate-delete",
+          "entity-commentTemplate-read",
+          "entity-commentTemplate-update",
           "entity-commercialLanguage-delete",
           "entity-commercialLanguage-read",
           "entity-commercialLanguage-update",
@@ -38899,6 +41755,10 @@
           "entity-dunningRun-update",
           "entity-employee-delete",
           "entity-employee-read",
+          "entity-employee-readAll",
+          "entity-employee-readContractData",
+          "entity-employee-readPersonalData",
+          "entity-employee-readSalaryData",
           "entity-employee-update",
           "entity-ericTransferLog-read",
           "entity-ericTransferLog-update",
@@ -38943,6 +41803,9 @@
           "entity-leadSource-delete",
           "entity-leadSource-read",
           "entity-leadSource-update",
+          "entity-leaveEntitlement-delete",
+          "entity-leaveEntitlement-read",
+          "entity-leaveEntitlement-update",
           "entity-ledgerAccount-delete",
           "entity-ledgerAccount-read",
           "entity-ledgerAccount-update",
@@ -39015,9 +41878,9 @@
           "entity-paymentMethod-delete",
           "entity-paymentMethod-read",
           "entity-paymentMethod-update",
-          "entity-paymentProviderCredential-delete",
-          "entity-paymentProviderCredential-read",
-          "entity-paymentProviderCredential-update",
+          "entity-paymentProviderConnection-delete",
+          "entity-paymentProviderConnection-read",
+          "entity-paymentProviderConnection-update",
           "entity-paymentRun-createPaymentAdvice",
           "entity-paymentRun-delete",
           "entity-paymentRun-read",
@@ -39066,6 +41929,9 @@
           "entity-project-readAll",
           "entity-project-update",
           "entity-project-updatePublicPageUuid",
+          "entity-publicHolidayProfile-delete",
+          "entity-publicHolidayProfile-read",
+          "entity-publicHolidayProfile-update",
           "entity-purchaseInvoice-cancel",
           "entity-purchaseInvoice-delete",
           "entity-purchaseInvoice-deleteDocuments",
@@ -39184,9 +42050,6 @@
           "entity-shippingCarrier-delete",
           "entity-shippingCarrier-read",
           "entity-shippingCarrier-update",
-          "entity-shoutboxTemplate-delete",
-          "entity-shoutboxTemplate-read",
-          "entity-shoutboxTemplate-update",
           "entity-stagedMoneyTransaction-delete",
           "entity-stagedMoneyTransaction-read",
           "entity-stagedMoneyTransaction-update",
@@ -39326,6 +42189,9 @@
           "entity-workScheduleProfile-delete",
           "entity-workScheduleProfile-read",
           "entity-workScheduleProfile-update",
+          "entity-workingTimeRule-delete",
+          "entity-workingTimeRule-read",
+          "entity-workingTimeRule-update",
           "feature-accountingExport-execute",
           "feature-activityLog-read",
           "feature-amazon-betaDelivery",
@@ -39374,6 +42240,14 @@
         ],
         "type": "string"
       },
+      "personalAccountAssignmentMode": {
+        "enum": [
+          "ASSIGN_EXISTING_ACCOUNT",
+          "IS_PARTY_NUMBER",
+          "NEXT_FROM_NUMBER_RANGE"
+        ],
+        "type": "string"
+      },
       "priceCalculationParameter": {
         "allOf": [
           {
@@ -39396,6 +42270,7 @@
                 }
               },
               "fixSurcharge": {
+                "deprecated": true,
                 "format": "decimal",
                 "type": "string"
               },
@@ -39416,14 +42291,17 @@
                 }
               },
               "margin": {
+                "deprecated": true,
                 "format": "decimal",
                 "type": "string"
               },
               "percentSurcharge": {
+                "deprecated": true,
                 "format": "decimal",
                 "type": "string"
               },
               "profit": {
+                "deprecated": true,
                 "format": "decimal",
                 "type": "string"
               },
@@ -39441,7 +42319,7 @@
               "article.articleCalculationPrices": "articleCalculationPrice",
               "article.articleCategory": "articleCategory",
               "article.articleImages": "articleImage",
-              "article.articlePrices": "articlePriceWithoutArticleReference",
+              "article.articlePrices": "salesPrice",
               "article.customerArticleNumbers": "customerSpecificArticleAttributes",
               "article.defaultStoragePlaces": "storagePlace",
               "article.loadingEquipmentIdentifiers": "loadingEquipmentIdentifier",
@@ -39451,7 +42329,12 @@
               "article.stocks": "warehouseStock",
               "article.supplySources": "supplySource",
               "article.unit": "unit",
-              "articleCategory": "articleCategory"
+              "articleCategory": "articleCategory",
+              "articleCategory.articleAccountingCode": "customValue",
+              "articleCategory.costType": "costType",
+              "articleCategory.parentCategory": "articleCategory",
+              "articleCategory.purchaseCostCenter": "costCenter",
+              "articleCategory.salesCostCenter": "costCenter"
             }
           }
         ]
@@ -39578,6 +42461,17 @@
           "DIRECT_COST_CENTER",
           "INDIRECT_COST_CENTER",
           "SERVICE_COST_CENTER"
+        ],
+        "type": "string"
+      },
+      "professionalEducationLevel": {
+        "enum": [
+          "BACHELOR",
+          "CRAFTSMAN_OR_TECHNICIAN_QUALIFICATION",
+          "DIPLOMA",
+          "DOCTORATE",
+          "NONE",
+          "VOCATIONAL_TRAINING"
         ],
         "type": "string"
       },
@@ -39866,7 +42760,6 @@
                 "type": "string"
               },
               "paymentBlock": {
-                "readOnly": true,
                 "type": "boolean",
                 "x-weclapp": {
                   "required": true
@@ -39874,7 +42767,6 @@
               },
               "paymentBlockNote": {
                 "maxLength": 1000,
-                "readOnly": true,
                 "type": "string"
               },
               "paymentStatus": {
@@ -40016,6 +42908,21 @@
               "supplier.responsibleUser": "user",
               "termOfPayment": "termOfPayment",
               "termOfPayment.conditions": "termOfPaymentCondition"
+            },
+            "x-weclapp-filterProperties": {
+              "activeApprovalStatus": {
+                "$ref": "#/components/schemas/approvalStatusType",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
+              },
+              "itemCount": {
+                "format": "int64",
+                "type": "integer",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
+              }
             }
           }
         ]
@@ -40186,11 +43093,12 @@
       "purchaseInvoiceType": {
         "enum": [
           "ADVANCE_PAYMENT_INVOICE",
-          "CREDIT_ADVICE",
+          "COMMISSION_CREDIT_ADVICE",
           "CREDIT_NOTE",
           "FINAL_INVOICE",
           "PART_PAYMENT_INVOICE",
           "PREPAYMENT_INVOICE",
+          "STANDARD_CREDIT_ADVICE",
           "STANDARD_INVOICE"
         ],
         "type": "string"
@@ -40215,6 +43123,85 @@
             "x-weclapp-filterPaths": {
               "paymentApplications": "paymentApplication"
             }
+          }
+        ]
+      },
+      "purchasePrice": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "currencyId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "currency",
+                  "required": true,
+                  "service": "currency"
+                }
+              },
+              "customerId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "party",
+                  "service": "party"
+                }
+              },
+              "description": {
+                "maxLength": 255,
+                "type": "string"
+              },
+              "endDate": {
+                "format": "timestamp",
+                "type": "integer"
+              },
+              "lastModifiedByUserId": {
+                "readOnly": true,
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "user",
+                  "required": true,
+                  "service": "user"
+                }
+              },
+              "price": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "priceScaleType": {
+                "$ref": "#/components/schemas/priceScaleType",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "priceScaleValue": {
+                "format": "decimal",
+                "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "reductionAdditions": {
+                "items": {
+                  "$ref": "#/components/schemas/reductionAddition"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
+              "startDate": {
+                "format": "timestamp",
+                "type": "integer"
+              }
+            },
+            "type": "object"
           }
         ]
       },
@@ -40293,11 +43280,52 @@
                   "required": true
                 }
               },
+              "ccMailReminder": {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              "ccUserReminder": {
+                "items": {
+                  "$ref": "#/components/schemas/onlyId"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "entity": "user",
+                  "filterable": false,
+                  "service": "user"
+                }
+              },
+              "dateReminder": {
+                "format": "timestamp",
+                "type": "integer"
+              },
               "expectedSignatureDate": {
                 "format": "timestamp",
-                "type": "integer",
+                "type": "integer"
+              },
+              "followupAutomaticInquire": {
+                "type": "boolean",
                 "x-weclapp": {
-                  "filterable": false
+                  "required": true
+                }
+              },
+              "followupCompleted": {
+                "readOnly": true,
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "followupType": {
+                "$ref": "#/components/schemas/quotationFollowupType",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "internalReminder": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
                 }
               },
               "invoiceRecipientId": {
@@ -40392,6 +43420,22 @@
               "rejectionReason": {
                 "type": "string"
               },
+              "reminderCalculationType": {
+                "$ref": "#/components/schemas/quotationReminderCalculationType"
+              },
+              "reminderDateCalculationQuantity": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "reminderDateCalculationUnit": {
+                "$ref": "#/components/schemas/quotationUnitType"
+              },
+              "reminderSendType": {
+                "$ref": "#/components/schemas/reminderSendType",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
               "requestDate": {
                 "format": "timestamp",
                 "type": "integer"
@@ -40448,11 +43492,22 @@
                   "filterable": false
                 }
               },
+              "taskTemplateId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "taskTemplate",
+                  "service": "taskTemplate"
+                }
+              },
               "template": {
                 "type": "boolean",
                 "x-weclapp": {
                   "required": true
                 }
+              },
+              "templateLabel": {
+                "maxLength": 255,
+                "type": "string"
               },
               "validFrom": {
                 "format": "timestamp",
@@ -40472,6 +43527,7 @@
             },
             "type": "object",
             "x-weclapp-filterPaths": {
+              "ccUserReminder": "onlyId",
               "commissionSalesPartners": "commissionSalesPartner",
               "customer": "party",
               "customer.addresses": "address",
@@ -40515,12 +43571,33 @@
               "termOfPayment.conditions": "termOfPaymentCondition"
             },
             "x-weclapp-filterProperties": {
+              "activeApprovalStatus": {
+                "$ref": "#/components/schemas/approvalStatusType",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
+              },
               "companyOrLastNameOfCustomerOrLead": {
                 "type": "string"
+              },
+              "itemCount": {
+                "format": "int64",
+                "type": "integer",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
               }
             }
           }
         ]
+      },
+      "quotationFollowupType": {
+        "enum": [
+          "FIXED_DATE_REMINDER",
+          "NO_REMINDER",
+          "SCHEDULED_DATE_REMINDER"
+        ],
+        "type": "string"
       },
       "quotationItem": {
         "allOf": [
@@ -40648,6 +43725,13 @@
         },
         "type": "object"
       },
+      "quotationReminderCalculationType": {
+        "enum": [
+          "AFTER_QUOTATION_START",
+          "BEFORE_QUOTATION_END"
+        ],
+        "type": "string"
+      },
       "quotationShippingCostItem": {
         "allOf": [
           {
@@ -40688,6 +43772,14 @@
           }
         },
         "type": "object"
+      },
+      "quotationUnitType": {
+        "enum": [
+          "DAY",
+          "MONTH",
+          "WEEK"
+        ],
+        "type": "string"
       },
       "rebate": {
         "allOf": [
@@ -40746,7 +43838,12 @@
             },
             "type": "object",
             "x-weclapp-filterPaths": {
-              "articleCategories": "articleCategory"
+              "articleCategories": "articleCategory",
+              "articleCategories.articleAccountingCode": "customValue",
+              "articleCategories.costType": "costType",
+              "articleCategories.parentCategory": "articleCategory",
+              "articleCategories.purchaseCostCenter": "costCenter",
+              "articleCategories.salesCostCenter": "costCenter"
             }
           }
         ]
@@ -40911,6 +44008,15 @@
                   "filterable": false
                 }
               },
+              "purchaseCreditAdviceTypes": {
+                "items": {
+                  "$ref": "#/components/schemas/purchaseInvoiceType"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
               "recipientType": {
                 "$ref": "#/components/schemas/recordEmailingRuleRecipientType",
                 "x-weclapp": {
@@ -40997,6 +44103,7 @@
           "PURCHASE_ORDER_REQUEST_REQUESTED",
           "QUOTATION_ACCEPTED",
           "QUOTATION_DOCUMENT_CREATED",
+          "QUOTATION_ENTRY_COMPLETED",
           "QUOTATION_INQUIRED",
           "QUOTATION_REJECTED",
           "RETURN_CREDIT_NOTE_CREATED",
@@ -41218,9 +44325,38 @@
                 }
               }
             },
-            "type": "object"
+            "type": "object",
+            "x-weclapp-filterProperties": {
+              "fullUserName": {
+                "type": "string"
+              }
+            }
           }
         ]
+      },
+      "religion": {
+        "enum": [
+          "EVANGELICAL_LUTHERAN",
+          "EVANGELICAL_REFORMED",
+          "FREE_RELIGIOUS_COMMUNITIES_BADEN",
+          "FREE_RELIGIOUS_COMMUNITY_ALZEY",
+          "FREE_RELIGIOUS_COMMUNITY_MAINZ",
+          "FREE_RELIGIOUS_COMMUNITY_OFFENBACH_MAINZ",
+          "FREE_RELIGIOUS_COMMUNITY_PFALZ",
+          "FRENCH_REFORMED",
+          "ISRAELITE_COMMUNITY_TAX_ELIGIBLE_COMMUNITIES",
+          "ISRAELITE_COMMUNITY_TAX_FRANKFURT",
+          "ISRAELITE_RELIGIOUS_COMMUNITY_BADEN",
+          "ISRAELITE_RELIGIOUS_COMMUNITY_WURTTEMBERG",
+          "JEWISH_COMMUNITY_TAX",
+          "JEWISH_COMMUNITY_TAX_HAMBURG",
+          "JEWISH_COMMUNITY_TAX_SCHLESWIG_HOLSTEIN",
+          "NOT_SUBJECT_TO_CHURCH_TAX",
+          "OLD_CATHOLIC",
+          "PROTESTANT",
+          "ROMAN_CATHOLIC"
+        ],
+        "type": "string"
       },
       "reminder": {
         "allOf": [
@@ -41408,6 +44544,13 @@
         ],
         "type": "string"
       },
+      "salaryType": {
+        "enum": [
+          "FIXED_SALARY",
+          "HOURLY_SALARY"
+        ],
+        "type": "string"
+      },
       "salesBillOfMaterialArticleItem": {
         "allOf": [
           {
@@ -41572,11 +44715,9 @@
                 }
               },
               "epcQrCodeReference": {
+                "maxLength": 255,
                 "readOnly": true,
-                "type": "string",
-                "x-weclapp": {
-                  "filterable": false
-                }
+                "type": "string"
               },
               "invoiceDate": {
                 "format": "timestamp",
@@ -41798,6 +44939,15 @@
               "shippingCostItems": "salesShippingCostItem",
               "termOfPayment": "termOfPayment",
               "termOfPayment.conditions": "termOfPaymentCondition"
+            },
+            "x-weclapp-filterProperties": {
+              "itemCount": {
+                "format": "int64",
+                "type": "integer",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
+              }
             }
           }
         ]
@@ -42038,6 +45188,13 @@
                   "service": "cashAccount"
                 }
               },
+              "costCenterId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "costCenter",
+                  "service": "costCenter"
+                }
+              },
               "customerHabitualExporterLetterOfIntentId": {
                 "type": "string"
               },
@@ -42113,6 +45270,7 @@
                 "type": "string"
               },
               "paid": {
+                "deprecated": true,
                 "readOnly": true,
                 "type": "boolean",
                 "x-weclapp": {
@@ -42253,6 +45411,10 @@
                   "required": true
                 }
               },
+              "templateLabel": {
+                "maxLength": 255,
+                "type": "string"
+              },
               "warehouseId": {
                 "type": "string",
                 "x-weclapp": {
@@ -42299,6 +45461,7 @@
               "payments": "salesOrderPayment",
               "projectMembers": "projectMembers",
               "quotation": "quotation",
+              "quotation.ccUserReminder": "onlyId",
               "quotation.commissionSalesPartners": "commissionSalesPartner",
               "quotation.customer": "party",
               "quotation.deliveryAddress": "recordAddress",
@@ -42366,6 +45529,13 @@
                 "x-weclapp": {
                   "filterableInPath": false
                 }
+              },
+              "itemCount": {
+                "format": "int64",
+                "type": "integer",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
               }
             }
           }
@@ -42381,6 +45551,15 @@
               "contractChargeId": {
                 "readOnly": true,
                 "type": "string"
+              },
+              "costCenterItems": {
+                "items": {
+                  "$ref": "#/components/schemas/costCenterWithDistributionPercentage"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
               },
               "ecommerceOrderItemIds": {
                 "items": {
@@ -42615,6 +45794,24 @@
         },
         "type": "object"
       },
+      "salesPrice": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/purchasePrice"
+          },
+          {
+            "properties": {
+              "salesChannel": {
+                "$ref": "#/components/schemas/distributionChannel",
+                "x-weclapp": {
+                  "required": true
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
       "salesShippingCostItem": {
         "allOf": [
           {
@@ -42793,9 +45990,41 @@
               },
               "type": {
                 "$ref": "#/components/schemas/sepaDirectDebitType"
+              },
+              "valid": {
+                "readOnly": true,
+                "type": "boolean"
               }
             },
-            "type": "object"
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "bankAccount": "bankAccount",
+              "bankAccount.account": "ledgerAccount",
+              "bankAccount.currency": "currency",
+              "bankAccount.paymentProviderConnection": "paymentProviderConnection",
+              "party": "party",
+              "party.addresses": "address",
+              "party.bankAccounts": "partyBankAccount",
+              "party.commissionSalesPartners": "commissionSalesPartner",
+              "party.contacts": "party",
+              "party.currency": "currency",
+              "party.customerCategory": "customValue",
+              "party.deliveryAddress": "address",
+              "party.invoiceAddress": "address",
+              "party.invoiceRecipient": "party",
+              "party.leadSource": "customValue",
+              "party.onlineAccounts": "onlineAccount",
+              "party.parentParty": "party",
+              "party.partyEmailAddresses": "partyEmailAddresses",
+              "party.partyHabitualExporterLettersOfIntent": "partyHabitualExporterLetterOfIntent",
+              "party.personDepartment": "customValue",
+              "party.personRole": "customValue",
+              "party.primaryAddress": "address",
+              "party.primaryContact": "party",
+              "party.region": "region",
+              "party.responsibleUser": "user",
+              "partyBankAccount": "partyBankAccount"
+            }
           }
         ]
       },
@@ -43062,6 +46291,20 @@
                   "required": true
                 }
               },
+              "cashOnDeliveryBankAccountId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "bankAccount",
+                  "service": "bankAccount"
+                }
+              },
+              "cashOnDeliveryCurrencyId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "currency",
+                  "service": "currency"
+                }
+              },
               "declaredValueAmount": {
                 "format": "decimal",
                 "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
@@ -43075,18 +46318,21 @@
                 }
               },
               "dhlGoGreenPlusService": {
+                "deprecated": true,
                 "type": "boolean",
                 "x-weclapp": {
                   "filterable": false
                 }
               },
               "dhlPostalDeliveredDutyPaidService": {
+                "deprecated": true,
                 "type": "boolean",
                 "x-weclapp": {
                   "filterable": false
                 }
               },
               "dhlPremiumInternationalService": {
+                "deprecated": true,
                 "type": "boolean",
                 "x-weclapp": {
                   "filterable": false
@@ -43126,6 +46372,7 @@
                 }
               },
               "saturdayDelivery": {
+                "deprecated": true,
                 "type": "boolean",
                 "x-weclapp": {
                   "filterable": false
@@ -43182,6 +46429,92 @@
       "specialCalculationMode": {
         "enum": [
           "ROUND_SUMS_TO_0_05"
+        ],
+        "type": "string"
+      },
+      "standaloneSalesPrice": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/salesPrice"
+          },
+          {
+            "properties": {
+              "articleId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "article",
+                  "required": true,
+                  "service": "article"
+                }
+              }
+            },
+            "type": "object",
+            "x-weclapp-filterPaths": {
+              "article": "article",
+              "article.articleAlternativeQuantities": "articleAlternativeQuantity",
+              "article.articleCalculationPrices": "articleCalculationPrice",
+              "article.articleCategory": "articleCategory",
+              "article.articleImages": "articleImage",
+              "article.articlePrices": "salesPrice",
+              "article.customerArticleNumbers": "customerSpecificArticleAttributes",
+              "article.defaultStoragePlaces": "storagePlace",
+              "article.loadingEquipmentIdentifiers": "loadingEquipmentIdentifier",
+              "article.productionBillOfMaterialItems": "abstractBillOfMaterial",
+              "article.quantityConversions": "quantityConversion",
+              "article.salesBillOfMaterialItems": "abstractBillOfMaterial",
+              "article.stocks": "warehouseStock",
+              "article.supplySources": "supplySource",
+              "article.unit": "unit",
+              "currency": "currency",
+              "customer": "party",
+              "customer.addresses": "address",
+              "customer.bankAccounts": "partyBankAccount",
+              "customer.commissionSalesPartners": "commissionSalesPartner",
+              "customer.contacts": "party",
+              "customer.currency": "currency",
+              "customer.customerCategory": "customValue",
+              "customer.deliveryAddress": "address",
+              "customer.invoiceAddress": "address",
+              "customer.invoiceRecipient": "party",
+              "customer.leadSource": "customValue",
+              "customer.onlineAccounts": "onlineAccount",
+              "customer.parentParty": "party",
+              "customer.partyEmailAddresses": "partyEmailAddresses",
+              "customer.partyHabitualExporterLettersOfIntent": "partyHabitualExporterLetterOfIntent",
+              "customer.personDepartment": "customValue",
+              "customer.personRole": "customValue",
+              "customer.primaryAddress": "address",
+              "customer.primaryContact": "party",
+              "customer.region": "region",
+              "customer.responsibleUser": "user",
+              "reductionAdditions": "reductionAddition"
+            }
+          }
+        ]
+      },
+      "statusUpdateResult": {
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/abstractEntity",
+            "x-weclapp": {
+              "filterable": false
+            }
+          },
+          "statusUpdateResultType": {
+            "$ref": "#/components/schemas/statusUpdateResultType",
+            "x-weclapp": {
+              "filterable": false
+            }
+          }
+        },
+        "type": "object"
+      },
+      "statusUpdateResultType": {
+        "enum": [
+          "APPROVAL_REQUESTED",
+          "STATUS_CHANGED",
+          "UPDATE_NOT_POSSIBLE",
+          "WAITING_FOR_APPROVAL"
         ],
         "type": "string"
       },
@@ -43436,6 +46769,7 @@
                 }
               },
               "userOfLastStatusChangeId": {
+                "deprecated": true,
                 "readOnly": true,
                 "type": "string",
                 "x-weclapp": {
@@ -43567,7 +46901,7 @@
       "taskTemplate": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/abstractEntityWithCustomAttributes"
+            "$ref": "#/components/schemas/abstractEntity"
           },
           {
             "properties": {
@@ -43880,6 +47214,8 @@
           "AR_IN_ZERO",
           "AT_ADD_REDUCED",
           "AT_ADD_REDUCED_SLIGHT",
+          "AT_ADD_REDUCED_SUPER",
+          "AT_ADD_REDUCED_SUPER_2026",
           "AT_ADD_STANDARD",
           "AT_ADD_TAX_FREE_EU",
           "AT_ADD_TAX_FREE_EU_SERVICES",
@@ -43887,10 +47223,14 @@
           "AT_ADD_ZERO",
           "AT_IN_REDUCED",
           "AT_IN_REDUCED_SLIGHT",
+          "AT_IN_REDUCED_SUPER",
+          "AT_IN_REDUCED_SUPER_2026",
           "AT_IN_REV_REDUCED_EU",
           "AT_IN_REV_REDUCED_EU_SERVICE",
           "AT_IN_REV_REDUCED_SLIGHT_EU",
           "AT_IN_REV_REDUCED_SLIGHT_EU_SERVICE",
+          "AT_IN_REV_REDUCED_SUPER_EU",
+          "AT_IN_REV_REDUCED_SUPER_EU_2026",
           "AT_IN_REV_STANDARD_EU",
           "AT_IN_REV_STANDARD_EU_SERVICE",
           "AT_IN_STANDARD",
@@ -44738,6 +48078,12 @@
           },
           {
             "properties": {
+              "active": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
               "conditions": {
                 "items": {
                   "$ref": "#/components/schemas/termOfPaymentCondition"
@@ -44766,7 +48112,10 @@
               },
               "name": {
                 "maxLength": 255,
-                "type": "string"
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
               },
               "numberOfDays": {
                 "format": "int32",
@@ -44956,6 +48305,13 @@
                 "pattern": "^-?([0-9]{1,13})([.][0-9]{1,5})?$",
                 "type": "string"
               },
+              "legacyTimeRecord": {
+                "readOnly": true,
+                "type": "boolean",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              },
               "performanceRecordedStatus": {
                 "$ref": "#/components/schemas/performanceRecordedStatus",
                 "readOnly": true
@@ -45111,6 +48467,10 @@
           },
           {
             "properties": {
+              "datanormUnitCode": {
+                "maxLength": 4,
+                "type": "string"
+              },
               "description": {
                 "maxLength": 60,
                 "type": "string"
@@ -45125,6 +48485,10 @@
               "timeUnitAmount": {
                 "format": "int64",
                 "type": "integer"
+              },
+              "zugferdUnitCode": {
+                "maxLength": 3,
+                "type": "string"
               }
             },
             "type": "object"
@@ -45146,9 +48510,12 @@
           },
           {
             "properties": {
-              "birthDate": {
-                "format": "timestamp",
-                "type": "integer"
+              "canEditDashboard": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "filterable": false,
+                  "required": true
+                }
               },
               "email": {
                 "format": "email",
@@ -45197,6 +48564,13 @@
                   "required": true
                 }
               },
+              "superUser": {
+                "readOnly": true,
+                "type": "boolean",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
               "title": {
                 "maxLength": 1000,
                 "type": "string"
@@ -45225,6 +48599,14 @@
             "x-weclapp-filterPaths": {
               "userRoles": "userRole",
               "userRoles.includedUserRoles": "onlyId"
+            },
+            "x-weclapp-filterProperties": {
+              "hasEmployee": {
+                "type": "boolean",
+                "x-weclapp": {
+                  "filterableInPath": false
+                }
+              }
             }
           }
         ]
@@ -45622,6 +49004,26 @@
           }
         ]
       },
+      "workScheduleProfileAssignment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEmployeeTemporalAssignment"
+          },
+          {
+            "properties": {
+              "workScheduleProfileId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "workScheduleProfile",
+                  "required": true,
+                  "service": "workScheduleProfile"
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
       "workScheduleProfileType": {
         "enum": [
           "TICKET_ASSIGNMENT_RULE",
@@ -45629,6 +49031,82 @@
           "USER"
         ],
         "type": "string"
+      },
+      "workingTimeBreakRule": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "requiredBreakDurationInMinutes": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "workDurationInMinutes": {
+                "format": "int32",
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "workingTimeRule": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEntity"
+          },
+          {
+            "properties": {
+              "maxDailyWorkDurationInMinutes": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "maxMonthlyWorkDurationOvertimeInMinutes": {
+                "format": "int32",
+                "type": "integer"
+              },
+              "name": {
+                "maxLength": 255,
+                "type": "string",
+                "x-weclapp": {
+                  "required": true
+                }
+              },
+              "workingTimeBreakRules": {
+                "items": {
+                  "$ref": "#/components/schemas/workingTimeBreakRule"
+                },
+                "type": "array",
+                "x-weclapp": {
+                  "filterable": false
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "workingTimeRuleAssignment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/abstractEmployeeTemporalAssignment"
+          },
+          {
+            "properties": {
+              "workingTimeRuleId": {
+                "type": "string",
+                "x-weclapp": {
+                  "entity": "workingTimeRule",
+                  "required": true,
+                  "service": "workingTimeRule"
+                }
+              }
+            },
+            "type": "object"
+          }
+        ]
       }
     },
     "securitySchemes": {

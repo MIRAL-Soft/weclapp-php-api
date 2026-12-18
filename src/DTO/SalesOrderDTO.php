@@ -103,6 +103,16 @@ final class SalesOrderDTO extends AbstractDTO
      * @param EmailAddressesDTO|null          $salesInvoiceEmailAddresses Sales invoice e-mail address overrides.
      * @param EcommerceOrderDTO|null          $ecommerceOrder        Linked e-commerce order metadata.
      * @param list<array>                     $projectMembers        Project members (raw).
+     * @param string|null $cost Calculated cost of the order as a decimal string (readOnly).
+     * @param string|null $costCenterId ID of the linked cost centre.
+     * @param string|null $vatAmount Total VAT amount as a decimal string (readOnly).
+     * @param string|null $vatAmountInCompanyCurrency Total VAT amount in company currency (readOnly).
+     * @param string|null $netAmountWithoutShippingCosts Net amount excluding shipping costs (readOnly).
+     * @param string|null $netAmountWithoutShippingCostsInCompanyCurrency Net amount excluding shipping costs, in company currency (readOnly).
+     * @param string|null $grossAmountWithoutShippingCosts Gross amount excluding shipping costs (readOnly).
+     * @param string|null $grossAmountWithoutShippingCostsInCompanyCurrency Gross amount excluding shipping costs, in company currency (readOnly).
+     * @param string|null $lastStatusChangeUserId ID of the user who last changed the status (readOnly).
+     * @param string|null $templateLabel Label of the document template used for this order.
      */
     public function __construct(
         // Identity
@@ -207,6 +217,16 @@ final class SalesOrderDTO extends AbstractDTO
         // Typed e-commerce metadata and raw arrays
         public readonly ?EcommerceOrderDTO $ecommerceOrder,
         public readonly array $projectMembers,
+        public readonly ?string $cost = null,
+        public readonly ?string $costCenterId = null,
+        public readonly ?string $vatAmount = null,
+        public readonly ?string $vatAmountInCompanyCurrency = null,
+        public readonly ?string $netAmountWithoutShippingCosts = null,
+        public readonly ?string $netAmountWithoutShippingCostsInCompanyCurrency = null,
+        public readonly ?string $grossAmountWithoutShippingCosts = null,
+        public readonly ?string $grossAmountWithoutShippingCostsInCompanyCurrency = null,
+        public readonly ?string $lastStatusChangeUserId = null,
+        public readonly ?string $templateLabel = null,
     ) {
     }
 
@@ -341,6 +361,16 @@ final class SalesOrderDTO extends AbstractDTO
                                                          ? EcommerceOrderDTO::fromArray($data['ecommerceOrder'])
                                                          : null,
             projectMembers:                          self::arr($data, 'projectMembers'),
+            cost:                                              self::strOrNull($data, 'cost'),
+            costCenterId:                                      self::strOrNull($data, 'costCenterId'),
+            vatAmount:                                         self::strOrNull($data, 'vatAmount'),
+            vatAmountInCompanyCurrency:                        self::strOrNull($data, 'vatAmountInCompanyCurrency'),
+            netAmountWithoutShippingCosts:                     self::strOrNull($data, 'netAmountWithoutShippingCosts'),
+            netAmountWithoutShippingCostsInCompanyCurrency:    self::strOrNull($data, 'netAmountWithoutShippingCostsInCompanyCurrency'),
+            grossAmountWithoutShippingCosts:                   self::strOrNull($data, 'grossAmountWithoutShippingCosts'),
+            grossAmountWithoutShippingCostsInCompanyCurrency:  self::strOrNull($data, 'grossAmountWithoutShippingCostsInCompanyCurrency'),
+            lastStatusChangeUserId:                            self::strOrNull($data, 'lastStatusChangeUserId'),
+            templateLabel:                                     self::strOrNull($data, 'templateLabel'),
         );
     }
 

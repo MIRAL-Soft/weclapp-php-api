@@ -72,6 +72,7 @@ final class SalesOrderItemDTO extends AbstractDTO
      * @param list<array>                     $tasks                   Linked tasks (readOnly, raw onlyId objects).
      * @param list<ReductionAdditionItemDTO>  $reductionAdditionItems  Surcharge / discount sub-items.
      * @param list<CustomAttributeDTO>        $customAttributes        Custom attribute values.
+     * @param list<CostCenterWithDistributionPercentageDTO> $costCenterItems Cost centre distribution for this item.
      */
     public function __construct(
         // Identity
@@ -135,6 +136,7 @@ final class SalesOrderItemDTO extends AbstractDTO
         public readonly array $tasks,
         public readonly array $reductionAdditionItems,
         public readonly array $customAttributes,
+        public readonly array $costCenterItems = [],
     ) {
     }
 
@@ -208,6 +210,10 @@ final class SalesOrderItemDTO extends AbstractDTO
             customAttributes:                        array_map(
                 static fn(array $item) => CustomAttributeDTO::fromArray($item),
                 self::arr($data, 'customAttributes'),
+            ),
+            costCenterItems:  array_map(
+                static fn(array $i) => CostCenterWithDistributionPercentageDTO::fromArray($i),
+                self::arr($data, 'costCenterItems'),
             ),
         );
     }

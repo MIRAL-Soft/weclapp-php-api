@@ -29,6 +29,7 @@ final class ItemPickDTO extends AbstractDTO
      * @param string|null $sourceStoragePlaceId                Source storage place ID (readOnly).
      * @param string|null $storagePlaceId                      Target storage place ID.
      * @param string|null $transportationOrderId               ID of the linked transportation order (readOnly).
+     * @param list<CustomAttributeDTO> $customAttributes Custom attribute values.
      */
     public function __construct(
         public readonly string $id,
@@ -47,6 +48,7 @@ final class ItemPickDTO extends AbstractDTO
         public readonly ?string $sourceStoragePlaceId,
         public readonly ?string $storagePlaceId,
         public readonly ?string $transportationOrderId,
+        public readonly array $customAttributes = [],
     ) {
     }
 
@@ -74,6 +76,10 @@ final class ItemPickDTO extends AbstractDTO
             sourceStoragePlaceId:               self::strOrNull($data, 'sourceStoragePlaceId'),
             storagePlaceId:                     self::strOrNull($data, 'storagePlaceId'),
             transportationOrderId:              self::strOrNull($data, 'transportationOrderId'),
+            customAttributes:  array_map(
+                static fn(array $i) => CustomAttributeDTO::fromArray($i),
+                self::arr($data, 'customAttributes'),
+            ),
         );
     }
 
