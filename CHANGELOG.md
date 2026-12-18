@@ -5,6 +5,61 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.1.0] - 2026-12-18
+
+Additive only. Every new constructor parameter was appended and has a default, so code that
+builds these DTOs positionally keeps working, and code that reads them is unaffected. A unit
+test asserts both properties rather than leaving them as a claim.
+
+### Changed: `openapi_v2.json` refreshed from the live tenant
+
+450 to 476 paths, 308 to 346 schemas. Nothing the library models lost a field. Two endpoints
+disappeared, `/internalTransportReference` and `/loadingEquipmentIdentifier`; the library has no
+resource for either and the id fields referencing them are still in the `article` and `itemPick`
+schemas.
+
+The schema `articlePrice` was renamed to `salesPrice`. The field is still `article.articlePrices`,
+so `ArticlePriceDTO` keeps mapping it. The rename dropped `articleId`, which the DTO never carried.
+
+### Added: fields the schema gained
+
+Confirmed against live records, not only against the specification: a real sales order returned
+`vatAmount` 146.73 and `netAmountWithoutShippingCosts` 772.27, an invoice returned `cost` 2.49,
+and a quotation returned `reminderSendType` `MAIL`.
+
+**`SalesOrderDTO`** (10): `cost`, `costCenterId`, `vatAmount`, `vatAmountInCompanyCurrency`,
+`netAmountWithoutShippingCosts`, `netAmountWithoutShippingCostsInCompanyCurrency`,
+`grossAmountWithoutShippingCosts`, `grossAmountWithoutShippingCostsInCompanyCurrency`,
+`lastStatusChangeUserId`, `templateLabel`.
+
+**`SalesInvoiceDTO`** (8): the same amount group plus `cost` and `lastStatusChangeUserId`.
+
+**`QuotationDTO`** (21): the same amount group, plus the follow-up and reminder block:
+`followupType`, `followupAutomaticInquire`, `followupCompleted`, `taskTemplateId`,
+`internalReminder`, `dateReminder`, `reminderCalculationType`, `reminderDateCalculationQuantity`,
+`reminderDateCalculationUnit`, `reminderSendType`, `ccMailReminder`, `ccUserReminder`,
+`templateLabel`, `lastStatusChangeUserId`.
+
+The four enum-typed fields are exposed as the raw string, the way `status` already is, and the
+values they can take are listed on each `@param`, read from the schema: for example
+`reminderSendType` is `MAIL` or `NOTIFICATION`.
+
+**`PartyDTO`**: `customerActive`. **`BankAccountDTO`**: `paymentProviderConnectionId`.
+**`ItemPickDTO`**: `customAttributes`, hydrated into `CustomAttributeDTO`.
+**`SalesOrderItemDTO`**: `costCenterItems`, hydrated into
+`CostCenterWithDistributionPercentageDTO`.
+
+### Not included
+
+New API areas this library does not cover, left for a decision rather than guessed at: the HR
+module (`employee`, `attendance`, `absenceType`, `workingTimeRule`, `businessHolidays`), the
+approval workflow (`approval`, `approvalGroup`, `approvalRule`), `blanketSalesOrder`,
+`salesChannelAccountingData` and `fulfillmentProvider`. Two new endpoints on entities that are
+covered are also not wired up yet: `/quotation/id/{id}/updateStatus` and
+`/purchaseInvoice/id/{id}/updateStatus`.
+
+---
+
 ## [2.0.0] - 2026-12-17
 
 The weclapp API v2 client. A major version because the API v1 classes this library began as are
@@ -1781,4 +1836,5 @@ never carried a tag of its own. It is kept as a section because everything above
 - `ValidationException`: typed exception for HTTP 400 weclapp v2 validation errors
 - Legacy v1 wrappers retained as `@deprecated` for backward compatibility
 
+[2.1.0]: https://github.com/MIRAL-Soft/weclapp-php-api/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/MIRAL-Soft/weclapp-php-api/compare/v1.1.2...v2.0.0

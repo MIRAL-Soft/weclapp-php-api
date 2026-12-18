@@ -94,6 +94,27 @@ final class QuotationDTO extends AbstractDTO
      * @param EmailAddressesDTO|null          $salesInvoiceEmailAddresses Sales invoice e-mail address overrides.
      * @param EmailAddressesDTO|null          $recordEmailAddresses    Record e-mail address overrides.
      * @param EmailAddressesDTO|null          $salesOrderEmailAddresses Sales order e-mail address overrides.
+     * @param string|null $cost Calculated cost of the quotation as a decimal string (readOnly).
+     * @param string|null $vatAmount Total VAT amount as a decimal string (readOnly).
+     * @param string|null $vatAmountInCompanyCurrency Total VAT amount in company currency (readOnly).
+     * @param string|null $netAmountWithoutShippingCosts Net amount excluding shipping costs (readOnly).
+     * @param string|null $netAmountWithoutShippingCostsInCompanyCurrency Net amount excluding shipping costs, in company currency (readOnly).
+     * @param string|null $grossAmountWithoutShippingCosts Gross amount excluding shipping costs (readOnly).
+     * @param string|null $grossAmountWithoutShippingCostsInCompanyCurrency Gross amount excluding shipping costs, in company currency (readOnly).
+     * @param string|null $lastStatusChangeUserId ID of the user who last changed the status (readOnly).
+     * @param string|null $templateLabel Label of the document template used for this quotation.
+     * @param string|null $taskTemplateId ID of the task template linked to the follow-up.
+     * @param string|null $followupType Follow-up type: "NO_REMINDER", "FIXED_DATE_REMINDER" or "SCHEDULED_DATE_REMINDER".
+     * @param bool        $followupAutomaticInquire Whether the follow-up inquiry is sent automatically.
+     * @param bool        $followupCompleted Whether the follow-up is completed (readOnly).
+     * @param bool        $internalReminder Whether the reminder is internal only.
+     * @param int|null    $dateReminder Reminder date in epoch milliseconds.
+     * @param string|null $reminderCalculationType Reminder basis: "AFTER_QUOTATION_START" or "BEFORE_QUOTATION_END".
+     * @param int|null    $reminderDateCalculationQuantity Quantity used to calculate the reminder date.
+     * @param string|null $reminderDateCalculationUnit Reminder unit: "DAY", "WEEK" or "MONTH".
+     * @param string|null $reminderSendType How the reminder is sent: "MAIL" or "NOTIFICATION".
+     * @param string|null $ccMailReminder CC mail addresses for the reminder.
+     * @param list<array> $ccUserReminder Users in CC of the reminder (raw id references).
      */
     public function __construct(
         // Identity
@@ -186,6 +207,27 @@ final class QuotationDTO extends AbstractDTO
         public readonly ?EmailAddressesDTO $salesInvoiceEmailAddresses,
         public readonly ?EmailAddressesDTO $recordEmailAddresses,
         public readonly ?EmailAddressesDTO $salesOrderEmailAddresses,
+        public readonly ?string $cost = null,
+        public readonly ?string $vatAmount = null,
+        public readonly ?string $vatAmountInCompanyCurrency = null,
+        public readonly ?string $netAmountWithoutShippingCosts = null,
+        public readonly ?string $netAmountWithoutShippingCostsInCompanyCurrency = null,
+        public readonly ?string $grossAmountWithoutShippingCosts = null,
+        public readonly ?string $grossAmountWithoutShippingCostsInCompanyCurrency = null,
+        public readonly ?string $lastStatusChangeUserId = null,
+        public readonly ?string $templateLabel = null,
+        public readonly ?string $taskTemplateId = null,
+        public readonly ?string $followupType = null,
+        public readonly bool $followupAutomaticInquire = false,
+        public readonly bool $followupCompleted = false,
+        public readonly bool $internalReminder = false,
+        public readonly ?int $dateReminder = null,
+        public readonly ?string $reminderCalculationType = null,
+        public readonly ?int $reminderDateCalculationQuantity = null,
+        public readonly ?string $reminderDateCalculationUnit = null,
+        public readonly ?string $reminderSendType = null,
+        public readonly ?string $ccMailReminder = null,
+        public readonly array $ccUserReminder = [],
     ) {
     }
 
@@ -306,6 +348,27 @@ final class QuotationDTO extends AbstractDTO
             salesOrderEmailAddresses:    isset($data['salesOrderEmailAddresses']) && is_array($data['salesOrderEmailAddresses'])
                                              ? EmailAddressesDTO::fromArray($data['salesOrderEmailAddresses'])
                                              : null,
+            cost:                                              self::strOrNull($data, 'cost'),
+            vatAmount:                                         self::strOrNull($data, 'vatAmount'),
+            vatAmountInCompanyCurrency:                        self::strOrNull($data, 'vatAmountInCompanyCurrency'),
+            netAmountWithoutShippingCosts:                     self::strOrNull($data, 'netAmountWithoutShippingCosts'),
+            netAmountWithoutShippingCostsInCompanyCurrency:    self::strOrNull($data, 'netAmountWithoutShippingCostsInCompanyCurrency'),
+            grossAmountWithoutShippingCosts:                   self::strOrNull($data, 'grossAmountWithoutShippingCosts'),
+            grossAmountWithoutShippingCostsInCompanyCurrency:  self::strOrNull($data, 'grossAmountWithoutShippingCostsInCompanyCurrency'),
+            lastStatusChangeUserId:                            self::strOrNull($data, 'lastStatusChangeUserId'),
+            templateLabel:                                     self::strOrNull($data, 'templateLabel'),
+            taskTemplateId:                                    self::strOrNull($data, 'taskTemplateId'),
+            followupType:                                      self::strOrNull($data, 'followupType'),
+            followupAutomaticInquire:                          self::bool($data, 'followupAutomaticInquire'),
+            followupCompleted:                                 self::bool($data, 'followupCompleted'),
+            internalReminder:                                  self::bool($data, 'internalReminder'),
+            dateReminder:                                      self::intOrNull($data, 'dateReminder'),
+            reminderCalculationType:                           self::strOrNull($data, 'reminderCalculationType'),
+            reminderDateCalculationQuantity:                   self::intOrNull($data, 'reminderDateCalculationQuantity'),
+            reminderDateCalculationUnit:                       self::strOrNull($data, 'reminderDateCalculationUnit'),
+            reminderSendType:                                  self::strOrNull($data, 'reminderSendType'),
+            ccMailReminder:                                    self::strOrNull($data, 'ccMailReminder'),
+            ccUserReminder:                                    self::arr($data, 'ccUserReminder'),
         );
     }
 

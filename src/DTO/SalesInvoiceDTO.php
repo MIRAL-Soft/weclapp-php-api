@@ -109,6 +109,14 @@ final class SalesInvoiceDTO extends AbstractDTO
      * @param list<array>                     $tags                     List of tag objects.
      * @param EmailAddressesDTO|null          $recordEmailAddresses     Record e-mail address overrides.
      * @param string|null                     $dispatchCountryCode      Country code used for dispatch (enum: country).
+     * @param string|null $cost Calculated cost of the invoice as a decimal string (readOnly).
+     * @param string|null $vatAmount Total VAT amount as a decimal string (readOnly).
+     * @param string|null $vatAmountInCompanyCurrency Total VAT amount in company currency (readOnly).
+     * @param string|null $netAmountWithoutShippingCosts Net amount excluding shipping costs (readOnly).
+     * @param string|null $netAmountWithoutShippingCostsInCompanyCurrency Net amount excluding shipping costs, in company currency (readOnly).
+     * @param string|null $grossAmountWithoutShippingCosts Gross amount excluding shipping costs (readOnly).
+     * @param string|null $grossAmountWithoutShippingCostsInCompanyCurrency Gross amount excluding shipping costs, in company currency (readOnly).
+     * @param string|null $lastStatusChangeUserId ID of the user who last changed the status (readOnly).
      */
     public function __construct(
         // Identity
@@ -212,6 +220,14 @@ final class SalesInvoiceDTO extends AbstractDTO
         public readonly array $tags,
         // Typed email address object
         public readonly ?EmailAddressesDTO $recordEmailAddresses,
+        public readonly ?string $cost = null,
+        public readonly ?string $vatAmount = null,
+        public readonly ?string $vatAmountInCompanyCurrency = null,
+        public readonly ?string $netAmountWithoutShippingCosts = null,
+        public readonly ?string $netAmountWithoutShippingCostsInCompanyCurrency = null,
+        public readonly ?string $grossAmountWithoutShippingCosts = null,
+        public readonly ?string $grossAmountWithoutShippingCostsInCompanyCurrency = null,
+        public readonly ?string $lastStatusChangeUserId = null,
     ) {
     }
 
@@ -330,6 +346,14 @@ final class SalesInvoiceDTO extends AbstractDTO
             recordEmailAddresses:                     isset($data['recordEmailAddresses']) && is_array($data['recordEmailAddresses'])
                                                           ? EmailAddressesDTO::fromArray($data['recordEmailAddresses'])
                                                           : null,
+            cost:                                              self::strOrNull($data, 'cost'),
+            vatAmount:                                         self::strOrNull($data, 'vatAmount'),
+            vatAmountInCompanyCurrency:                        self::strOrNull($data, 'vatAmountInCompanyCurrency'),
+            netAmountWithoutShippingCosts:                     self::strOrNull($data, 'netAmountWithoutShippingCosts'),
+            netAmountWithoutShippingCostsInCompanyCurrency:    self::strOrNull($data, 'netAmountWithoutShippingCostsInCompanyCurrency'),
+            grossAmountWithoutShippingCosts:                   self::strOrNull($data, 'grossAmountWithoutShippingCosts'),
+            grossAmountWithoutShippingCostsInCompanyCurrency:  self::strOrNull($data, 'grossAmountWithoutShippingCostsInCompanyCurrency'),
+            lastStatusChangeUserId:                            self::strOrNull($data, 'lastStatusChangeUserId'),
         );
     }
 

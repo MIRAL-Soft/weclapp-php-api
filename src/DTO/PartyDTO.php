@@ -166,6 +166,7 @@ final class PartyDTO extends AbstractDTO
      * @param list<array>                                                                $customerSalesStageHistory         List of sales stage history entries (raw).
      * @param list<array>                                                                $tags                              List of tag objects (raw).
      * @param list<array>                                                                $topics                            List of topic objects (raw).
+     * @param bool $customerActive Whether the party is currently active as a customer.
      */
     public function __construct(
         public readonly string $id,
@@ -305,6 +306,7 @@ final class PartyDTO extends AbstractDTO
         public readonly array $customerSalesStageHistory,
         public readonly array $tags,
         public readonly array $topics,
+        public readonly bool $customerActive = false,
     ) {
     }
 
@@ -471,6 +473,7 @@ final class PartyDTO extends AbstractDTO
             customerSalesStageHistory:               self::arr($data, 'customerSalesStageHistory'),
             tags:                                    self::arr($data, 'tags'),
             topics:                                  self::arr($data, 'topics'),
+            customerActive:  self::bool($data, 'customerActive'),
         );
     }
 

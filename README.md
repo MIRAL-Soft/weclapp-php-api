@@ -1658,6 +1658,7 @@ party-specific fields). Each corresponds to a different endpoint:
 | `fixedResponsibleUser` | `bool` | Fixed responsible user flag |
 | `taxId`, `vatIdentificationNumber`, `xRechnungLeitwegId`, `eoriNumber` | `?string` | Tax / customs IDs |
 | `factoring`, `commissionBlock`, `invoiceBlock` | `bool` | Block flags |
+| `customerActive` | `bool` | Whether the party is currently active as a customer (since 2.1.0) |
 | `optInEmail`, `optInLetter`, `optInPhone`, `optInSms` | `bool` | Marketing opt-ins |
 | `salesPartner`, `competitor`, `habitualExporter`, `formerSalesPartner` | `bool` | Party roles |
 | `salesPartnerDefaultCommissionFix`, `salesPartnerDefaultCommissionPercentage` | `?string` | Commission defaults (decimal) |
@@ -1821,6 +1822,12 @@ All 94 fields of the weclapp `article` schema are mapped. Key fields:
 | `deliveryDate` | `?int` | Requested delivery date (epoch ms) |
 | `shippingDate` | `?int` | Actual shipping date (epoch ms) |
 | `netAmount`, `grossAmount` | `?string` | Net / gross order amount (decimal strings) |
+| `vatAmount`, `vatAmountInCompanyCurrency` | `?string` | Total VAT amount (readOnly, since 2.1.0) |
+| `netAmountWithoutShippingCosts`, `grossAmountWithoutShippingCosts` | `?string` | Amounts excluding shipping, also `...InCompanyCurrency` (readOnly, since 2.1.0) |
+| `cost` | `?string` | Calculated cost of the order (readOnly, since 2.1.0) |
+| `costCenterId` | `?string` | Linked cost centre (since 2.1.0) |
+| `lastStatusChangeUserId` | `?string` | User who last changed the status (readOnly, since 2.1.0) |
+| `templateLabel` | `?string` | Document template label (since 2.1.0) |
 | `recordCurrencyId` | `?string` | Document currency ID (resolve via `/currency/{id}`) |
 | `salesChannel` | `?string` | Assigned sales channel |
 | `responsibleUserId` | `?string` | ID of the responsible weclapp user |
@@ -1860,6 +1867,7 @@ Embedded in `SalesOrderDTO::$orderItems`. Maps the `salesOrderItem` schema.
 | `returnedQuantity` | `?string` | Returned quantity (readOnly) |
 | `shipped` | `bool` | `true` if fully shipped (readOnly) |
 | `positionNumber` | `int` | Display position (1-based) |
+| `costCenterItems` | `list<CostCenterWithDistributionPercentageDTO>` | Cost centre distribution for the item (since 2.1.0) |
 | `itemType` | `?string` | Item type, see `ItemType` enum |
 | `invoicingType` | `?string` | Invoicing mode, see `InvoicingType` enum |
 | `note` | `?string` | Internal staff note |
@@ -1901,6 +1909,10 @@ Embedded in `SalesOrderDTO::$orderItems`. Maps the `salesOrderItem` schema.
 | `paid` | `bool` | `true` if the invoice has been fully paid |
 | `netAmount`, `grossAmount` | `?string` | Net / gross invoice amount (decimal strings) |
 | `netAmountInCompanyCurrency`, `grossAmountInCompanyCurrency` | `?string` | Amounts in company currency |
+| `vatAmount`, `vatAmountInCompanyCurrency` | `?string` | Total VAT amount (readOnly, since 2.1.0) |
+| `netAmountWithoutShippingCosts`, `grossAmountWithoutShippingCosts` | `?string` | Amounts excluding shipping, also `...InCompanyCurrency` (readOnly, since 2.1.0) |
+| `cost` | `?string` | Calculated cost of the invoice (readOnly, since 2.1.0) |
+| `lastStatusChangeUserId` | `?string` | User who last changed the status (readOnly, since 2.1.0) |
 | `recordCurrencyId` | `?string` | Document currency ID (resolve via `/currency/{id}`) |
 | `salesOrderId` | `?string` | ID of the originating sales order (if any) |
 | `precedingSalesInvoiceId` | `?string` | For `CREDIT_NOTE`: UUID of the original cancelled invoice |
@@ -1978,6 +1990,13 @@ Embedded in `SalesInvoiceDTO::$salesInvoiceItems`. Maps the `salesInvoiceItem` s
 | `status` | `string` | Quotation status, see `QuotationStatus` enum |
 | `customerId` | `string` | ID of the linked customer |
 | `netAmount`, `grossAmount` | `?string` | Net / gross quotation amount (decimal strings) |
+| `vatAmount`, `vatAmountInCompanyCurrency` | `?string` | Total VAT amount (readOnly, since 2.1.0) |
+| `netAmountWithoutShippingCosts`, `grossAmountWithoutShippingCosts` | `?string` | Amounts excluding shipping, also `...InCompanyCurrency` (readOnly, since 2.1.0) |
+| `cost`, `lastStatusChangeUserId`, `templateLabel`, `taskTemplateId` | `?string` | Added in 2.1.0 |
+| `followupType`, `reminderCalculationType`, `reminderDateCalculationUnit`, `reminderSendType` | `?string` | Follow-up and reminder settings, raw enum values listed on the DTO (since 2.1.0) |
+| `followupAutomaticInquire`, `followupCompleted`, `internalReminder` | `bool` | Follow-up and reminder flags (since 2.1.0) |
+| `dateReminder`, `reminderDateCalculationQuantity` | `?int` | Reminder date (epoch ms) and calculation quantity (since 2.1.0) |
+| `ccMailReminder` / `ccUserReminder` | `?string` / `array` | Reminder recipients in CC (since 2.1.0) |
 | `recordCurrencyId` | `?string` | Document currency ID (resolve via `/currency/{id}`) |
 | `deliveryAddress`, `invoiceAddress`, `recordAddress` | `?RecordAddressDTO` | Embedded addresses |
 | `quotationItems` | `array` | Raw line item arrays |

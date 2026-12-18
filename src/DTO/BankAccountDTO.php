@@ -47,6 +47,7 @@ final class BankAccountDTO extends AbstractDTO
      * @param string|null  $qrIban                                      QR-IBAN for Swiss QR invoices.
      * @param string|null  $qrIdentifier                                QR reference identifier.
      * @param string|null  $swiftBic                                    SWIFT / BIC code.
+     * @param string|null $paymentProviderConnectionId ID of the linked payment provider connection (readOnly).
      */
     public function __construct(
         public readonly string $id,
@@ -78,6 +79,7 @@ final class BankAccountDTO extends AbstractDTO
         public readonly ?string $qrIban,
         public readonly ?string $qrIdentifier,
         public readonly ?string $swiftBic,
+        public readonly ?string $paymentProviderConnectionId = null,
     ) {
     }
 
@@ -118,6 +120,7 @@ final class BankAccountDTO extends AbstractDTO
             qrIban:                                    self::strOrNull($data, 'qrIban'),
             qrIdentifier:                              self::strOrNull($data, 'qrIdentifier'),
             swiftBic:                                  self::strOrNull($data, 'swiftBic'),
+            paymentProviderConnectionId:  self::strOrNull($data, 'paymentProviderConnectionId'),
         );
     }
 
