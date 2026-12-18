@@ -358,6 +358,11 @@ $byEmail = $client->contacts()->findByEmail('max@acme.de');
 > `findByCustomer()` (wrong filter field) are both `@deprecated` and will be removed
 > in a future major release.
 
+`loadFromStubs()` skips a stub whose contact has been deleted, because a dangling stub is
+normal. It does not skip anything else: an authentication failure, a 5xx or an exhausted rate
+limit is raised, so a shortened list is never handed back as if it were complete. Up to and
+including 2.0.0 every API error was swallowed here.
+
 ### Articles
 
 ```php
@@ -1163,6 +1168,25 @@ Configure the number of retries via `WeclappConfig`:
 $config = new WeclappConfig(tenant: 'miralsoft', token: 'token', maxRetries: 5);
 ```
 
+### Where the token is allowed to travel
+
+The token is sent in weclapp's custom `AuthenticationToken` header. Guzzle attaches default
+headers to every request it makes, redirect hops included, and it only strips the standard
+`Authorization` and `Cookie` headers when a redirect changes host, so a custom header would
+follow the redirect anywhere.
+
+The client therefore installs `TokenHostGuard`, which removes the header from any request not
+addressed to `{tenant}.weclapp.com`. Same-host redirects stay authenticated and nothing else
+changes; the weclapp API does not redirect in normal operation. If you inject your own
+`GuzzleClient` into `HttpClient`, this protection is yours to add:
+
+```php
+$guzzle = new GuzzleClient([
+    'handler' => TokenHostGuard::stack('miralsoft.weclapp.com'),
+    'headers' => [TokenHostGuard::HEADER => $token],
+]);
+```
+
 ---
 
 ## Dry-Run Mode
@@ -1620,8 +1644,10 @@ All API responses are returned as typed, immutable DTOs.
 
 ### CustomerDTO / ContactDTO / SupplierDTO / PartyDTO
 
-All four DTOs map the **137-field** weclapp `party` schema (29 common `abstractParty` fields + 108
-party-specific fields). Each corresponds to a different endpoint:
+All four DTOs map the **138-field** weclapp `party` schema (29 common `abstractParty` fields + 109
+party-specific fields). They always declare the same fields: a unit test compares the four
+constructors and fails if one of them gains or loses a field on its own. Each corresponds to a
+different endpoint:
 
 | DTO | Endpoint | Key identifier field |
 |---|---|---|
@@ -1995,7 +2021,7 @@ Embedded in `SalesInvoiceDTO::$salesInvoiceItems`. Maps the `salesInvoiceItem` s
 | `cost`, `lastStatusChangeUserId`, `templateLabel`, `taskTemplateId` | `?string` | Added in 2.1.0 |
 | `followupType`, `reminderCalculationType`, `reminderDateCalculationUnit`, `reminderSendType` | `?string` | Follow-up and reminder settings, raw enum values listed on the DTO (since 2.1.0) |
 | `followupAutomaticInquire`, `followupCompleted`, `internalReminder` | `bool` | Follow-up and reminder flags (since 2.1.0) |
-| `dateReminder`, `reminderDateCalculationQuantity` | `?int` | Reminder date (epoch ms) and calculation quantity (since 2.1.0) |
+| `dateReminder`, `reminderDateCalculationQuantity` | `?int` | Reminder date (epoch ms, read it through `getDateReminder()`) and calculation quantity (since 2.1.0) |
 | `ccMailReminder` / `ccUserReminder` | `?string` / `array` | Reminder recipients in CC (since 2.1.0) |
 | `recordCurrencyId` | `?string` | Document currency ID (resolve via `/currency/{id}`) |
 | `deliveryAddress`, `invoiceAddress`, `recordAddress` | `?RecordAddressDTO` | Embedded addresses |

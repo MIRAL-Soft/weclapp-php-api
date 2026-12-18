@@ -45,13 +45,19 @@ final class HttpClient
     ) {
         $this->logger = $logger ?? new NullLogger();
         $this->guzzle = $guzzle ?? new GuzzleClient([
+            // The token is a default header, so it rides on every request Guzzle sends,
+            // redirect hops included. TokenHostGuard strips it from anything not addressed
+            // to the tenant host; see that class for why Guzzle does not do this itself.
+            'handler'         => TokenHostGuard::stack(
+                (string) parse_url($config->getBaseUrl(), PHP_URL_HOST),
+            ),
             'timeout'         => $config->getTimeout(),
             'connect_timeout' => $config->getConnectTimeout(),
             'http_errors'     => false, // We handle errors ourselves via ResponseParser
             'headers'         => [
-                'AuthenticationToken' => $config->getToken(),
-                'Content-Type'        => 'application/json',
-                'Accept'              => 'application/json',
+                TokenHostGuard::HEADER => $config->getToken(),
+                'Content-Type'         => 'application/json',
+                'Accept'               => 'application/json',
             ],
         ]);
     }

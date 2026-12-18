@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace miralsoft\weclapp\api\Resource;
 
 use miralsoft\weclapp\api\DTO\ContactDTO;
+use miralsoft\weclapp\api\Exception\NotFoundException;
 use miralsoft\weclapp\api\Exception\WeclappApiException;
 use miralsoft\weclapp\api\Query\FilterOperator;
 use miralsoft\weclapp\api\Query\QueryBuilder;
@@ -61,8 +62,13 @@ class ContactResource extends AbstractResource
      * returns contact objects with `parentPartyId: null`, even when the contact is
      * linked to a parent organisation. Loading by ID is the only reliable approach.
      *
+     * A stub whose contact has been deleted is skipped. Any other API error is raised,
+     * so an incomplete result is never mistaken for a complete one.
+     *
      * @param list<array> $stubs  The raw stubs from CustomerDTO::$contacts.
      * @return list<ContactDTO>
+     *
+     * @throws WeclappApiException On any API error other than a missing contact.
      */
     public function loadFromStubs(array $stubs): array
     {
@@ -73,8 +79,11 @@ class ContactResource extends AbstractResource
             }
             try {
                 $result[] = $this->find($stub['id']);
-            } catch (WeclappApiException) {
-                // Stub refers to a contact that no longer exists: skip silently.
+            } catch (NotFoundException) {
+                // The stub refers to a contact that no longer exists, which is the one case
+                // worth skipping. Every other API error (authentication, 5xx, exhausted
+                // rate limit) travels on, so the caller never receives a short list that
+                // looks complete.
             }
         }
         return $result;
