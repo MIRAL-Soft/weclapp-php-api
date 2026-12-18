@@ -137,15 +137,21 @@ class ContactResourceTest extends TestCase
     // findByParentPartyId
     // -------------------------------------------------------------------------
 
+    /**
+     * findByParentPartyId() reads the parent record and resolves the contact stubs it carries,
+     * because weclapp never populates parentPartyId on the contacts themselves. The mocked
+     * responses are therefore the parent first, then one per stub.
+     */
     public function test_find_by_parent_party_id_returns_contacts(): void
     {
         $client = $this->makeClient([
             new Response(200, [], json_encode([
-                'result' => [
-                    $this->contactPayload('c-1', 'org-42'),
-                    $this->contactPayload('c-2', 'org-42'),
-                ],
+                'id'        => 'org-42',
+                'partyType' => 'ORGANIZATION',
+                'contacts'  => [['id' => 'c-1'], ['id' => 'c-2']],
             ])),
+            new Response(200, [], json_encode($this->contactPayload('c-1', 'org-42'))),
+            new Response(200, [], json_encode($this->contactPayload('c-2', 'org-42'))),
         ]);
 
         $contacts = $client->contacts()->findByParentPartyId('org-42');
@@ -156,23 +162,47 @@ class ContactResourceTest extends TestCase
         self::assertSame('c-2', $contacts[1]->id);
     }
 
-    public function test_find_by_parent_party_id_returns_empty_array_when_no_contacts(): void
+    /**
+     * The parent exists but lists no contacts: one request, empty result, no attempt to resolve.
+     */
+    public function test_find_by_parent_party_id_returns_empty_array_when_the_parent_has_no_stubs(): void
     {
         $client = $this->makeClient([
-            new Response(200, [], json_encode(['result' => []])),
+            new Response(200, [], json_encode(['id' => 'org-7', 'partyType' => 'ORGANIZATION'])),
         ]);
 
-        $contacts = $client->contacts()->findByParentPartyId('org-99');
+        self::assertSame([], $client->contacts()->findByParentPartyId('org-7'));
+    }
 
-        self::assertSame([], $contacts);
+    /**
+     * A stub pointing at a deleted contact is skipped, the rest are returned.
+     */
+    public function test_find_by_parent_party_id_skips_a_stub_whose_contact_is_gone(): void
+    {
+        $client = $this->makeClient([
+            new Response(200, [], json_encode([
+                'id'       => 'org-42',
+                'contacts' => [['id' => 'c-1'], ['id' => 'gone'], ['id' => 'c-2']],
+            ])),
+            new Response(200, [], json_encode($this->contactPayload('c-1', 'org-42'))),
+            new Response(404, [], json_encode(['error' => 'not found'])),
+            new Response(200, [], json_encode($this->contactPayload('c-2', 'org-42'))),
+        ]);
+
+        $contacts = $client->contacts()->findByParentPartyId('org-42');
+
+        self::assertCount(2, $contacts);
+        self::assertSame(['c-1', 'c-2'], array_map(static fn($c) => $c->id, $contacts));
     }
 
     public function test_find_by_parent_party_id_maps_parent_party_id(): void
     {
         $client = $this->makeClient([
             new Response(200, [], json_encode([
-                'result' => [$this->contactPayload('c-1', 'org-42')],
+                'id'       => 'org-42',
+                'contacts' => [['id' => 'c-1']],
             ])),
+            new Response(200, [], json_encode($this->contactPayload('c-1', 'org-42'))),
         ]);
 
         $contacts = $client->contacts()->findByParentPartyId('org-42');

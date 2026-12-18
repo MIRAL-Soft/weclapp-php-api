@@ -53,21 +53,28 @@ enum FilterOperator: string
 
     /**
      * Value must not be in the given comma-separated list.
-     * Example: ?status-not-in=CANCELLED,VOID
+     * Example: ?status-notin=CANCELLED,VOID
+     *
+     * The suffix has no hyphen before "in". weclapp ignores an operator it does not know
+     * instead of rejecting it, so `-not-in` silently returned unfiltered results until 2.1.0.
      */
-    case NOT_IN = '-not-in';
+    case NOT_IN = '-notin';
 
     /**
      * Field must be null / not set.
-     * No value required. Example: ?deliveryDate-is-null
+     * No value required. Example: ?deliveryDate-null=true
+     *
+     * The suffix is `-null`, not `-is-null`; see the note on NOT_IN.
      */
-    case IS_NULL = '-is-null';
+    case IS_NULL = '-null';
 
     /**
      * Field must not be null.
-     * No value required. Example: ?deliveryDate-not-null
+     * No value required. Example: ?deliveryDate-notnull=true
+     *
+     * The suffix is `-notnull`, not `-not-null`; see the note on NOT_IN.
      */
-    case NOT_NULL = '-not-null';
+    case NOT_NULL = '-notnull';
 
     /**
      * Returns true if this operator requires no value (IS NULL / NOT NULL).

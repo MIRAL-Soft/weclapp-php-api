@@ -7,9 +7,63 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [2.1.0] - 2026-12-18
 
-Additive only. Every new constructor parameter was appended and has a default, so code that
-builds these DTOs positionally keeps working, and code that reads them is unaffected. A unit
-test asserts both properties rather than leaving them as a claim.
+The public surface only grows: every new constructor parameter was appended and has a default, so
+code that builds these DTOs positionally keeps working. What several calls *return*, however,
+changes, because three query filters never reached the API. Read the first section before
+updating.
+
+### Fixed: three filter operators were spelled wrong, and queries came back unfiltered
+
+`FilterOperator::IS_NULL`, `NOT_NULL` and `NOT_IN` emitted `-is-null`, `-not-null` and `-not-in`.
+The weclapp API expects `-null`, `-notnull` and `-notin`, and it **drops a filter whose operator it
+does not recognise instead of rejecting the request**. A query using one of those three was
+therefore sent without that condition and answered with every record, which looks like a result
+and not like an error. That is why it survived from the first version until now.
+
+Measured against a live tenant with 2653 parties, before and after:
+
+| Call | up to 2.0.0 | correct |
+|---|---|---|
+| `customers()->count()` | 2653 | 2303 |
+| `suppliers()->count()` | 2653 | 67 |
+| `contacts()->count()` | 2653 | 2201 |
+
+`customers()`, `suppliers()` and `contacts()` all listed and counted **every party in the tenant**,
+so the three resources were interchangeable in practice. If you stored those numbers, compared
+them between runs, or paged through one of those listings, the results were wrong and they change
+when you update. Nothing in your own code has to change.
+
+`ArticleCategoryResource::findRootCategories()` uses `IS_NULL` and was returning every
+category rather than the roots by the same mechanism. It is not in the table because the
+tenant this was measured on has no nested categories, so both spellings answer 16 there and
+the difference cannot be shown. The cause is the same and the fix covers it.
+
+All twelve operators were then checked against the live API, each with a known expected count, and
+a data-provider test pins the suffix of every one of them so a wrong spelling cannot return
+unnoticed. `EQ`, `NEQ`, `GT`, `GTE`, `LT`, `LTE`, `LIKE`, `ILIKE` and `IN` were already correct.
+
+### Fixed: findByParentPartyId() works again
+
+`ContactResource::findByParentPartyId()` was `@deprecated` and returned an empty list for everyone.
+weclapp does not populate `parentPartyId` on contact records, and the contact carries no other
+field naming its parent, so the documented filter cannot work. The link is only visible from the
+other side: the organisation's own record lists its contacts as stubs.
+
+The method now reads the parent and resolves those stubs, which costs one request for the parent
+plus one per contact. Same signature, same return type, and it returns contacts where it used to
+return nothing. If you already hold the parent, `loadFromStubs($parent->contacts)` is the cheaper
+route and is unchanged. This is a deliberate workaround for a defect on weclapp's side, documented
+as such on the method; if the field is ever populated, the body becomes a filter again.
+
+`ContactResource` also stopped filtering on `parentPartyId`, which with the corrected operator
+would now match nothing at all. It filters on `partyType` instead. Every contact is a person, so
+none is lost, but a private customer is a person too and is included. `findByParentPartyId()` is
+the way to get the contacts of one organisation and nothing else.
+
+### Fixed: the README named three endpoints that do not exist
+
+`/api/v2/customer`, `/api/v2/contact` and `/api/v2/supplier` were listed for the party DTOs. The
+API has none of them; all four resources read `/api/v2/party` and differ only in their filter.
 
 ### Changed: `openapi_v2.json` refreshed from the live tenant
 

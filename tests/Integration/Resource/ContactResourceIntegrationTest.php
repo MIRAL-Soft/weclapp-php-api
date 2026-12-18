@@ -38,14 +38,16 @@ class ContactResourceIntegrationTest extends IntegrationTestCase
 
         self::assertNotEmpty($contact->id);
         self::assertIsInt($contact->createdDate);
-        // Contacts should be linked to a parent party via parentPartyId.
-        // Some tenants may have contacts with no parentPartyId set: skip in that case.
-        if ($contact->parentPartyId === null) {
-            $this->markTestSkipped(
-                'First contact has no parentPartyId, the NOT_NULL filter may not be enforced for all records in this tenant.',
-            );
-        }
-        self::assertNotEmpty($contact->parentPartyId);
+        self::assertSame('PERSON', $contact->partyType, 'the resource filters to persons');
+
+        // weclapp does not populate parentPartyId on contact records, which is why the resource
+        // cannot filter on it and why findByParentPartyId() goes through the parent's stubs.
+        // Asserting the defect rather than skipping around it: if this ever fails, weclapp has
+        // fixed the field and the workaround in ContactResource can go.
+        self::assertNull(
+            $contact->parentPartyId,
+            'weclapp now returns parentPartyId: see ContactResource::findByParentPartyId()',
+        );
     }
 
     public function test_find_by_id_returns_same_record(): void
