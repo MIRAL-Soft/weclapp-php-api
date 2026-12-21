@@ -25,8 +25,10 @@ final class TaxDTO extends AbstractDTO
      * @param int         $lastModifiedDate         Last modification timestamp in epoch milliseconds (readOnly).
      * @param string      $name                     The rate as it is shown in the user interface, e.g. "19% USt".
      * @param string|null $taxValue                 The rate itself as a decimal string, e.g. "19".
-     * @param string|null $taxType                  "VALUE_ADDED_TAX", "INPUT_VAT", "INPUT_VAT_REVERSED" or "IMPORT_SALES_TAX".
-     * @param string|null $taxKey                   Country-specific key, e.g. "DE_ADD_STANDARD". The schema lists 845 of them.
+     * @param string|null $taxType                  "VALUE_ADDED_TAX", "INPUT_VAT", "INPUT_VAT_REVERSED" or
+                                                    "IMPORT_SALES_TAX".
+     * @param string|null $taxKey                   Country-specific key, e.g. "DE_ADD_STANDARD". The schema lists 845
+                                                    of them.
      * @param string|null $accountId                ID of the ledger account this tax posts to.
      * @param string|null $contraAccountId          ID of the contra account.
      * @param string|null $defaultNominalAccountId  ID of the default nominal account.

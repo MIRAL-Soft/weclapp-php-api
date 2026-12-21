@@ -27,7 +27,8 @@ final class RegionDTO extends AbstractDTO
      * @param string|null $matchCode         Short code used to match the region.
      * @param string|null $countryCode       ISO 3166 country code the region belongs to.
      * @param string|null $description       Free text. Not populated on any record in the reference tenant.
-     * @param string|null $responsibleUserId ID of the responsible user. Not populated on any record in the reference tenant.
+     * @param string|null $responsibleUserId ID of the responsible user. Not populated on any record in the reference
+                                             tenant.
      */
     public function __construct(
         public readonly string $id,

@@ -26,13 +26,19 @@ final class TermOfPaymentDTO extends AbstractDTO
      * @param string      $name                     The term as it is shown in the user interface, e.g. "14 Tage netto".
      * @param string|null $description              Longer description of the term.
      * @param bool        $active                   Whether the term can still be chosen.
-     * @param string|null $dueDateOption            How the due date is derived: "IMMEDIATE", "PERIOD", "FIX" or "END_OF_MONTH".
-     * @param int|null    $numberOfDays             Days until due, for "PERIOD". Not populated on any record in the reference tenant.
-     * @param int|null    $fixedDay                 Day of month, for "FIX". Not populated on any record in the reference tenant.
-     * @param int|null    $validFrom                Start of validity in epoch milliseconds. Not populated in the reference tenant.
-     * @param int|null    $validTo                  End of validity in epoch milliseconds. Not populated in the reference tenant.
+     * @param string|null $dueDateOption            How the due date is derived: "IMMEDIATE", "PERIOD", "FIX" or
+                                                    "END_OF_MONTH".
+     * @param int|null    $numberOfDays             Days until due, for "PERIOD". Not populated on any record in the
+                                                    reference tenant.
+     * @param int|null    $fixedDay                 Day of month, for "FIX". Not populated on any record in the
+                                                    reference tenant.
+     * @param int|null    $validFrom                Start of validity in epoch milliseconds. Not populated in the
+                                                    reference tenant.
+     * @param int|null    $validTo                  End of validity in epoch milliseconds. Not populated in the
+                                                    reference tenant.
      * @param int|null    $datevTermOfPaymentNumber DATEV number. Not populated on any record in the reference tenant.
-     * @param string|null $reference                External reference. Not populated on any record in the reference tenant.
+     * @param string|null $reference                External reference. Not populated on any record in the reference
+                                                    tenant.
      * @param list<array> $conditions               Discount conditions as raw arrays: days and percentage per step.
      */
     public function __construct(

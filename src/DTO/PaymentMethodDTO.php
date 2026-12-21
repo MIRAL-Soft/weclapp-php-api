@@ -23,13 +23,17 @@ final class PaymentMethodDTO extends AbstractDTO
      * @param string      $version                        Optimistic locking version string (readOnly).
      * @param int         $createdDate                    Creation timestamp in epoch milliseconds (readOnly).
      * @param int         $lastModifiedDate               Last modification timestamp in epoch milliseconds (readOnly).
-     * @param string      $name                           The method as it is shown in the user interface, e.g. "Lastschrift".
+     * @param string      $name                           The method as it is shown in the user interface, e.g.
+                                                          "Lastschrift".
      * @param string|null $type                           "BANK" or "CASH".
      * @param string|null $documentText                   Text printed on documents paid this way.
      * @param string|null $discountPercentage             Discount granted for this method, as a decimal string.
-     * @param string|null $discountValue                  Fixed discount amount. Not populated on any record in the reference tenant.
-     * @param string|null $clearingAccountId              ID of the clearing account. Not populated on any record in the reference tenant.
-     * @param string|null $reference                      External reference. Not populated on any record in the reference tenant.
+     * @param string|null $discountValue                  Fixed discount amount. Not populated on any record in the
+                                                          reference tenant.
+     * @param string|null $clearingAccountId              ID of the clearing account. Not populated on any record in the
+                                                          reference tenant.
+     * @param string|null $reference                      External reference. Not populated on any record in the
+                                                          reference tenant.
      * @param bool        $autoClearingAccountTransaction Whether a clearing transaction is booked automatically.
      */
     public function __construct(

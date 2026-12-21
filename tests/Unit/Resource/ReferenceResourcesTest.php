@@ -82,7 +82,10 @@ class ReferenceResourcesTest extends TestCase
 
         self::assertInstanceOf($dtoClass, $dto);
         self::assertSame('1', $dto->id);
-        self::assertStringContainsString('/' . $endpoint . '/id/1', (string) $history[0]['request']->getUri()->getPath());
+        self::assertStringContainsString(
+            '/' . $endpoint . '/id/1',
+            (string) $history[0]['request']->getUri()->getPath(),
+        );
     }
 
     public function test_tax_maps_its_rate_and_its_accounts(): void
@@ -205,7 +208,10 @@ class ReferenceResourcesTest extends TestCase
     public function test_region_maps_its_country_and_match_code(): void
     {
         $history = [];
-        $client  = $this->clientFor(['id' => '5', 'name' => 'Dresden', 'countryCode' => 'DE', 'matchCode' => '01'], $history);
+        $client  = $this->clientFor(
+            ['id' => '5', 'name' => 'Dresden', 'countryCode' => 'DE', 'matchCode' => '01'],
+            $history,
+        );
 
         $region = $client->regions()->find('5');
 

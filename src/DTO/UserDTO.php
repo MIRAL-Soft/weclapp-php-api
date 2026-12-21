@@ -29,12 +29,15 @@ final class UserDTO extends AbstractDTO
      * @param string|null              $email             E-mail address.
      * @param string|null              $phoneNumber       Landline number.
      * @param string|null              $mobilePhoneNumber Mobile number.
-     * @param string|null              $faxNumber         Fax number. Not populated on any record in the reference tenant.
-     * @param string|null              $title             Form of address. Not populated on any record in the reference tenant.
+     * @param string|null              $faxNumber         Fax number. Not populated on any record in the reference
+                                                          tenant.
+     * @param string|null              $title             Form of address. Not populated on any record in the reference
+                                                          tenant.
      * @param string|null              $status            "ACTIVE", "DEPARTURE" or "NOT_ACTIVE".
      * @param bool                     $superUser         Whether the account has unrestricted rights.
      * @param bool                     $canEditDashboard  Whether the account may edit dashboards.
-     * @param string|null              $imageId           ID of the profile image. Not populated on any record in the reference tenant.
+     * @param string|null              $imageId           ID of the profile image. Not populated on any record in the
+                                                          reference tenant.
      * @param list<array>              $licenses          Licences assigned to the account, as raw arrays.
      * @param list<array>              $userRoles         Roles assigned to the account, as raw arrays.
      * @param list<CustomAttributeDTO> $customAttributes  Custom attribute values.

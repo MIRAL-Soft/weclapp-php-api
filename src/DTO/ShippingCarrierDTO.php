@@ -22,30 +22,41 @@ final class ShippingCarrierDTO extends AbstractDTO
      * @param string      $id                                Internal weclapp ID (readOnly).
      * @param string      $version                           Optimistic locking version string (readOnly).
      * @param int         $createdDate                       Creation timestamp in epoch milliseconds (readOnly).
-     * @param int         $lastModifiedDate                  Last modification timestamp in epoch milliseconds (readOnly).
+     * @param int         $lastModifiedDate                  Last modification timestamp in epoch milliseconds
+                                                             (readOnly).
      * @param string      $name                              The carrier as it is shown in the user interface.
      * @param bool        $active                            Whether the carrier can still be chosen.
      * @param int         $positionNumber                    Sort position within the list, ascending.
      * @param string|null $trackingUrl                       URL template for tracking a consignment.
      * @param string|null $shippingServiceProviderType       "STANDARD", "DHL", "SENDCLOUD" or "SHIPCLOUD".
-     * @param string|null $ecommerceShippingCarrier          Carrier as named by the e-commerce integration, e.g. "DHL". 19 values in the schema.
-     * @param string|null $internalShippingCarrier           Carrier and service as weclapp names it internally. 80 values in the schema.
-     * @param string|null $shippingCarrierAddition           Addition to the carrier name. Not populated in the reference tenant.
+     * @param string|null $ecommerceShippingCarrier          Carrier as named by the e-commerce integration, e.g. "DHL".
+                                                             19 values in the schema.
+     * @param string|null $internalShippingCarrier           Carrier and service as weclapp names it internally. 80
+                                                             values in the schema.
+     * @param string|null $shippingCarrierAddition           Addition to the carrier name. Not populated in the
+                                                             reference tenant.
      * @param int|null    $shippingLabelsCount               Number of labels printed per consignment.
      * @param int|null    $length                            Default parcel length.
      * @param int|null    $width                             Default parcel width.
      * @param int|null    $height                            Default parcel height.
-     * @param string|null $packagingWeight                   Packaging weight as a decimal string. Not populated in the reference tenant.
+     * @param string|null $packagingWeight                   Packaging weight as a decimal string. Not populated in the
+                                                             reference tenant.
      * @param bool        $saturdayDelivery                  Whether Saturday delivery is booked.
      * @param bool        $dhlGoGreenPlusService             DHL GoGreen Plus service.
      * @param bool        $dhlPostalDeliveredDutyPaidService DHL Postal Delivered Duty Paid service.
      * @param bool        $dhlPremiumInternationalService    DHL Premium International service.
-     * @param string|null $cashOnDeliveryBankAccountId       Bank account for cash on delivery. Not populated in the reference tenant.
-     * @param string|null $cashOnDeliveryCurrencyId          Currency for cash on delivery. Not populated in the reference tenant.
-     * @param string|null $declaredValueAmount               Declared value as a decimal string. Not populated in the reference tenant.
-     * @param string|null $declaredValueCurrencyId           Currency of the declared value. Not populated in the reference tenant.
-     * @param string|null $sendcloudContractId               Sendcloud contract ID. Not populated in the reference tenant.
-     * @param string|null $sendcloudContractName             Sendcloud contract name. Not populated in the reference tenant.
+     * @param string|null $cashOnDeliveryBankAccountId       Bank account for cash on delivery. Not populated in the
+                                                             reference tenant.
+     * @param string|null $cashOnDeliveryCurrencyId          Currency for cash on delivery. Not populated in the
+                                                             reference tenant.
+     * @param string|null $declaredValueAmount               Declared value as a decimal string. Not populated in the
+                                                             reference tenant.
+     * @param string|null $declaredValueCurrencyId           Currency of the declared value. Not populated in the
+                                                             reference tenant.
+     * @param string|null $sendcloudContractId               Sendcloud contract ID. Not populated in the reference
+                                                             tenant.
+     * @param string|null $sendcloudContractName             Sendcloud contract name. Not populated in the reference
+                                                             tenant.
      */
     public function __construct(
         public readonly string $id,
