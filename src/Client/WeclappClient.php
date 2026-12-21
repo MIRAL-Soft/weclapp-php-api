@@ -8,6 +8,7 @@ use GuzzleHttp\Client as GuzzleClient;
 use miralsoft\weclapp\api\Config\WeclappConfig;
 use miralsoft\weclapp\api\Resource\AccountingTransactionResource;
 use miralsoft\weclapp\api\Resource\ArticleCategoryResource;
+use miralsoft\weclapp\api\Resource\ArticleRatingResource;
 use miralsoft\weclapp\api\Resource\ArticleResource;
 use miralsoft\weclapp\api\Resource\BankAccountResource;
 use miralsoft\weclapp\api\Resource\BankTransactionResource;
@@ -17,9 +18,12 @@ use miralsoft\weclapp\api\Resource\CashAccountTransactionResource;
 use miralsoft\weclapp\api\Resource\CommercialLanguageResource;
 use miralsoft\weclapp\api\Resource\CompanySizeResource;
 use miralsoft\weclapp\api\Resource\ContactResource;
+use miralsoft\weclapp\api\Resource\CrmCallCategoryResource;
+use miralsoft\weclapp\api\Resource\CrmEventCategoryResource;
 use miralsoft\weclapp\api\Resource\CurrencyResource;
 use miralsoft\weclapp\api\Resource\CustomAttributeDefinitionResource;
 use miralsoft\weclapp\api\Resource\CustomerCategoryResource;
+use miralsoft\weclapp\api\Resource\CustomerLeadLossReasonResource;
 use miralsoft\weclapp\api\Resource\CustomerResource;
 use miralsoft\weclapp\api\Resource\DocumentResource;
 use miralsoft\weclapp\api\Resource\FinancialYearResource;
@@ -29,6 +33,7 @@ use miralsoft\weclapp\api\Resource\LedgerAccountResource;
 use miralsoft\weclapp\api\Resource\LegalFormResource;
 use miralsoft\weclapp\api\Resource\NumberRangeResource;
 use miralsoft\weclapp\api\Resource\NumberRangeValueResource;
+use miralsoft\weclapp\api\Resource\PartyRatingResource;
 use miralsoft\weclapp\api\Resource\PartyResource;
 use miralsoft\weclapp\api\Resource\PaymentMethodResource;
 use miralsoft\weclapp\api\Resource\PurchaseOrderResource;
@@ -39,6 +44,7 @@ use miralsoft\weclapp\api\Resource\RegionResource;
 use miralsoft\weclapp\api\Resource\SalesInvoiceResource;
 use miralsoft\weclapp\api\Resource\SalesOpenItemResource;
 use miralsoft\weclapp\api\Resource\SalesOrderResource;
+use miralsoft\weclapp\api\Resource\SalesStageResource;
 use miralsoft\weclapp\api\Resource\SectorResource;
 use miralsoft\weclapp\api\Resource\ShipmentResource;
 use miralsoft\weclapp\api\Resource\ShippingCarrierResource;
@@ -740,5 +746,65 @@ final class WeclappClient
     public function cashAccountTransactions(): CashAccountTransactionResource
     {
         return new CashAccountTransactionResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `articleRating`: the grades an article can be given.
+     *
+     * Endpoint: /api/v2/articleRating
+     */
+    public function articleRatings(): ArticleRatingResource
+    {
+        return new ArticleRatingResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `partyRating`: the grades a customer or supplier can be given.
+     *
+     * Endpoint: /api/v2/partyRating
+     */
+    public function partyRatings(): PartyRatingResource
+    {
+        return new PartyRatingResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `salesStage`: the stages of the sales pipeline.
+     *
+     * Endpoint: /api/v2/salesStage
+     */
+    public function salesStages(): SalesStageResource
+    {
+        return new SalesStageResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `crmCallCategory`: how a logged phone call is classified.
+     *
+     * Endpoint: /api/v2/crmCallCategory
+     */
+    public function crmCallCategories(): CrmCallCategoryResource
+    {
+        return new CrmCallCategoryResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `crmEventCategory`: how a CRM appointment is classified.
+     *
+     * Endpoint: /api/v2/crmEventCategory
+     */
+    public function crmEventCategories(): CrmEventCategoryResource
+    {
+        return new CrmEventCategoryResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `customerLeadLossReason`: why a lead was given up.
+     *
+     * Endpoint: /api/v2/customerLeadLossReason
+     */
+    public function customerLeadLossReasons(): CustomerLeadLossReasonResource
+    {
+        return new CustomerLeadLossReasonResource($this->http, $this->rateLimiter, $this->cache);
     }
 }
