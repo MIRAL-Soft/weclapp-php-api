@@ -21,10 +21,10 @@ final class SalesOpenItemDTO extends AbstractDTO
      * @param string                      $version             Optimistic locking version string (readOnly).
      * @param int                         $createdDate         Creation timestamp in epoch milliseconds (readOnly).
      * @param int                         $lastModifiedDate    Last modification timestamp in epoch milliseconds
-                                                              (readOnly).
+     *                                                         (readOnly).
      * @param string                      $openItemNumber      The open item number, e.g. "1000".
      * @param string|null                 $openItemType        What kind of item this is, e.g. "DEBTOR" or
-                                                              "CREDIT_NOTE_DEBITOR". The schema lists 18 of them.
+     *                                                         "CREDIT_NOTE_DEBITOR". The schema lists 18 of them.
      * @param string|null                 $amount              The full amount of the item, as a decimal string.
      * @param string|null                 $amountOpen          What is still outstanding, as a decimal string.
      * @param string|null                 $amountPaid          What has been paid so far, as a decimal string.
@@ -33,7 +33,7 @@ final class SalesOpenItemDTO extends AbstractDTO
      * @param int|null                    $clearanceDate       When it was settled, in epoch milliseconds.
      * @param string|null                 $salesInvoiceId      ID of the invoice the item belongs to (readOnly).
      * @param list<PaymentApplicationDTO> $paymentApplications The individual payments applied to this item. Empty while
-                                                              nothing has been paid.
+     *                                                         nothing has been paid.
      */
     public function __construct(
         public readonly string $id,

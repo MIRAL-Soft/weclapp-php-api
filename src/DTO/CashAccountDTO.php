@@ -29,7 +29,7 @@ final class CashAccountDTO extends AbstractDTO
      * @param string|null $treasurerId       ID of the user who holds the register.
      * @param string|null $dcoCashLedger     Cash ledger identifier for the DCO accounting export.
      * @param list<array> $cashAccountSheets References to the register's sheets, as [{id}]. Load them through
-                                            CashAccountSheetResource.
+     *                                       CashAccountSheetResource.
      */
     public function __construct(
         public readonly string $id,

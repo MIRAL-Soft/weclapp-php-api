@@ -19,36 +19,36 @@ final class AccountingTransactionDTO extends AbstractDTO
     /**
      * @param string                               $id                       Internal weclapp ID (readOnly).
      * @param string                               $version                  Optimistic locking version string
-                                                                            (readOnly).
+     *                                                                       (readOnly).
      * @param int                                  $createdDate              Creation timestamp in epoch milliseconds
-                                                                            (readOnly).
+     *                                                                       (readOnly).
      * @param int                                  $lastModifiedDate         Last modification timestamp in epoch
-                                                                            milliseconds (readOnly).
+     *                                                                       milliseconds (readOnly).
      * @param string|null                          $transactionNumber        The transaction number weclapp assigned.
      * @param int|null                             $transactionDate          Posting date in epoch milliseconds.
      * @param string|null                          $type                     The booking type, e.g. "INCOMING_INVOICE"
-                                                                            or "CARRY_FORWARD". The schema lists 11 of
-                                                                            them.
+     *                                                                       or "CARRY_FORWARD". The schema lists 11 of
+     *                                                                       them.
      * @param string|null                          $status                   "DRAFT", "ESTABLISHED" or
-                                                                            "PREBATCHBOOKING".
+     *                                                                       "PREBATCHBOOKING".
      * @param bool                                 $draft                    Whether the transaction is still a draft.
      * @param bool                                 $reverseTransaction       Whether this transaction reverses another
-                                                                            one.
+     *                                                                       one.
      * @param string|null                          $currencyId               ID of the currency the amounts are in.
      * @param string|null                          $conversionRate           Rate used to convert into the tenant
-                                                                            currency, as a decimal string.
+     *                                                                       currency, as a decimal string.
      * @param int|null                             $conversionRateDate       Date the conversion rate was taken from, in
-                                                                            epoch milliseconds.
+     *                                                                       epoch milliseconds.
      * @param string|null                          $internalRecordNumber     Record number of the weclapp document
-                                                                            behind the transaction.
+     *                                                                       behind the transaction.
      * @param string|null                          $externalRecordNumber     Record number from the system the
-                                                                            transaction was imported from.
+     *                                                                       transaction was imported from.
      * @param int|null                             $accountingImportDate     When the transaction was handed to
-                                                                            accounting, in epoch milliseconds.
+     *                                                                       accounting, in epoch milliseconds.
      * @param int|null                             $transactionEstablishDate When the transaction was established, in
-                                                                            epoch milliseconds.
+     *                                                                       epoch milliseconds.
      * @param list<AccountingTransactionDetailDTO> $transactionDetails       The posting lines. Debit and credit lines
-                                                                            together, so they sum to zero.
+     *                                                                       together, so they sum to zero.
      */
     public function __construct(
         public readonly string $id,

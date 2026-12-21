@@ -25,12 +25,12 @@ final class PaymentApplicationDTO extends AbstractDTO
      * @param string|null $amountCostsOfMonetaryTraffic Bank charges deducted from the payment, as a decimal string.
      * @param string|null $amountDiscountApplied        Discount granted with the payment, as a decimal string.
      * @param string|null $bankTransactionId            ID of the bank transaction the payment came from, where it came
-                                                       from one.
+     *                                                  from one.
      * @param string|null $cashTransactionId            ID of the cash transaction the payment came from, where it came
-                                                       from one.
+     *                                                  from one.
      * @param string|null $createdById                  ID of the user the record was created under.
      * @param string|null $openItemClearingId           ID of the clearing record that ties the payment and the open
-                                                       item together.
+     *                                                  item together.
      */
     public function __construct(
         public readonly string $id,

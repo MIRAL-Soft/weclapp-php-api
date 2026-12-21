@@ -21,20 +21,20 @@ final class CashAccountSheetDTO extends AbstractDTO
      * @param string                            $version            Optimistic locking version string (readOnly).
      * @param int                               $createdDate        Creation timestamp in epoch milliseconds (readOnly).
      * @param int                               $lastModifiedDate   Last modification timestamp in epoch milliseconds
-                                                                   (readOnly).
+     *                                                              (readOnly).
      * @param string                            $cashAccountId      ID of the register the sheet belongs to.
      * @param int                               $sheetNumber        Position of the sheet within the register, counting
-                                                                   from 1.
+     *                                                              from 1.
      * @param bool                              $closed             Whether the sheet has been closed.
      * @param string|null                       $openingBalance     Balance the sheet started from, as a decimal string
-                                                                   (readOnly).
+     *                                                              (readOnly).
      * @param string|null                       $closingBalance     Balance the sheet ended on, as a decimal string
-                                                                   (readOnly).
+     *                                                              (readOnly).
      * @param string|null                       $closingExplanation Note entered when the sheet was closed.
      * @param int|null                          $openingDate        When the sheet was opened, in epoch milliseconds
-                                                                   (readOnly).
+     *                                                              (readOnly).
      * @param list<CashAccountCashCountItemDTO> $cashCountItems     The cash count: how many pieces of each denomination
-                                                                   the sheet records.
+     *                                                              the sheet records.
      */
     public function __construct(
         public readonly string $id,

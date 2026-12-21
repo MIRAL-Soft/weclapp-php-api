@@ -24,7 +24,7 @@ final class LedgerAccountDTO extends AbstractDTO
      * @param string|null $description      The account name, e.g. "Versicherungsentschaedigungen".
      * @param string|null $type             "IMPERSONAL_ACCOUNT", "PERSONAL_ACCOUNT" or "CARRY_FORWARD_ACCOUNT".
      * @param string|null $balanceSheetItem Which balance sheet item the account rolls up into, e.g. "REVENUE_ACCOUNTS".
-                                           The schema lists 32 of them.
+     *                                      The schema lists 32 of them.
      * @param bool        $automatic        Whether weclapp maintains the account itself rather than the tenant.
      * @param string|null $parentAccountId  ID of the account this one hangs under, if any.
      */

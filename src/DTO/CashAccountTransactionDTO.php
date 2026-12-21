@@ -30,7 +30,7 @@ final class CashAccountTransactionDTO extends AbstractDTO
      * @param int|null    $effectiveDate        Value date in epoch milliseconds.
      * @param string|null $externalRecordNumber Record number from the system the movement was imported from.
      * @param string|null $origin               Where the movement came from, e.g. "MANUALLY" or "POS". The schema lists
-                                               17 sources.
+     *                                          17 sources.
      * @param string|null $paymentMethodId      ID of the payment method.
      * @param string|null $paymentType          "RECEIPT" or "DISBURSEMENT".
      * @param string|null $taxId                ID of the tax rate applied to the movement.

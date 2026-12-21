@@ -21,35 +21,35 @@ final class BankTransactionDTO extends AbstractDTO
      * @param string      $version                            Optimistic locking version string (readOnly).
      * @param int         $createdDate                        Creation timestamp in epoch milliseconds (readOnly).
      * @param int         $lastModifiedDate                   Last modification timestamp in epoch milliseconds
-                                                             (readOnly).
+     *                                                        (readOnly).
      * @param string|null $amount                             The amount as a decimal string. Negative for a
-                                                             disbursement.
+     *                                                        disbursement.
      * @param string|null $amountCostsOfMonetaryTraffic       Bank charges carried on the transaction, as a decimal
-                                                             string.
+     *                                                        string.
      * @param string|null $bankAccountId                      ID of the bank account the movement belongs to (readOnly).
      * @param bool        $cleared                            Whether the transaction has been matched against an open
-                                                             item.
+     *                                                        item.
      * @param string|null $currencyId                         ID of the currency the amount is in.
      * @param string|null $description                        The purpose text as the bank delivered it.
      * @param int|null    $effectiveDate                      Value date in epoch milliseconds.
      * @param string|null $paymentType                        "RECEIPT" or "DISBURSEMENT".
      * @param string|null $paymentMethodId                    ID of the payment method.
      * @param string|null $partyId                            ID of the party weclapp matched the movement to
-                                                             (readOnly).
+     *                                                        (readOnly).
      * @param string|null $createdById                        ID of the user the record was created under.
      * @param string|null $origin                             Where the movement came from, e.g. "QWIST", "CAMT053" or
-                                                             "MANUALLY". The schema lists 17 sources.
+     *                                                        "MANUALLY". The schema lists 17 sources.
      * @param string|null $externalRecordNumber               Record number from the system the movement was imported
-                                                             from.
+     *                                                        from.
      * @param string|null $ecommerceId                        Identifier the e-commerce platform gave the payment.
      * @param string|null $additionalEcommerceId              Second e-commerce identifier, where the platform supplies
-                                                             one.
+     *                                                        one.
      * @param string|null $externalConnectionId               ID of the external connection the movement was imported
-                                                             through.
+     *                                                        through.
      * @param string|null $accountForCostsOfMonetaryTrafficId ID of the ledger account bank charges are posted to.
      * @param string|null $accountForDunningFeeId             ID of the ledger account dunning fees are posted to.
      * @param string|null $paymentToleranceAccountId          ID of the ledger account a payment difference within
-                                                             tolerance is posted to.
+     *                                                        tolerance is posted to.
      */
     public function __construct(
         public readonly string $id,
