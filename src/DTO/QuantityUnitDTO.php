@@ -10,7 +10,7 @@ use DateTimeImmutable;
  * Represents a Quantity Unit (Mengeneinheit) from the weclapp API.
  *
  * Maps to the /api/v2/unit endpoint (weclapp calls them "unit" in the API,
- * "Quantity Unit" in documentation). All 7 fields of the weclapp OpenAPI
+ * "Quantity Unit" in documentation). All 9 fields of the weclapp OpenAPI
  * unit schema are covered.
  *
  * Units are either plain quantity units (Stück, Pauschal, Lizenz, …) or
@@ -38,6 +38,8 @@ final class QuantityUnitDTO extends AbstractDTO
      *                                   Verified: Stunde = 3600.
      *                                   Multiply by 1000 to obtain milliseconds (see getMilliseconds()).
      *                                   Note: Jahr/Monat do NOT carry this field despite being time-related.
+     * @param ?string  $datanormUnitCode The unit as DATANORM writes it, e.g. "KGM" for a kilogram.
+     * @param ?string  $zugferdUnitCode  The unit as ZUGFeRD writes it, usually the same UN/ECE code.
      */
     public function __construct(
         public readonly string $id,
@@ -47,6 +49,8 @@ final class QuantityUnitDTO extends AbstractDTO
         public readonly string $name,
         public readonly ?string $description,
         public readonly ?int $timeUnitAmount,
+        public readonly ?string $datanormUnitCode = null,
+        public readonly ?string $zugferdUnitCode = null,
     ) {
     }
 
@@ -65,6 +69,8 @@ final class QuantityUnitDTO extends AbstractDTO
             name:             self::str($data, 'name'),
             description:      self::strOrNull($data, 'description'),
             timeUnitAmount:   self::intOrNull($data, 'timeUnitAmount'),
+            datanormUnitCode: self::strOrNull($data, 'datanormUnitCode'),
+            zugferdUnitCode:  self::strOrNull($data, 'zugferdUnitCode'),
         );
     }
 

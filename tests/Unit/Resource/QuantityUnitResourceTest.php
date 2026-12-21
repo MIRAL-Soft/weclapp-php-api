@@ -87,6 +87,31 @@ class QuantityUnitResourceTest extends TestCase
         self::assertNull($dto->timeUnitAmount);
     }
 
+    public function test_from_array_hydrates_the_two_interchange_codes(): void
+    {
+        $dto = QuantityUnitDTO::fromArray([
+            'id'               => '700009',
+            'version'          => '0',
+            'createdDate'      => 1576627200000,
+            'lastModifiedDate' => 1576627200000,
+            'name'             => 'Kg',
+            'description'      => 'Kilogramm',
+            'datanormUnitCode' => 'KGM',
+            'zugferdUnitCode'  => 'KGM',
+        ]);
+
+        self::assertSame('KGM', $dto->datanormUnitCode);
+        self::assertSame('KGM', $dto->zugferdUnitCode);
+    }
+
+    public function test_the_interchange_codes_are_null_when_the_unit_carries_none(): void
+    {
+        $dto = QuantityUnitDTO::fromArray($this->unitPayload('9458', 'Jahr'));
+
+        self::assertNull($dto->datanormUnitCode);
+        self::assertNull($dto->zugferdUnitCode);
+    }
+
     public function test_from_array_handles_absent_description(): void
     {
         $dto = QuantityUnitDTO::fromArray(
