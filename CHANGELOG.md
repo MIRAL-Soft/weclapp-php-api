@@ -36,6 +36,26 @@ release. The `active` filter was checked to be honoured rather than ignored: `ac
 returns nothing where `active-eq=true` returns the whole table, which is how an ignored filter
 would have given itself away.
 
+### Added: the eight reference entities that carry fields of their own
+
+`tax`, `currency`, `paymentMethod`, `termOfPayment`, `region`, `shippingCarrier`,
+`commercialLanguage` and `user`. Referenced by the existing DTOs for the same reason as the seven
+above, `tax` by ten of them alone, but each has real content, so each gets its own DTO instead of
+the shared lookup shape.
+
+`UserDTO::getFullName()` joins first and last name and falls back to the login name, which is the
+normal case rather than an edge case: service accounts in a tenant typically have no name.
+
+Enum-valued fields are exposed as the raw string, the way `status` already is elsewhere, with the
+permitted values listed on the `@param`. Where the schema offers hundreds of them, as `taxKey`
+does with 845, the description says so instead of listing them.
+
+Every field was taken from the schema where there is one and from live records where there is
+not, and all eight were read against a real tenant before release. A field the specification
+describes but that no record populated is mapped all the same and says so in its description,
+rather than being quietly dropped: `paymentMethod.type` and `commercialLanguage.countryCode` are
+two of them, and both are exercised as null in the tests.
+
 ---
 
 ## [2.1.0] - 2026-12-18

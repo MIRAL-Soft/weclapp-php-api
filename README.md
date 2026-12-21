@@ -130,6 +130,14 @@ $config = WeclappConfig::fromArray([
 | `$client->legalForms()` | `/legalForm` | Lookup: legal forms such as GmbH |
 | `$client->sectors()` | `/sector` | Lookup: industry sectors |
 | `$client->titles()` | `/title` | Lookup: forms of address such as Dr. |
+| `$client->taxes()` | `/tax` | Tax rates with the ledger accounts they post to |
+| `$client->currencies()` | `/currency` | Currencies, with symbol |
+| `$client->paymentMethods()` | `/paymentMethod` | Ways a document can be paid |
+| `$client->termsOfPayment()` | `/termOfPayment` | Payment terms and their due-date rules |
+| `$client->regions()` | `/region` | Sales regions |
+| `$client->shippingCarriers()` | `/shippingCarrier` | Carriers, parcel defaults, tracking |
+| `$client->commercialLanguages()` | `/commercialLanguage` | Languages documents can be issued in |
+| `$client->users()` | `/user` | User accounts, what `responsibleUserId` points at |
 
 ---
 
@@ -1118,6 +1126,28 @@ filters, and it asks the API to do it rather than filtering afterwards.
 > **Where the fields come from.** The specification describes none of these seven entities, so
 > their field set was read off live records rather than off the document. Everything here was
 > confirmed against a real tenant.
+
+### Reference data with fields of its own
+
+Eight further entities are referenced the same way but carry real content, so each has its own
+DTO rather than the shared lookup shape:
+
+```php
+$tax = $client->taxes()->find($item->taxId);
+echo "{$tax->name}: {$tax->taxValue}% ({$tax->taxType})";   // "19% USt: 19 (VALUE_ADDED_TAX)"
+
+$term = $client->termsOfPayment()->find($invoice->termOfPaymentId);
+echo $term->dueDateOption;      // IMMEDIATE | PERIOD | FIX | END_OF_MONTH
+
+$owner = $client->users()->find($order->responsibleUserId);
+echo $owner->getFullName();     // falls back to the login name when no name is set
+```
+
+`taxes()`, `currencies()`, `paymentMethods()`, `termsOfPayment()`, `regions()`,
+`shippingCarriers()`, `commercialLanguages()` and `users()`. Enum-valued fields are exposed as
+the raw string, the way `status` already is elsewhere, with the permitted values listed on the
+DTO. A field the specification describes but that no record in the reference tenant populated
+is mapped all the same and says so in its description.
 
 ---
 

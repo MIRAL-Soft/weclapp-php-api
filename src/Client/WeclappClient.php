@@ -22,6 +22,14 @@ use miralsoft\weclapp\api\Resource\RecurringInvoiceResource;
 use miralsoft\weclapp\api\Resource\SalesInvoiceResource;
 use miralsoft\weclapp\api\Resource\SalesOrderResource;
 use miralsoft\weclapp\api\Resource\ShipmentResource;
+use miralsoft\weclapp\api\Resource\TaxResource;
+use miralsoft\weclapp\api\Resource\CurrencyResource;
+use miralsoft\weclapp\api\Resource\CommercialLanguageResource;
+use miralsoft\weclapp\api\Resource\PaymentMethodResource;
+use miralsoft\weclapp\api\Resource\RegionResource;
+use miralsoft\weclapp\api\Resource\TermOfPaymentResource;
+use miralsoft\weclapp\api\Resource\ShippingCarrierResource;
+use miralsoft\weclapp\api\Resource\UserResource;
 use miralsoft\weclapp\api\Resource\CompanySizeResource;
 use miralsoft\weclapp\api\Resource\CustomerCategoryResource;
 use miralsoft\weclapp\api\Resource\LeadRatingResource;
@@ -553,5 +561,85 @@ final class WeclappClient
     public function titles(): TitleResource
     {
         return new TitleResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `tax`: tax rates with the ledger accounts they post to.
+     *
+     * Endpoint: /api/v2/tax
+     */
+    public function taxes(): TaxResource
+    {
+        return new TaxResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `currency`: currencies the tenant invoices and purchases in.
+     *
+     * Endpoint: /api/v2/currency
+     */
+    public function currencies(): CurrencyResource
+    {
+        return new CurrencyResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `commercialLanguage`: languages documents can be issued in.
+     *
+     * Endpoint: /api/v2/commercialLanguage
+     */
+    public function commercialLanguages(): CommercialLanguageResource
+    {
+        return new CommercialLanguageResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `paymentMethod`: ways a document can be paid.
+     *
+     * Endpoint: /api/v2/paymentMethod
+     */
+    public function paymentMethods(): PaymentMethodResource
+    {
+        return new PaymentMethodResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `region`: sales regions a party can be assigned to.
+     *
+     * Endpoint: /api/v2/region
+     */
+    public function regions(): RegionResource
+    {
+        return new RegionResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `termOfPayment`: payment terms: when a document falls due.
+     *
+     * Endpoint: /api/v2/termOfPayment
+     */
+    public function termsOfPayment(): TermOfPaymentResource
+    {
+        return new TermOfPaymentResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `shippingCarrier`: carriers with their parcel defaults.
+     *
+     * Endpoint: /api/v2/shippingCarrier
+     */
+    public function shippingCarriers(): ShippingCarrierResource
+    {
+        return new ShippingCarrierResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `user`: user accounts, what every responsibleUserId points at.
+     *
+     * Endpoint: /api/v2/user
+     */
+    public function users(): UserResource
+    {
+        return new UserResource($this->http, $this->rateLimiter, $this->cache);
     }
 }
