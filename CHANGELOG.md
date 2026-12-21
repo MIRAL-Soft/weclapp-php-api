@@ -5,6 +5,39 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+Work towards covering the rest of the API. The specification describes 108 entities and 2.1.0
+covered 12 of them; this is the first batch of the remainder.
+
+### Added: the seven lookup tables the DTOs already pointed at
+
+`companySize`, `customerCategory`, `leadRating`, `leadSource`, `legalForm`, `sector` and `title`.
+These were chosen first because the existing DTOs already carry them as bare IDs,
+`$customer->legalFormId` and the like, with no way to turn one into a name. Each is referenced by
+four or more of the DTOs the library already had.
+
+weclapp stores all seven identically: `id`, `version`, `active`, `createdDate`,
+`lastModifiedDate`, `name`, `positionNumber`, and nothing else. They therefore share
+`AbstractLookupDTO` and `AbstractLookupResource` rather than repeating one shape seven times. The
+base constructor is final, which is what makes the shared `fromArray()` safe; a table that ever
+grows a field of its own leaves the base rather than diverging quietly inside it.
+
+Two methods beyond the usual CRUD:
+
+- `asMap()` returns id to name for the whole table, retired entries included, because a record
+  written years ago may still reference one.
+- `findActive()` returns only entries that may still be chosen, in weclapp's own order, and asks
+  the API to filter rather than filtering afterwards.
+
+**The specification describes none of these seven entities.** Their field set was read off live
+records in a real tenant, and every one of the seven was exercised against that tenant before
+release. The `active` filter was checked to be honoured rather than ignored: `active-eq=false`
+returns nothing where `active-eq=true` returns the whole table, which is how an ignored filter
+would have given itself away.
+
+---
+
 ## [2.1.0] - 2026-12-18
 
 The public surface only grows: every new constructor parameter was appended and has a default, so

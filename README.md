@@ -123,6 +123,13 @@ $config = WeclappConfig::fromArray([
 | `$client->numberRanges()` | `/numberRange` | Number range config, read-only |
 | `$client->numberRangeValues()` | `/numberRangeValue` | Number range counters and prefixes, read-only |
 | `$client->webhooks()` | `/webhook` | Event-driven webhook subscriptions |
+| `$client->companySizes()` | `/companySize` | Lookup: organisation size brackets |
+| `$client->customerCategories()` | `/customerCategory` | Lookup: customer categories |
+| `$client->leadRatings()` | `/leadRating` | Lookup: how promising a lead is |
+| `$client->leadSources()` | `/leadSource` | Lookup: where a lead came from |
+| `$client->legalForms()` | `/legalForm` | Lookup: legal forms such as GmbH |
+| `$client->sectors()` | `/sector` | Lookup: industry sectors |
+| `$client->titles()` | `/title` | Lookup: forms of address such as Dr. |
 
 ---
 
@@ -1076,6 +1083,41 @@ $all = $webhooks->all();
 > There is **no** `salesOrderItem`, item changes fire as `salesOrder` update events
 > containing the full order state with all items.
 > See the `WebhookEntityName` enum for all 117+ verified values with `@beta` annotations.
+
+---
+
+## Lookup Tables
+
+Several fields on the big DTOs are a bare ID into one of weclapp's configurable lists:
+`$customer->legalFormId`, `$customer->sectorId`, `$contact->titleId`, `$customer->leadSourceId`
+and so on. Since 2.2.0 the library can resolve them.
+
+All seven behave the same way, because weclapp stores them the same way: an `id`, a `name`, an
+`active` flag and a `positionNumber` that decides the order the list is offered in. They share
+`AbstractLookupDTO` and `AbstractLookupResource`.
+
+```php
+// Resolving the raw ids on a record you already hold.
+$forms = $client->legalForms()->asMap();      // ["1" => "GmbH", "2" => "AG", …]
+echo $forms[$customer->legalFormId] ?? '';
+
+// Offering the user a choice: only entries that may still be picked, in weclapp's own order.
+foreach ($client->leadSources()->findActive() as $source) {
+    echo "{$source->positionNumber}. {$source->name}\n";
+}
+
+// The ordinary resource methods are all there as well.
+$sector = $client->sectors()->find($customer->sectorId);
+```
+
+`asMap()` deliberately reads the whole table, retired entries included. An entry that is no
+longer offered is deactivated rather than deleted, so a record written years ago may still point
+at one, and a map that left it out would resolve it to nothing. `findActive()` is the one that
+filters, and it asks the API to do it rather than filtering afterwards.
+
+> **Where the fields come from.** The specification describes none of these seven entities, so
+> their field set was read off live records rather than off the document. Everything here was
+> confirmed against a real tenant.
 
 ---
 

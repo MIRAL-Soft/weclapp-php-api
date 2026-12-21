@@ -22,6 +22,13 @@ use miralsoft\weclapp\api\Resource\RecurringInvoiceResource;
 use miralsoft\weclapp\api\Resource\SalesInvoiceResource;
 use miralsoft\weclapp\api\Resource\SalesOrderResource;
 use miralsoft\weclapp\api\Resource\ShipmentResource;
+use miralsoft\weclapp\api\Resource\CompanySizeResource;
+use miralsoft\weclapp\api\Resource\CustomerCategoryResource;
+use miralsoft\weclapp\api\Resource\LeadRatingResource;
+use miralsoft\weclapp\api\Resource\LeadSourceResource;
+use miralsoft\weclapp\api\Resource\LegalFormResource;
+use miralsoft\weclapp\api\Resource\SectorResource;
+use miralsoft\weclapp\api\Resource\TitleResource;
 use miralsoft\weclapp\api\Resource\SupplierResource;
 use miralsoft\weclapp\api\Resource\TicketResource;
 use miralsoft\weclapp\api\Resource\WebhookResource;
@@ -455,5 +462,96 @@ final class WeclappClient
     public function webUrl(string $entityName, string $id): string
     {
         return WebUrlBuilder::build($this->http->getWebBaseUrl(), $entityName, $id);
+    }
+
+    /**
+     * Returns the resource for the `companySize` lookup table: size brackets an organisation can be classified into.
+     *
+     * Endpoint: /api/v2/companySize
+     *
+     * @example
+     * $map = $client->companySizes()->asMap();   // id => name, for resolving a raw id
+     */
+    public function companySizes(): CompanySizeResource
+    {
+        return new CompanySizeResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for the `customerCategory` lookup table: categories a customer can be assigned to.
+     *
+     * Endpoint: /api/v2/customerCategory
+     *
+     * @example
+     * $map = $client->customerCategories()->asMap();   // id => name, for resolving a raw id
+     */
+    public function customerCategories(): CustomerCategoryResource
+    {
+        return new CustomerCategoryResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for the `leadRating` lookup table: ratings expressing how promising a lead is.
+     *
+     * Endpoint: /api/v2/leadRating
+     *
+     * @example
+     * $map = $client->leadRatings()->asMap();   // id => name, for resolving a raw id
+     */
+    public function leadRatings(): LeadRatingResource
+    {
+        return new LeadRatingResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for the `leadSource` lookup table: where a lead came from.
+     *
+     * Endpoint: /api/v2/leadSource
+     *
+     * @example
+     * $map = $client->leadSources()->asMap();   // id => name, for resolving a raw id
+     */
+    public function leadSources(): LeadSourceResource
+    {
+        return new LeadSourceResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for the `legalForm` lookup table: legal forms of an organisation, such as "GmbH".
+     *
+     * Endpoint: /api/v2/legalForm
+     *
+     * @example
+     * $map = $client->legalForms()->asMap();   // id => name, for resolving a raw id
+     */
+    public function legalForms(): LegalFormResource
+    {
+        return new LegalFormResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for the `sector` lookup table: industry sectors a party belongs to.
+     *
+     * Endpoint: /api/v2/sector
+     *
+     * @example
+     * $map = $client->sectors()->asMap();   // id => name, for resolving a raw id
+     */
+    public function sectors(): SectorResource
+    {
+        return new SectorResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for the `title` lookup table: forms of address such as "Dr.".
+     *
+     * Endpoint: /api/v2/title
+     *
+     * @example
+     * $map = $client->titles()->asMap();   // id => name, for resolving a raw id
+     */
+    public function titles(): TitleResource
+    {
+        return new TitleResource($this->http, $this->rateLimiter, $this->cache);
     }
 }
