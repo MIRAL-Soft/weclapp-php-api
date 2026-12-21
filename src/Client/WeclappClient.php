@@ -40,6 +40,15 @@ use miralsoft\weclapp\api\Resource\TitleResource;
 use miralsoft\weclapp\api\Resource\SupplierResource;
 use miralsoft\weclapp\api\Resource\TicketResource;
 use miralsoft\weclapp\api\Resource\WebhookResource;
+use miralsoft\weclapp\api\Resource\BankAccountResource;
+use miralsoft\weclapp\api\Resource\BankTransactionResource;
+use miralsoft\weclapp\api\Resource\LedgerAccountResource;
+use miralsoft\weclapp\api\Resource\FinancialYearResource;
+use miralsoft\weclapp\api\Resource\SalesOpenItemResource;
+use miralsoft\weclapp\api\Resource\AccountingTransactionResource;
+use miralsoft\weclapp\api\Resource\CashAccountResource;
+use miralsoft\weclapp\api\Resource\CashAccountSheetResource;
+use miralsoft\weclapp\api\Resource\CashAccountTransactionResource;
 use miralsoft\weclapp\api\Util\WebUrlBuilder;
 use Psr\Log\LoggerInterface;
 use Psr\SimpleCache\CacheInterface;
@@ -641,5 +650,95 @@ final class WeclappClient
     public function users(): UserResource
     {
         return new UserResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `bankAccount`: the tenant's own bank accounts.
+     *
+     * Endpoint: /api/v2/bankAccount
+     */
+    public function bankAccounts(): BankAccountResource
+    {
+        return new BankAccountResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `bankTransaction`: movements on those accounts, as the bank delivered them.
+     *
+     * Endpoint: /api/v2/bankTransaction
+     */
+    public function bankTransactions(): BankTransactionResource
+    {
+        return new BankTransactionResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `ledgerAccount`: the chart of accounts every posting references.
+     *
+     * Endpoint: /api/v2/ledgerAccount
+     */
+    public function ledgerAccounts(): LedgerAccountResource
+    {
+        return new LedgerAccountResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `financialYear`: financial years with their accounting periods.
+     *
+     * Endpoint: /api/v2/financialYear
+     */
+    public function financialYears(): FinancialYearResource
+    {
+        return new FinancialYearResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `salesOpenItem`: receivables, with what is still outstanding on each.
+     *
+     * Endpoint: /api/v2/salesOpenItem
+     */
+    public function salesOpenItems(): SalesOpenItemResource
+    {
+        return new SalesOpenItemResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `accountingTransaction`: the journal, with the posting lines of every entry.
+     *
+     * Endpoint: /api/v2/accountingTransaction
+     */
+    public function accountingTransactions(): AccountingTransactionResource
+    {
+        return new AccountingTransactionResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `cashAccount`: cash registers.
+     *
+     * Endpoint: /api/v2/cashAccount
+     */
+    public function cashAccounts(): CashAccountResource
+    {
+        return new CashAccountResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `cashAccountSheet`: the sheets a cash register is divided into.
+     *
+     * Endpoint: /api/v2/cashAccountSheet
+     */
+    public function cashAccountSheets(): CashAccountSheetResource
+    {
+        return new CashAccountSheetResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `cashAccountTransaction`: movements booked on a register sheet.
+     *
+     * Endpoint: /api/v2/cashAccountTransaction
+     */
+    public function cashAccountTransactions(): CashAccountTransactionResource
+    {
+        return new CashAccountTransactionResource($this->http, $this->rateLimiter, $this->cache);
     }
 }

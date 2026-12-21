@@ -138,6 +138,15 @@ $config = WeclappConfig::fromArray([
 | `$client->shippingCarriers()` | `/shippingCarrier` | Carriers, parcel defaults, tracking |
 | `$client->commercialLanguages()` | `/commercialLanguage` | Languages documents can be issued in |
 | `$client->users()` | `/user` | User accounts, what `responsibleUserId` points at |
+| `$client->bankAccounts()` | `/bankAccount` | The tenant's own bank accounts |
+| `$client->bankTransactions()` | `/bankTransaction` | Movements on those accounts, as the bank delivered them |
+| `$client->ledgerAccounts()` | `/ledgerAccount` | The chart of accounts every posting references |
+| `$client->financialYears()` | `/financialYear` | Financial years with their accounting periods |
+| `$client->salesOpenItems()` | `/salesOpenItem` | Receivables, with what is still outstanding on each |
+| `$client->accountingTransactions()` | `/accountingTransaction` | The journal, with the posting lines of every entry |
+| `$client->cashAccounts()` | `/cashAccount` | Cash registers |
+| `$client->cashAccountSheets()` | `/cashAccountSheet` | The sheets a cash register is divided into |
+| `$client->cashAccountTransactions()` | `/cashAccountTransaction` | Movements booked on a register sheet |
 
 ---
 
@@ -1148,6 +1157,61 @@ echo $owner->getFullName();     // falls back to the login name when no name is 
 the raw string, the way `status` already is elsewhere, with the permitted values listed on the
 DTO. A field the specification describes but that no record in the reference tenant populated
 is mapped all the same and says so in its description.
+
+---
+
+## Finance and Accounting
+
+Since 2.2.0 the library reaches the accounting side of weclapp: the chart of accounts, the
+journal, the receivables, the bank accounts and the cash registers.
+
+```php
+// What is still outstanding. The table grows with every invoice ever written, while the
+// unsettled part of it stays small, so filter rather than read it whole.
+foreach ($client->salesOpenItems()->findOpen() as $item) {
+    echo "{$item->openItemNumber}: {$item->amountOpen} of {$item->amount} open\n";
+
+    // Each payment that was applied to the item, with the transaction it came from.
+    foreach ($item->paymentApplications as $payment) {
+        echo "  {$payment->amountApplied} from {$payment->bankTransactionId}\n";
+    }
+}
+
+// The chart of accounts. The account number is its natural key.
+$account = $client->ledgerAccounts()->findByAccountNumber('4970');
+echo "{$account->accountNumber} {$account->description} ({$account->type})";
+
+// One journal entry with its debit and credit lines, which sum to zero.
+$entry = $client->accountingTransactions()->findByTransactionNumber('10001');
+foreach ($entry->transactionDetails as $line) {
+    echo "{$line->debitCredit} {$line->amount} to {$line->accountId}\n";
+}
+
+// Bank movements, newest first.
+$primary = $client->bankAccounts()->findPrimary();
+$movements = $client->bankTransactions()->findByBankAccountId($primary->id);
+
+// A cash register is divided into sheets, and the movements hang off the sheets.
+$register = $client->cashAccounts()->listAll()[0];
+$sheets   = $client->cashAccountSheets()->findByCashAccountId($register->id);
+$booked   = $client->cashAccountTransactions()->findByCashAccountSheetId($sheets[0]->id);
+
+// The financial year weclapp currently posts into, with its periods.
+$year = $client->financialYears()->findCurrent();
+echo "{$year->name}: " . count($year->periods) . " periods";
+```
+
+Four of these entities carry nested objects that the API has no endpoint of its own for, so the
+library hydrates them into DTOs along with their parent: `FinancialYearDTO::$periods`,
+`SalesOpenItemDTO::$paymentApplications`, `AccountingTransactionDTO::$transactionDetails` and
+`CashAccountSheetDTO::$cashCountItems`.
+
+Amounts come back as decimal **strings**, not floats, exactly as weclapp sends them. Keep them
+that way through any arithmetic that has to balance.
+
+> **What could not be confirmed.** `purchaseInvoice`, `purchaseOpenItem`, `paymentRun`,
+> `sepaDirectDebitMandate`, `costCenter` and `costType` hold no records in the reference tenant,
+> so they are not in this release. Everything listed above was read against real data.
 
 ---
 

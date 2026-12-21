@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 Work towards covering the rest of the API. The specification describes 108 entities and 2.1.0
-covered 12 of them; this is the first batch of the remainder.
+covered 12 of them. These are the first batches of the remainder.
 
 ### Added: the seven lookup tables the DTOs already pointed at
 
@@ -55,6 +55,40 @@ not, and all eight were read against a real tenant before release. A field the s
 describes but that no record populated is mapped all the same and says so in its description,
 rather than being quietly dropped: `paymentMethod.type` and `commercialLanguage.countryCode` are
 two of them, and both are exercised as null in the tests.
+
+### Added: the finance and accounting entities
+
+`bankAccount`, `bankTransaction`, `ledgerAccount`, `financialYear`, `salesOpenItem`,
+`accountingTransaction`, `cashAccount`, `cashAccountSheet` and `cashAccountTransaction`. This is
+the part of weclapp the library could not reach at all: the chart of accounts, the journal, the
+receivables and the money itself.
+
+`BankAccountDTO` already existed, because a party carries bank details, and the standalone entity
+turned out to have exactly the same field set. It needed only a resource.
+
+Four of these carry nested objects that the API has no endpoint of its own for, so they are
+hydrated along with their parent rather than left as raw arrays: `FinancialYearDTO::$periods`,
+`SalesOpenItemDTO::$paymentApplications`, `AccountingTransactionDTO::$transactionDetails` and
+`CashAccountSheetDTO::$cashCountItems`. `CashAccountDTO::$cashAccountSheets`, which the API sends
+as bare `[{id}]` references, stays a raw list, as the other id-reference fields in the library do.
+
+Seven lookups beyond the usual CRUD, each sending a filter that was checked against the live
+tenant to be honoured rather than silently dropped:
+
+- `salesOpenItems()->findOpen()` and `findBySalesInvoiceId()`
+- `ledgerAccounts()->findByAccountNumber()`, the natural key of the chart of accounts
+- `accountingTransactions()->findByTransactionNumber()`
+- `bankAccounts()->findPrimary()` and `bankTransactions()->findByBankAccountId()`
+- `financialYears()->findCurrent()`
+- `cashAccountSheets()->findByCashAccountId()` and `findOpen()`,
+  `cashAccountTransactions()->findByCashAccountSheetId()`
+
+Amounts stay decimal strings, exactly as weclapp sends them, rather than being cast to float.
+
+All nine were read against a real tenant. `purchaseInvoice`, `purchaseOpenItem`, `paymentRun`, `paymentRunItem`,
+`sepaDirectDebitMandate`, `costCenter` and `costType` are deliberately **not** in this batch:
+that tenant holds no record of any of them, so their mapping could be written from the schema but
+not confirmed against data.
 
 ---
 
