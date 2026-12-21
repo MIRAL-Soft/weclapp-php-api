@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+namespace miralsoft\weclapp\api\DTO;
+
+use DateTimeImmutable;
+
+/**
+ * One locale's wording for a translation key.
+ *
+ * Read as part of a translation; the API has no endpoint of its own for it.
+ *
+ * @see \miralsoft\weclapp\api\DTO\TranslationDTO
+ */
+final class TranslationValueDTO extends AbstractDTO
+{
+    /**
+     * @param string      $id               Internal weclapp ID (readOnly).
+     * @param string      $version          Optimistic locking version string (readOnly).
+     * @param int         $createdDate      Creation timestamp in epoch milliseconds (readOnly).
+     * @param int         $lastModifiedDate Last modification timestamp in epoch milliseconds (readOnly).
+     * @param string|null $locale           The locale this wording is for, e.g. "de".
+     * @param string      $text             The wording itself.
+     */
+    public function __construct(
+        public readonly string $id,
+        public readonly string $version,
+        public readonly int $createdDate,
+        public readonly int $lastModifiedDate,
+        public readonly ?string $locale,
+        public readonly string $text,
+    ) {
+    }
+
+    /**
+     * Create a TranslationValueDTO from a raw weclapp API response array.
+     *
+     * @param array<string, mixed> $data
+     */
+    public static function fromArray(array $data): static
+    {
+        return new static(
+            id:               self::str($data, 'id'),
+            version:          self::str($data, 'version'),
+            createdDate:      self::int($data, 'createdDate'),
+            lastModifiedDate: self::int($data, 'lastModifiedDate'),
+            locale:           self::strOrNull($data, 'locale'),
+            text:             self::str($data, 'text'),
+        );
+    }
+
+    /**
+     * Returns the creation date as a DateTimeImmutable object.
+     */
+    public function getCreatedAt(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['createdDate' => $this->createdDate], 'createdDate');
+    }
+
+    /**
+     * Returns the last modification date as a DateTimeImmutable object.
+     */
+    public function getLastModifiedAt(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
+    }
+}

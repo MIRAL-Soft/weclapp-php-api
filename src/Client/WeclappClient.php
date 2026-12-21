@@ -8,10 +8,13 @@ use GuzzleHttp\Client as GuzzleClient;
 use miralsoft\weclapp\api\Config\WeclappConfig;
 use miralsoft\weclapp\api\Resource\AccountingTransactionResource;
 use miralsoft\weclapp\api\Resource\ArticleCategoryResource;
+use miralsoft\weclapp\api\Resource\ArticlePriceResource;
 use miralsoft\weclapp\api\Resource\ArticleRatingResource;
 use miralsoft\weclapp\api\Resource\ArticleResource;
+use miralsoft\weclapp\api\Resource\ArticleSupplySourceResource;
 use miralsoft\weclapp\api\Resource\BankAccountResource;
 use miralsoft\weclapp\api\Resource\BankTransactionResource;
+use miralsoft\weclapp\api\Resource\BusinessHolidaysResource;
 use miralsoft\weclapp\api\Resource\CashAccountResource;
 use miralsoft\weclapp\api\Resource\CashAccountSheetResource;
 use miralsoft\weclapp\api\Resource\CashAccountTransactionResource;
@@ -26,11 +29,15 @@ use miralsoft\weclapp\api\Resource\CustomerCategoryResource;
 use miralsoft\weclapp\api\Resource\CustomerLeadLossReasonResource;
 use miralsoft\weclapp\api\Resource\CustomerResource;
 use miralsoft\weclapp\api\Resource\DocumentResource;
+use miralsoft\weclapp\api\Resource\EmployeeResource;
 use miralsoft\weclapp\api\Resource\FinancialYearResource;
+use miralsoft\weclapp\api\Resource\FulfillmentProviderResource;
 use miralsoft\weclapp\api\Resource\LeadRatingResource;
 use miralsoft\weclapp\api\Resource\LeadSourceResource;
 use miralsoft\weclapp\api\Resource\LedgerAccountResource;
 use miralsoft\weclapp\api\Resource\LegalFormResource;
+use miralsoft\weclapp\api\Resource\MailTemplateResource;
+use miralsoft\weclapp\api\Resource\NotificationResource;
 use miralsoft\weclapp\api\Resource\NumberRangeResource;
 use miralsoft\weclapp\api\Resource\NumberRangeValueResource;
 use miralsoft\weclapp\api\Resource\PartyRatingResource;
@@ -41,6 +48,7 @@ use miralsoft\weclapp\api\Resource\QuantityUnitResource;
 use miralsoft\weclapp\api\Resource\QuotationResource;
 use miralsoft\weclapp\api\Resource\RecurringInvoiceResource;
 use miralsoft\weclapp\api\Resource\RegionResource;
+use miralsoft\weclapp\api\Resource\ReminderResource;
 use miralsoft\weclapp\api\Resource\SalesInvoiceResource;
 use miralsoft\weclapp\api\Resource\SalesOpenItemResource;
 use miralsoft\weclapp\api\Resource\SalesOrderResource;
@@ -49,12 +57,17 @@ use miralsoft\weclapp\api\Resource\SectorResource;
 use miralsoft\weclapp\api\Resource\ShipmentResource;
 use miralsoft\weclapp\api\Resource\ShippingCarrierResource;
 use miralsoft\weclapp\api\Resource\SupplierResource;
+use miralsoft\weclapp\api\Resource\TaxDeterminationRuleResource;
 use miralsoft\weclapp\api\Resource\TaxResource;
 use miralsoft\weclapp\api\Resource\TermOfPaymentResource;
+use miralsoft\weclapp\api\Resource\TicketPoolingGroupResource;
 use miralsoft\weclapp\api\Resource\TicketResource;
 use miralsoft\weclapp\api\Resource\TitleResource;
+use miralsoft\weclapp\api\Resource\TranslationResource;
 use miralsoft\weclapp\api\Resource\UserResource;
+use miralsoft\weclapp\api\Resource\UserRoleResource;
 use miralsoft\weclapp\api\Resource\WebhookResource;
+use miralsoft\weclapp\api\Resource\WorkScheduleProfileResource;
 use miralsoft\weclapp\api\Util\WebUrlBuilder;
 use Psr\Log\LoggerInterface;
 use Psr\SimpleCache\CacheInterface;
@@ -806,5 +819,135 @@ final class WeclappClient
     public function customerLeadLossReasons(): CustomerLeadLossReasonResource
     {
         return new CustomerLeadLossReasonResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `articlePrice`: article sales prices, read without their article.
+     *
+     * Endpoint: /api/v2/articlePrice
+     */
+    public function articlePrices(): ArticlePriceResource
+    {
+        return new ArticlePriceResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `articleSupplySource`: what a supplier offers, with their prices and lead time.
+     *
+     * Endpoint: /api/v2/articleSupplySource
+     */
+    public function articleSupplySources(): ArticleSupplySourceResource
+    {
+        return new ArticleSupplySourceResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `translation`: the tenant's translatable phrases, per locale.
+     *
+     * Endpoint: /api/v2/translation
+     */
+    public function translations(): TranslationResource
+    {
+        return new TranslationResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `taxDeterminationRule`: the rules that decide which tax rate a record gets.
+     *
+     * Endpoint: /api/v2/taxDeterminationRule
+     */
+    public function taxDeterminationRules(): TaxDeterminationRuleResource
+    {
+        return new TaxDeterminationRuleResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `fulfillmentProvider`: who picks, packs and ships.
+     *
+     * Endpoint: /api/v2/fulfillmentProvider
+     */
+    public function fulfillmentProviders(): FulfillmentProviderResource
+    {
+        return new FulfillmentProviderResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `notification`: the messages weclapp raised for this user.
+     *
+     * Endpoint: /api/v2/notification
+     */
+    public function notifications(): NotificationResource
+    {
+        return new NotificationResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `reminder`: the notes weclapp brings back at a chosen time.
+     *
+     * Endpoint: /api/v2/reminder
+     */
+    public function reminders(): ReminderResource
+    {
+        return new ReminderResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `mailTemplate`: the reusable templates for emails and letters.
+     *
+     * Endpoint: /api/v2/mailTemplate
+     */
+    public function mailTemplates(): MailTemplateResource
+    {
+        return new MailTemplateResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `userRole`: the named sets of permissions granted to users.
+     *
+     * Endpoint: /api/v2/userRole
+     */
+    public function userRoles(): UserRoleResource
+    {
+        return new UserRoleResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `employee`: the personnel records behind the user accounts.
+     *
+     * Endpoint: /api/v2/employee
+     */
+    public function employees(): EmployeeResource
+    {
+        return new EmployeeResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `businessHolidays`: the calendars of days that are not worked.
+     *
+     * Endpoint: /api/v2/businessHolidays
+     */
+    public function businessHolidays(): BusinessHolidaysResource
+    {
+        return new BusinessHolidaysResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `workScheduleProfile`: the weekly patterns of working hours.
+     *
+     * Endpoint: /api/v2/workScheduleProfile
+     */
+    public function workScheduleProfiles(): WorkScheduleProfileResource
+    {
+        return new WorkScheduleProfileResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `ticketPoolingGroup`: the groups of users who share tickets.
+     *
+     * Endpoint: /api/v2/ticketPoolingGroup
+     */
+    public function ticketPoolingGroups(): TicketPoolingGroupResource
+    {
+        return new TicketPoolingGroupResource($this->http, $this->rateLimiter, $this->cache);
     }
 }

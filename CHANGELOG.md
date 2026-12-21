@@ -7,8 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-Work towards covering the rest of the API. The specification describes 108 entities and 2.1.0
-covered 12 of them. These are the first batches of the remainder.
+Work towards covering the rest of the API. The specification this tenant is served describes 109
+entities, and 2.1.0 reached 13 of them. These batches take it to 56, which is every entity that
+tenant holds a record for.
+
+(2.1.0 shipped 16 resources; three of them, `purchaseOrder`, `shipment` and `recurringInvoice`,
+address endpoints this tenant has no permission for, so its specification does not list them.)
 
 ### Added: the seven lookup tables the DTOs already pointed at
 
@@ -89,6 +93,75 @@ All nine were read against a real tenant. `purchaseInvoice`, `purchaseOpenItem`,
 `sepaDirectDebitMandate`, `costCenter` and `costType` are deliberately **not** in this batch:
 that tenant holds no record of any of them, so their mapping could be written from the schema but
 not confirmed against data.
+
+### Added: everything else the reference tenant could confirm
+
+Nineteen entities, which is every one left in the specification that holds a record in the
+reference tenant. What remains uncovered after this batch holds no data there at all.
+
+Six classification tables: `crmCallCategory`, `crmEventCategory`, `customerLeadLossReason`,
+`articleRating`, `partyRating` and `salesStage`. The first three share the shape of every other
+simple lookup and extend `AbstractLookupDTO`. The other three do not, and that is the rule the
+shared base already documented working as intended: the two rating tables carry a description of
+what the grade means, and a sales stage carries a win probability instead of an active flag and a
+sort position, so each maps the entity itself. The rating resources keep `findActive()` and
+`asMap()` all the same, since a caller should not have to care why a table left the base.
+
+Thirteen entities with fields of their own: `articlePrice`, `articleSupplySource`, `translation`,
+`taxDeterminationRule`, `fulfillmentProvider`, `notification`, `reminder`, `mailTemplate`,
+`userRole`, `employee`, `businessHolidays`, `workScheduleProfile` and `ticketPoolingGroup`.
+
+More nested objects the API has no endpoint for are hydrated along with their parent:
+`TranslationDTO::$values`, `ArticleSupplySourceDTO::$articlePrices`,
+`WorkScheduleProfileDTO::$workScheduleDays`, `BusinessHolidaysDTO::$businessTimesDayOffs`,
+`ReminderDTO::$recurringEvent` and the two assignment lists on `EmployeeDTO`. The `[{id}]`
+reference lists, `userRole.includedUserRoles` and `ticketPoolingGroup.ticketCategories` among
+them, stay raw, as the library's other id-reference fields do.
+
+Thirteen lookups beyond the usual CRUD, each sending a filter that was checked against the live
+tenant to be honoured rather than silently dropped:
+
+- `articlePrices()->findByArticleId()`
+- `articleSupplySources()->findBySupplierId()` and `findByArticleNumber()`
+- `translations()->findByKey()`
+- `taxDeterminationRules()->findForSales()` and `findForPurchasing()`
+- `notifications()->findUnread()` and `reminders()->findByUserId()`
+- `mailTemplates()->findByType()` and `workScheduleProfiles()->findByType()`
+- `userRoles()->findByName()`
+- `employees()->findByUserId()` and `findByEmployeeNumber()`
+
+All nineteen were read against a real tenant.
+
+An `employee` record is personnel data, and the DTO says so: date and place of birth, religion,
+tax and social security numbers, health insurance, private address and private contact details
+are all carried through as weclapp returns them. The class documents what that means for a
+caller, and no value from the real record went into a test fixture.
+
+One caution worth writing down. In the reference tenant weclapp cannot serve one of three
+`reminder` records: reading it by ID answers HTTP 500, and so does every list page that contains
+it, while the other two read back normally. That is a fault on weclapp's side, and the resource
+raises a `ServerException` rather than quietly returning a short list. The user filter it relies on was proved against `/reminder/count`, which answers normally.
+
+### Changed: `ArticlePriceDTO` can now name its article
+
+The `/articlePrice` endpoint returns the same price shape the DTO already mapped plus one field,
+the article the price belongs to. `$articleId` is appended to the end of the constructor with a
+default of null, so code that builds the DTO positionally keeps working. It is null for a price
+read inside an article, and for a purchase price inside a supply source, which also leaves
+`$salesChannel` null.
+
+### Added: the two interchange codes a quantity unit carries
+
+`QuantityUnitDTO` mapped seven of the nine fields the `unit` schema describes. The tenant's own
+records populate `datanormUnitCode` on five of twelve units and `zugferdUnitCode` on all twelve,
+so both are now mapped, appended with defaults for the same reason as above.
+
+### Fixed: a wrapped line in a generated docblock fell outside the docblock
+
+The DTOs added earlier in this release had long `@param` descriptions wrapped onto continuation
+lines that carried no leading asterisk and sat one column off. PHP and the coding standard both
+tolerated it, but it does not match the rest of the library and it reads as a stray line. Eight
+files from the finance batch are corrected; no behaviour changes.
 
 ---
 

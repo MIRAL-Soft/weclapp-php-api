@@ -9,8 +9,14 @@ use DateTimeImmutable;
 /**
  * Represents a price entry for an Article.
  *
- * Maps to the articlePriceWithoutArticleReference schema in the weclapp API.
- * Instances are embedded inside ArticleDTO::$articlePrices.
+ * Maps to the articlePriceWithoutArticleReference schema in the weclapp API when it travels
+ * inside an article, and to the standaloneSalesPrice schema when it is read on its own through
+ * /api/v2/articlePrice. The two differ in one field: the standalone form names the article it
+ * belongs to, which is why $articleId is null for an instance that came from inside an article.
+ *
+ * The same shape also carries a supplier purchase price inside
+ * ArticleSupplySourceDTO::$articlePrices. There weclapp sends neither a sales channel nor an
+ * article reference, so both read as null.
  *
  * A price entry can be customer-specific, channel-specific, date-range-specific,
  * or quantity-scale-specific depending on the fields set.
@@ -37,6 +43,8 @@ final class ArticlePriceDTO extends AbstractDTO
      * @param int|null     $startDate            Valid-from date in epoch milliseconds.
      * @param int|null     $endDate              Valid-until date in epoch milliseconds.
      * @param list<array>  $reductionAdditions   Surcharge/discount modifiers applied to this price (raw).
+     * @param string|null  $articleId            ID of the article the price belongs to. Only the standalone
+     *                                           /api/v2/articlePrice form carries it; null inside an article.
      */
     public function __construct(
         public readonly string $id,
@@ -54,6 +62,7 @@ final class ArticlePriceDTO extends AbstractDTO
         public readonly ?int $startDate,
         public readonly ?int $endDate,
         public readonly array $reductionAdditions,
+        public readonly ?string $articleId = null,
     ) {
     }
 
@@ -80,6 +89,7 @@ final class ArticlePriceDTO extends AbstractDTO
             startDate:            self::intOrNull($data, 'startDate'),
             endDate:              self::intOrNull($data, 'endDate'),
             reductionAdditions:   self::arr($data, 'reductionAdditions'),
+            articleId:            self::strOrNull($data, 'articleId'),
         );
     }
 
