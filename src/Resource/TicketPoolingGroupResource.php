@@ -11,6 +11,9 @@ use miralsoft\weclapp\api\DTO\TicketPoolingGroupDTO;
  *
  * The groups of users who share the tickets of certain categories between them.
  *
+ * The specification lists no create, update or delete operation for it. The inherited
+ * methods still exist and pass on whatever the API answers.
+ *
  * Endpoint: /api/v2/ticketPoolingGroup
  *
  * @extends AbstractResource<\miralsoft\weclapp\api\DTO\TicketPoolingGroupDTO>

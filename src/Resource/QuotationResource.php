@@ -49,10 +49,13 @@ class QuotationResource extends AbstractResource
      * @param string $id The weclapp UUID of the quotation to convert.
      * @return SalesOrderDTO The newly created sales order.
      *
+     * @throws \LogicException In dry-run mode, which weclapp does not offer for this operation.
      * @throws WeclappApiException
      */
     public function convertToSalesOrder(string $id): SalesOrderDTO
     {
+        $this->refuseDryRun(__FUNCTION__);
+
         $response = $this->rateLimiter->execute(
             fn () => $this->http->post(
                 $this->idPath($id, '/createSalesOrder'),

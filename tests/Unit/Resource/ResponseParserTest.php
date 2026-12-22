@@ -54,7 +54,7 @@ class ResponseParserTest extends TestCase
 
         ResponseParser::parse(400, json_encode([
             'message'          => 'Validation failed',
-            'validationErrors' => [['field' => 'email', 'message' => 'Invalid']],
+            'validationErrors' => [['location' => '$.email', 'detail' => 'Invalid']],
         ]));
     }
 
@@ -63,12 +63,13 @@ class ResponseParserTest extends TestCase
         try {
             ResponseParser::parse(400, json_encode([
                 'message'          => 'Validation failed',
-                'validationErrors' => [['field' => 'email', 'message' => 'Invalid format']],
+                'validationErrors' => [['location' => '$.email', 'title' => 'invalid', 'detail' => 'Invalid format']],
             ]));
             self::fail('Expected ValidationException was not thrown.');
         } catch (ValidationException $e) {
             self::assertCount(1, $e->getErrors());
-            self::assertSame('email', $e->getErrors()[0]['field']);
+            self::assertSame('$.email', $e->getErrors()[0]['location']);
+            self::assertSame('Invalid format', $e->getErrors()[0]['detail']);
         }
     }
 
@@ -201,5 +202,18 @@ class ResponseParserTest extends TestCase
         $count = ResponseParser::extractTotalCount([]);
 
         self::assertNull($count);
+    }
+
+    public function test_a_400_with_nothing_but_an_error_text_still_yields_a_list_of_arrays(): void
+    {
+        foreach (['{"error":"bad value"}', '{"error":"bad value","validationErrors":[]}'] as $body) {
+            try {
+                ResponseParser::parse(400, $body);
+                self::fail('no exception');
+            } catch (ValidationException $e) {
+                self::assertSame([['detail' => 'bad value']], $e->getErrors());
+                self::assertStringContainsString('bad value', $e->getMessage());
+            }
+        }
     }
 }

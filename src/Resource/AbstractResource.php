@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace miralsoft\weclapp\api\Resource;
 
 use DateTimeInterface;
+use LogicException;
 use miralsoft\weclapp\api\Client\HttpClient;
 use miralsoft\weclapp\api\Client\RateLimiter;
 use miralsoft\weclapp\api\DTO\AbstractDTO;
 use miralsoft\weclapp\api\DTO\PaginatedResultDTO;
+use miralsoft\weclapp\api\Exception\NotFoundException;
+use miralsoft\weclapp\api\Exception\OptimisticLockException;
+use miralsoft\weclapp\api\Exception\ServerException;
 use miralsoft\weclapp\api\Exception\WeclappApiException;
 use miralsoft\weclapp\api\Query\QueryBuilder;
 use miralsoft\weclapp\api\Util\ResponseParser;
@@ -103,6 +107,8 @@ abstract class AbstractResource
      *
      * **Supported endpoints:** generic `POST`, `PUT`, `DELETE`. Read operations
      * (`find`, `list`, `listAll`, etc.) are unaffected and always hit the real API.
+     * Special operations for which weclapp has no dry run, such as a document upload,
+     * raise a `LogicException` instead of being carried out.
      *
      * @example Validate a new order without persisting it
      * ```php
@@ -119,7 +125,7 @@ abstract class AbstractResource
      *     $client->customers()->withDryRun()->update($id, ['vatId' => 'INVALID']);
      *     echo 'Update would succeed.';
      * } catch (ValidationException $e) {
-     *     echo 'Would fail: ' . implode(', ', $e->getErrors());
+     *     echo 'Would fail: ' . implode(', ', array_column($e->getErrors(), 'detail'));
      * }
      * ```
      *
@@ -147,6 +153,20 @@ abstract class AbstractResource
     public function isDryRun(): bool
     {
         return $this->dryRun;
+    }
+
+    /**
+     * To be called first by every operation that writes and has no dry run in weclapp.
+     *
+     * @throws LogicException If this instance is in dry-run mode.
+     */
+    protected function refuseDryRun(string $operation): void
+    {
+        if ($this->dryRun) {
+            throw new LogicException(
+                $operation . '() cannot be tried out: weclapp has no dry run for it. Nothing was sent.'
+            );
+        }
     }
 
     /**
@@ -389,6 +409,10 @@ abstract class AbstractResource
      * Note: weclapp uses optimistic locking via the "version" field.
      * Include the current version in $data to avoid conflicts.
      *
+     * Repeated after a server error (HTTP 5xx). If weclapp had already stored the first attempt, the
+     * repeat ends in an OptimisticLockException although nobody else changed the record. Its message
+     * says so, and getPrevious() returns the ServerException.
+     *
      * @param string               $id   The weclapp UUID of the record to update.
      * @param array<string, mixed> $data The fields to update (partial update supported).
      * @return T
@@ -399,9 +423,30 @@ abstract class AbstractResource
      */
     public function update(string $id, array $data): AbstractDTO
     {
-        $response = $this->rateLimiter->execute(
-            fn () => $this->http->put($this->idPath($id), $data, $this->dryRun)
-        );
+        $serverError = null;
+
+        try {
+            $response = $this->rateLimiter->execute($this->noteServerError(
+                fn () => $this->http->put($this->idPath($id), $data, $this->dryRun),
+                $serverError,
+            ));
+        } catch (OptimisticLockException $e) {
+            if ($serverError === null || $this->dryRun) {
+                throw $e;
+            }
+
+            throw new OptimisticLockException(
+                sprintf(
+                    'Version conflict after a repeated update: the first attempt ended in HTTP %d, but may have '
+                    . 'been stored. Fetch the record and compare before sending the change again.',
+                    $serverError->getStatusCode(),
+                ),
+                $e->getStatusCode(),
+                $e->getRequestUrl(),
+                $e->getResponseBody(),
+                $serverError,
+            );
+        }
 
         return ($this->dtoClass)::fromArray($response);
     }
@@ -551,7 +596,29 @@ abstract class AbstractResource
     }
 
     /**
+     * Wraps a request so that a server error it ends in is remembered while it is being repeated.
+     *
+     * @template R
+     * @param callable(): R $request
+     * @return callable(): R
+     */
+    private function noteServerError(callable $request, ?ServerException &$serverError): callable
+    {
+        return static function () use ($request, &$serverError): mixed {
+            try {
+                return $request();
+            } catch (ServerException $e) {
+                $serverError = $e;
+
+                throw $e;
+            }
+        };
+    }
+
+    /**
      * Delete a record by its weclapp ID.
+     *
+     * Repeated after a server error (HTTP 5xx). If the record is gone by then, it counts as deleted.
      *
      * @param string $id The weclapp UUID of the record to delete.
      *
@@ -560,9 +627,18 @@ abstract class AbstractResource
      */
     public function delete(string $id): void
     {
-        $this->rateLimiter->execute(
-            fn () => $this->http->delete($this->idPath($id), $this->dryRun)
-        );
+        $serverError = null;
+
+        try {
+            $this->rateLimiter->execute($this->noteServerError(
+                fn () => $this->http->delete($this->idPath($id), $this->dryRun),
+                $serverError,
+            ));
+        } catch (NotFoundException $e) {
+            if ($serverError === null || $this->dryRun) {
+                throw $e;
+            }
+        }
     }
 
     /**
@@ -577,9 +653,10 @@ abstract class AbstractResource
      * @return list<T>
      *
      * @example
-     * // First run: fetch all, store last timestamp
-     * $customers   = $client->customers()->listAll();
+     * // First run: note the time BEFORE loading, or changes made while it runs are lost.
+     * // Past the cache, whose results may be older than that.
      * $lastSyncMs  = time() * 1000;
+     * $customers   = $client->customers()->withoutCache()->listAll();
      *
      * // Subsequent runs: fetch only changed records
      * $changed = $client->customers()->findModifiedSince($lastSyncMs);

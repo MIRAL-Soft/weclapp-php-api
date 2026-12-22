@@ -18,7 +18,7 @@ final class CustomAttributeDTOTest extends TestCase
     public function test_value_returns_string_value(): void
     {
         $dto = CustomAttributeDTO::fromArray([
-            'attributeDefinitionId' => '998852',
+            'attributeDefinitionId' => '7000009',
             'stringValue'           => 'TICKET-4711',
         ]);
 

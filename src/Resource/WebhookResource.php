@@ -71,7 +71,7 @@ use miralsoft\weclapp\api\Exception\WeclappApiException;
  *
  * Incoming webhook payload (CONFIRMED by logging a live delivery, 2026-06-11):
  *   weclapp POSTs exactly this JSON body, no additional fields:
- *     {"entityId":"975300","entityName":"contact","type":"UPDATE"}
+ *     {"entityId":"7000001","entityName":"contact","type":"UPDATE"}
  *     - entityId   (string): ID of the affected entity
  *     - entityName (string): same value as the subscription's entityName
  *     - type       (string): "CREATE" | "UPDATE" | "DELETE" (note: the field is
@@ -228,9 +228,10 @@ class WebhookResource extends AbstractResource
 
         // Load all webhooks client-side (server-side filtering by url/entityName is
         // not supported by the /webhook endpoint). Tenant webhook counts are typically
-        // low (< 50), so the extra GET is acceptable.
+        // low (< 50), so the extra GET is acceptable. Past the cache: a result from before
+        // the webhook was created would create it again.
         /** @var list<WebhookDTO> $all */
-        $all = $this->listAll();
+        $all = $this->withoutCache()->listAll();
 
         $match = null;
         foreach ($all as $webhook) {

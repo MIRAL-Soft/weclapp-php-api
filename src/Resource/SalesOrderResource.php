@@ -31,7 +31,7 @@ class SalesOrderResource extends AbstractResource
      * cross-link in an external system.
      *
      * @param string $id The weclapp sales order id (`SalesOrderDTO::id`).
-     * @return string e.g. "https://miralsoft.weclapp.com/app/sales-order/488081"
+     * @return string e.g. "https://miralsoft.weclapp.com/app/sales-order/7000006"
      *
      * @throws \InvalidArgumentException If $id is empty.
      *

@@ -13,6 +13,9 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  *
  * The messages weclapp has raised for the user whose token the client is using.
  *
+ * The specification lists no create, update or delete operation for it. The inherited
+ * methods still exist and pass on whatever the API answers.
+ *
  * Endpoint: /api/v2/notification
  *
  * @extends AbstractResource<\miralsoft\weclapp\api\DTO\NotificationDTO>

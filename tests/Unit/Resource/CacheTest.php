@@ -233,4 +233,38 @@ final class CacheTest extends TestCase
             self::assertStringNotContainsString('fake-value', $key);
         }
     }
+
+    /**
+     * The first call finds nothing and creates. Were its empty result cached, the second would create
+     * again.
+     */
+    public function test_ensuring_a_definition_or_a_webhook_twice_creates_it_once(): void
+    {
+        $hook = ['id' => '2', 'entityName' => 'party', 'url' => 'https://example.com', 'atCreate' => true,
+            'requestMethod' => 'POST'];
+        $definition = ['id' => '1', 'attributeKey' => 'k', 'entities' => ['salesOrder']];
+        $history    = [];
+        $stack      = HandlerStack::create(new MockHandler(array_map(
+            static fn (array $body): Response => new Response(200, [], (string) json_encode($body)),
+            [['result' => []], $definition, ['result' => [$definition]], ['result' => []], $hook, ['result' => [$hook]]],
+        )));
+        $stack->push(\GuzzleHttp\Middleware::history($history));
+        $client = new WeclappClient(
+            new WeclappConfig(tenant: 'a', token: 't', maxRetries: 0),
+            guzzle: new GuzzleClient(['handler' => $stack, 'http_errors' => false]),
+            cache: $this->cache(),
+        );
+
+        foreach ([1, 2] as $_) {
+            self::assertSame('1', $client->customAttributeDefinitions()->ensure('salesOrder', 'k', 'K')->id);
+        }
+        foreach ([1, 2] as $_) {
+            self::assertSame('2', $client->webhooks()->ensureSubscription('party', 'https://example.com', true)->id);
+        }
+
+        self::assertSame(
+            ['GET', 'POST', 'GET', 'GET', 'POST', 'GET'],
+            array_map(static fn (array $h): string => $h['request']->getMethod(), $history),
+        );
+    }
 }

@@ -11,9 +11,8 @@ use PHPUnit\Framework\TestCase;
 /**
  * Unit tests for WebUrlBuilder.
  *
- * The expected URLs match the live-verified browser links (miralsoft tenant,
- * 2026-06-12): /app/sales-invoice/1000372 and /app/sales-order/488081, where
- * the trailing number is the API entity id.
+ * The form of the URLs was verified live in a browser (2026-06-12); the trailing
+ * number is the API entity id. The ids used here are invented.
  */
 final class WebUrlBuilderTest extends TestCase
 {
@@ -22,16 +21,16 @@ final class WebUrlBuilderTest extends TestCase
     public function test_builds_sales_order_url(): void
     {
         self::assertSame(
-            'https://miralsoft.weclapp.com/app/sales-order/488081',
-            WebUrlBuilder::build(self::BASE, 'salesOrder', '488081'),
+            'https://miralsoft.weclapp.com/app/sales-order/7000006',
+            WebUrlBuilder::build(self::BASE, 'salesOrder', '7000006'),
         );
     }
 
     public function test_builds_sales_invoice_url(): void
     {
         self::assertSame(
-            'https://miralsoft.weclapp.com/app/sales-invoice/1000372',
-            WebUrlBuilder::build(self::BASE, 'salesInvoice', '1000372'),
+            'https://miralsoft.weclapp.com/app/sales-invoice/7000005',
+            WebUrlBuilder::build(self::BASE, 'salesInvoice', '7000005'),
         );
     }
 

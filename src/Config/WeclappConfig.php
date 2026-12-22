@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace miralsoft\weclapp\api\Config;
 
 use InvalidArgumentException;
+use SensitiveParameter;
 
 /**
  * Immutable configuration object for the Weclapp API client.
@@ -45,6 +46,7 @@ final class WeclappConfig
      */
     public function __construct(
         private readonly string $tenant,
+        #[SensitiveParameter]
         private readonly string $token,
         private readonly string $version = 'v2',
         private readonly int $timeout = 30,
@@ -97,14 +99,15 @@ final class WeclappConfig
      *   WECLAPP_VERSION: API version, default "v2".
      *   WECLAPP_TIMEOUT: Request timeout in seconds, default 30.
      *   WECLAPP_CONNECT_TIMEOUT: Connect timeout in seconds, default 10.
-     *   WECLAPP_MAX_RETRIES: Max retry attempts, default 3.
+     *   WECLAPP_MAX_RETRIES: Max retry attempts, default 3. Use 0 to disable retries.
      *
      * @throws InvalidArgumentException If required variables are not set.
      */
     public static function fromEnv(): self
     {
-        $tenant = (string) (getenv('WECLAPP_TENANT') ?: '');
-        $token  = (string) (getenv('WECLAPP_TOKEN')  ?: '');
+        $tenant     = (string) (getenv('WECLAPP_TENANT') ?: '');
+        $token      = (string) (getenv('WECLAPP_TOKEN')  ?: '');
+        $maxRetries = getenv('WECLAPP_MAX_RETRIES');
 
         return new self(
             tenant:         $tenant,
@@ -112,7 +115,7 @@ final class WeclappConfig
             version:        (string) (getenv('WECLAPP_VERSION')         ?: 'v2'),
             timeout:        (int)    (getenv('WECLAPP_TIMEOUT')         ?: 30),
             connectTimeout: (int)    (getenv('WECLAPP_CONNECT_TIMEOUT') ?: 10),
-            maxRetries:     (int)    (getenv('WECLAPP_MAX_RETRIES')     ?: 3),
+            maxRetries:     $maxRetries === false || $maxRetries === '' ? 3 : (int) $maxRetries, // "0" is a value
         );
     }
 

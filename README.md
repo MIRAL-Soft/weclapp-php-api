@@ -283,6 +283,13 @@ $result = $client->customers()->list(
 // ->filter($field, FilterOperator::NOT_IN, [...])  value not in list
 ```
 
+All conditions have to be met, and one may be repeated: two `filterNeq('status', …)` exclude both. Only
+`filterEq()` replaces an earlier one on the same field, so that a builder can be reused with another
+value.
+
+A value of `null` raises an `InvalidArgumentException`. Without its value the condition would be lost,
+and the query would return every record. Use `IS_NULL` to find empty fields.
+
 > **If you are coming from 2.0.0 or earlier, read this.** weclapp drops a filter whose
 > operator it does not recognise instead of rejecting the request, and three of the twelve
 > operators were spelled in a way it does not recognise: `IS_NULL`, `NOT_NULL` and
@@ -330,8 +337,10 @@ Instead of loading all records on every run, fetch only what changed since the l
 
 ```php
 // --- First run: load everything and remember the timestamp ---
-$allCustomers = $client->customers()->listAll();
+// Take the timestamp BEFORE loading. Taken afterwards, it would miss whatever was changed while the
+// load was running. withoutCache(), because a cached result may be older than the timestamp.
 $lastSyncMs   = time() * 1000; // store this in your database or a file
+$allCustomers = $client->customers()->withoutCache()->listAll();
 
 // --- Every subsequent run: fetch only changed records ---
 $changedCustomers = $client->customers()->findModifiedSince($lastSyncMs);
@@ -383,6 +392,25 @@ $changed = $client->customers()->findModifiedSince(
 
 ---
 
+## Dates and Time Zones
+
+The raw date fields hold epoch milliseconds, and every accessor such as `getInvoiceDate()` returns that
+moment as a `DateTimeImmutable` **in UTC**. weclapp stores most calendar dates as midnight in the
+tenant's time zone. In UTC that is still the evening before, so convert before you print a day:
+
+```php
+$zone = new DateTimeZone('Europe/Berlin'); // the time zone your weclapp tenant works in
+
+echo $invoice->getInvoiceDate()?->format('Y-m-d');                      // 2025-12-31, one day early
+echo $invoice->getInvoiceDate()?->setTimezone($zone)->format('Y-m-d'); // 2026-01-01
+```
+
+The library does not convert on its own: the API does not name the time zone, and a few dates, such as
+`BankTransactionDTO::$effectiveDate`, are stored as midnight UTC. In a zone east of UTC the conversion
+is harmless for those.
+
+---
+
 ## Entity-Specific Features
 
 ### Customers
@@ -422,7 +450,7 @@ foreach ($customer->bankAccounts as $bank) {       // list<BankAccountDTO>
 
 ### Contacts
 
-weclapp embeds contacts in a customer response as stubs (`[{"id": "975300"}]`) with no
+weclapp embeds contacts in a customer response as stubs (`[{"id": "7000001"}]`) with no
 other fields populated. Use `loadFromStubs()` to resolve them to full `ContactDTO` objects:
 
 ```php
@@ -585,10 +613,10 @@ $order = $client->salesOrders()->findByOrderNumber('SO-10042');
 $pdf = $orders->getPdf($orderId);
 file_put_contents('order-confirmation.pdf', $pdf);
 
-// Date helpers
-echo $order->getOrderDate()?->format('d.m.Y');
-echo $order->getDeliveryDate()?->format('d.m.Y');
-echo $order->getShippingDate()?->format('d.m.Y');
+// Date helpers; $zone: see "Dates and Time Zones"
+echo $order->getOrderDate()?->setTimezone($zone)->format('d.m.Y');
+echo $order->getDeliveryDate()?->setTimezone($zone)->format('d.m.Y');
+echo $order->getShippingDate()?->setTimezone($zone)->format('d.m.Y');
 
 // Line items: orderItems is a typed list<SalesOrderItemDTO>
 foreach ($order->orderItems as $item) {
@@ -654,10 +682,10 @@ echo $invoice->netAmount;          // e.g. "1234.56" (?string)
 echo $invoice->getNetAmount();     // 1234.56 (?float)
 echo $invoice->getGrossAmount();   // 1469.13 (?float)
 
-// Dates
-echo $invoice->getInvoiceDate()?->format('d.m.Y');
-echo $invoice->getDueDate()?->format('d.m.Y');
-echo $invoice->getBookingDate()?->format('d.m.Y');
+// Dates; $zone: see "Dates and Time Zones"
+echo $invoice->getInvoiceDate()?->setTimezone($zone)->format('d.m.Y');
+echo $invoice->getDueDate()?->setTimezone($zone)->format('d.m.Y');
+echo $invoice->getBookingDate()?->setTimezone($zone)->format('d.m.Y');
 
 // Credit notes (cancellation invoices)
 if ($invoice->isCreditNote()) {
@@ -701,7 +729,7 @@ echo $one->intervalType;          // "MONTHLY" (raw string, always available)
 echo $one->getIntervalType()?->name; // "Monthly" (typed enum, null if unmapped)
 echo $one->getCadenceLabel();     // "every 1 MONTHLY"
 echo $one->intervalDayOfMonth;    // 1
-echo $one->getNextInvoiceDate()?->format('Y-m-d');
+echo $one->getNextInvoiceDate()?->setTimezone($zone)->format('Y-m-d'); // see "Dates and Time Zones"
 echo $one->desiredInvoiceStatus;  // "OPEN_ITEM_CREATED"
 
 // ── Billed positions ─────────────────────────────────────────────────────────
@@ -763,8 +791,8 @@ $cancellationDocs = $docs->findByEntityAndType(
     $invoiceId, 'salesInvoice', DocumentType::SalesInvoiceCancellation
 );
 
-// Fetch a single document by ID (ID format: "salesInvoice.926104.926166")
-$doc = $docs->find('salesInvoice.926104.926166');
+// Fetch a single document by ID (ID format: "salesInvoice.7000002.7000003")
+$doc = $docs->find('salesInvoice.7000002.7000003');
 
 // Download the binary content of a document (ID is URL-encoded automatically)
 $pdf = $docs->download($doc->id);
@@ -1039,7 +1067,8 @@ foreach ($values as $value) {
     echo $value->lastValue;                     // last issued number
     echo $value->formatNextNumber();            // e.g. "RE-10043"
     echo $value->isCurrentlyActive() ? 'active' : 'inactive';
-    echo $value->getValidFrom()?->format('d.m.Y') . ' – ' . $value->getValidTo()?->format('d.m.Y');
+    echo $value->getValidFrom()?->setTimezone($zone)->format('d.m.Y')     // see "Dates and Time Zones"
+        . ' – ' . $value->getValidTo()?->setTimezone($zone)->format('d.m.Y');
 }
 ```
 
@@ -1071,8 +1100,10 @@ $list = $quotations->findByCustomer($customerId);
 // Find by human-readable quotation number (throws NotFoundException if not found)
 $quotation = $client->quotations()->findByQuotationNumber('ANG-10042');
 
-// Check expiry
-echo $quotation->isExpired() ? 'Expired' : 'Valid until: ' . $quotation->getValidUntil()?->format('d.m.Y');
+// Check expiry; $zone: see "Dates and Time Zones"
+echo $quotation->isExpired()
+    ? 'Expired'
+    : 'Valid until: ' . $quotation->getValidUntil()?->setTimezone($zone)->format('d.m.Y');
 
 // Download quotation PDF
 $pdf = $quotations->getPdf($quotationId);
@@ -1183,7 +1214,9 @@ foreach ($client->leadSources()->findActive() as $source) {
 }
 
 // The ordinary resource methods are all there as well.
-$sector = $client->sectors()->find($customer->sectorId);
+if ($customer->sectorId !== null) {
+    $sector = $client->sectors()->find($customer->sectorId);
+}
 ```
 
 `asMap()` deliberately reads the whole table, retired entries included. An entry that is no
@@ -1204,11 +1237,16 @@ Eight further entities are referenced the same way but carry real content, so ea
 DTO rather than the shared lookup shape:
 
 ```php
-$tax = $client->taxes()->find($item->taxId);
-echo "{$tax->name}: {$tax->taxValue}% ({$tax->taxType})";   // "19% USt: 19 (VALUE_ADDED_TAX)"
+// These IDs are null when the record names none, and find() takes only a string.
+if ($item->taxId !== null) {
+    $tax = $client->taxes()->find($item->taxId);
+    echo "{$tax->name}: {$tax->taxValue}% ({$tax->taxType})";   // "19% USt: 19% (VALUE_ADDED_TAX)"
+}
 
-$term = $client->termsOfPayment()->find($invoice->termOfPaymentId);
-echo $term->dueDateOption;      // IMMEDIATE | PERIOD | FIX | END_OF_MONTH
+if ($invoice->termOfPaymentId !== null) {
+    $term = $client->termsOfPayment()->find($invoice->termOfPaymentId);
+    echo $term->dueDateOption;      // IMMEDIATE | PERIOD | FIX | END_OF_MONTH
+}
 
 if ($order->responsibleUserId !== null) {
     $owner = $client->users()->find($order->responsibleUserId);
@@ -1410,8 +1448,8 @@ clickable cross-link in another system. Pure URL builder: no HTTP call, no auth
 parameters.
 
 ```php
-$client->salesOrders()->webUrl($order->id);     // https://{tenant}.weclapp.com/app/sales-order/488081
-$client->salesInvoices()->webUrl($invoice->id); // https://{tenant}.weclapp.com/app/sales-invoice/1000372
+$client->salesOrders()->webUrl($order->id);     // https://{tenant}.weclapp.com/app/sales-order/7000006
+$client->salesInvoices()->webUrl($invoice->id); // https://{tenant}.weclapp.com/app/sales-invoice/7000005
 
 // Generic form
 $client->webUrl('salesOrder', $id);
@@ -1470,12 +1508,14 @@ try {
 } catch (ValidationException $e) {
     // HTTP 400: weclapp v2 strict validation failed
     foreach ($e->getErrors() as $error) {
-        echo $error['field'] . ': ' . $error['message'] . PHP_EOL;
+        echo ($error['location'] ?? '') . ': ' . ($error['detail'] ?? $error['title'] ?? '') . PHP_EOL;
     }
 
 } catch (OptimisticLockException $e) {
     // HTTP 409: version conflict: record was changed by another process. A 409 for any other
     // reason weclapp names, e.g. "time booking disabled", raises a plain WeclappApiException.
+    // If getPrevious() is a ServerException, the update was repeated after a server error, and the
+    // first attempt may have been stored: compare before sending the change again.
     // Re-fetch the latest version and retry the update
     $fresh = $client->customers()->find($customerId);
     $client->customers()->update($customerId, [
@@ -1505,9 +1545,9 @@ HTTP 429 **and** HTTP 5xx responses are handled automatically with exponential b
 The delay is capped at 5 minutes per attempt regardless of the `Retry-After` value:
 
 ```
-Attempt 1 → wait  Retry-After seconds  (or 1s for 5xx)
-Attempt 2 → wait  Retry-After × 2 seconds
-Attempt 3 → wait  Retry-After × 4 seconds
+Attempt 1 → wait  Retry-After seconds, at least 1s  (5xx: 1s)
+Attempt 2 → wait  Retry-After seconds, at least 2s  (5xx: 2s)
+Attempt 3 → wait  Retry-After seconds, at least 4s  (5xx: 4s)
 Attempt 4 → throws RateLimitException / ServerException
 ```
 
@@ -1515,6 +1555,10 @@ A request that creates something (`create()`, a document upload, `convertToSales
 repeated after a 5xx. The error does not say whether weclapp had already stored the record, and a
 second attempt could store it twice. Check whether it exists before trying again. After a 429 it is
 repeated like any other request, because weclapp has not processed it.
+
+An update and a delete are repeated. If weclapp had carried out the first attempt after all, the
+repeated delete finds nothing and counts as done; the repeated update ends in an
+`OptimisticLockException` whose `getPrevious()` is the `ServerException`.
 
 Configure the number of retries via `WeclappConfig`:
 
@@ -1565,7 +1609,7 @@ try {
     $client->customers()->withDryRun()->update($customerId, ['vatId' => 'INVALID']);
     echo 'Update would succeed.';
 } catch (\miralsoft\weclapp\api\Exception\ValidationException $e) {
-    echo 'Would fail: ' . implode(', ', $e->getErrors());
+    echo 'Would fail: ' . implode(', ', array_column($e->getErrors(), 'detail'));
 }
 
 // Check whether a delete would be blocked by weclapp business rules
@@ -1582,7 +1626,8 @@ try {
 | Aspect | Detail |
 |---|---|
 | **Trigger** | `->withDryRun()` on any resource, returns a clone, never mutates the original |
-| **Affected methods** | `create()`, `update()`, `delete()` |
+| **Affected methods** | `create()`, `update()`, `delete()` and what builds on them, such as `patch()` |
+| **Refused methods** | `documents()->upload()` and `uploadVersion()`, `quotations()->convertToSalesOrder()`, `customAttributeDefinitions()->updateOrder()`: weclapp has no dry run for them, so they raise a `LogicException` and send nothing |
 | **Unaffected methods** | All read operations (`find`, `list`, `listAll`, `cursor`, …) |
 | **create / update** | HTTP 200 returned; DTO populated minus `id` / `version` / dates |
 | **delete** | HTTP 200 returned; void returned as usual |
@@ -1811,7 +1856,7 @@ body to the subscribed URL, and the requests are **NOT signed** (no
 `X-Weclapp-Signature`, no HMAC header of any kind):
 
 ```json
-{"entityId":"975300","entityName":"contact","type":"UPDATE"}
+{"entityId":"7000001","entityName":"contact","type":"UPDATE"}
 ```
 
 Note the field is named `type` (not `eventType`) and values are uppercase

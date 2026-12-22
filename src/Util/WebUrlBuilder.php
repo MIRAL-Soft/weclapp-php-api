@@ -13,14 +13,14 @@ use InvalidArgumentException;
  * authentication parameters. The produced links open the entity's detail page
  * in the weclapp web UI (useful for cross-linking from external systems).
  *
- * **URL format (verified live against the miralsoft tenant, 2026-06-12):**
+ * **URL format (verified live, 2026-06-12):**
  *
  *   https://{tenant}.weclapp.com/app/{segment}/{id}
  *
  * Examples confirmed by opening the pages in a logged-in browser and matching
  * the URL id against the API `id`:
- *   - salesInvoice RE28655 → /app/sales-invoice/1000372   (DTO id = 1000372 ✓)
- *   - salesOrder    4361   → /app/sales-order/488081       (DTO id = 488081  ✓)
+ *   - salesInvoice → /app/sales-invoice/{DTO id}
+ *   - salesOrder   → /app/sales-order/{DTO id}
  *
  * The `{id}` is the weclapp entity id (`SalesOrderDTO::id` / `SalesInvoiceDTO::id`).
  *
@@ -72,7 +72,7 @@ final class WebUrlBuilder
      *                          slash is optional.
      * @param string $entityName The API entity name, e.g. "salesOrder", "salesInvoice".
      * @param string $id         The weclapp entity id (the DTO `id`).
-     * @return string            e.g. "https://miralsoft.weclapp.com/app/sales-order/488081"
+     * @return string            e.g. "https://miralsoft.weclapp.com/app/sales-order/7000006"
      *
      * @throws InvalidArgumentException If the entity name is not supported, or the id is empty.
      */

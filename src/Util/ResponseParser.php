@@ -95,13 +95,22 @@ final class ResponseParser
 
         if ($statusCode === 400) {
             $data   = self::decodeJson($body, $url);
-            $errors = $data['validationErrors'] ?? (isset($data['error']) ? [$data['error']] : []);
+            $errors = (array) ($data['validationErrors'] ?? []);
+            $reason = $data['message'] ?? $data['error'] ?? 'Bad request';
+
+            if ($errors === [] && isset($data['error'])) {
+                $errors = [$data['error']];
+            }
+
             throw (new ValidationException(
-                'Validation failed: ' . ($data['message'] ?? $data['error'] ?? 'Bad request'),
+                'Validation failed: ' . (is_string($reason) ? $reason : 'Bad request'),
                 400,
                 $url,
                 $body,
-            ))->withErrors(array_values((array) $errors));
+            ))->withErrors(array_map(
+                static fn (mixed $error): array => is_array($error) ? $error : ['detail' => $error],
+                array_values($errors),
+            ));
         }
 
         if ($statusCode >= 500) {

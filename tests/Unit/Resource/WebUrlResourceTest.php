@@ -40,24 +40,24 @@ final class WebUrlResourceTest extends TestCase
     public function test_generic_client_web_url(): void
     {
         self::assertSame(
-            'https://miralsoft.weclapp.com/app/sales-order/488081',
-            $this->client()->webUrl('salesOrder', '488081'),
+            'https://miralsoft.weclapp.com/app/sales-order/7000006',
+            $this->client()->webUrl('salesOrder', '7000006'),
         );
     }
 
     public function test_sales_order_resource_web_url(): void
     {
         self::assertSame(
-            'https://miralsoft.weclapp.com/app/sales-order/488081',
-            $this->client()->salesOrders()->webUrl('488081'),
+            'https://miralsoft.weclapp.com/app/sales-order/7000006',
+            $this->client()->salesOrders()->webUrl('7000006'),
         );
     }
 
     public function test_sales_invoice_resource_web_url(): void
     {
         self::assertSame(
-            'https://miralsoft.weclapp.com/app/sales-invoice/1000372',
-            $this->client()->salesInvoices()->webUrl('1000372'),
+            'https://miralsoft.weclapp.com/app/sales-invoice/7000005',
+            $this->client()->salesInvoices()->webUrl('7000005'),
         );
     }
 

@@ -58,10 +58,10 @@ final class CustomAttributeValueIntegrationTest extends TestCase
     public function test_get_custom_attribute_returns_dto(): void
     {
         $order = SalesOrderDTO::fromArray($this->orderPayload([
-            ['attributeDefinitionId' => '998852', 'stringValue' => 'TICKET-4711'],
+            ['attributeDefinitionId' => '7000009', 'stringValue' => 'TICKET-4711'],
         ]));
 
-        $attr = $order->getCustomAttribute('998852');
+        $attr = $order->getCustomAttribute('7000009');
 
         self::assertInstanceOf(CustomAttributeDTO::class, $attr);
         self::assertSame('TICKET-4711', $attr->stringValue);
@@ -70,18 +70,18 @@ final class CustomAttributeValueIntegrationTest extends TestCase
     public function test_get_custom_attribute_value_returns_scalar(): void
     {
         $order = SalesOrderDTO::fromArray($this->orderPayload([
-            ['attributeDefinitionId' => '998852', 'stringValue' => 'TICKET-4711'],
+            ['attributeDefinitionId' => '7000009', 'stringValue' => 'TICKET-4711'],
         ]));
 
-        self::assertSame('TICKET-4711', $order->getCustomAttributeValue('998852'));
+        self::assertSame('TICKET-4711', $order->getCustomAttributeValue('7000009'));
     }
 
     public function test_get_custom_attribute_returns_null_when_absent(): void
     {
         $order = SalesOrderDTO::fromArray($this->orderPayload([]));
 
-        self::assertNull($order->getCustomAttribute('998852'));
-        self::assertNull($order->getCustomAttributeValue('998852'));
+        self::assertNull($order->getCustomAttribute('7000009'));
+        self::assertNull($order->getCustomAttributeValue('7000009'));
     }
 
     // ── setCustomAttribute (Read-Modify-Write) ──────────────────────────────────
@@ -95,16 +95,16 @@ final class CustomAttributeValueIntegrationTest extends TestCase
             new Response(200, [], json_encode($this->orderPayload([]))),
             // PUT (update): echo back what was sent (captured via the next read)
             new Response(200, [], json_encode($this->orderPayload([
-                ['attributeDefinitionId' => '998852', 'stringValue' => 'TICKET-4711'],
+                ['attributeDefinitionId' => '7000009', 'stringValue' => 'TICKET-4711'],
             ]))),
         ]);
 
         $result = $client->salesOrders()->setCustomAttribute(
             'ord-1',
-            CustomAttributeDTO::string('998852', 'TICKET-4711'),
+            CustomAttributeDTO::string('7000009', 'TICKET-4711'),
         );
 
-        self::assertSame('TICKET-4711', $result->getCustomAttributeValue('998852'));
+        self::assertSame('TICKET-4711', $result->getCustomAttributeValue('7000009'));
     }
 
     public function test_set_custom_attribute_replaces_existing(): void
@@ -112,22 +112,22 @@ final class CustomAttributeValueIntegrationTest extends TestCase
         $client = $this->makeClient([
             // GET (findRaw): existing value
             new Response(200, [], json_encode($this->orderPayload([
-                ['attributeDefinitionId' => '998852', 'stringValue' => 'OLD'],
+                ['attributeDefinitionId' => '7000009', 'stringValue' => 'OLD'],
                 ['attributeDefinitionId' => 'other', 'stringValue' => 'KEEP'],
             ]))),
             // PUT (update): server returns the merged record
             new Response(200, [], json_encode($this->orderPayload([
-                ['attributeDefinitionId' => '998852', 'stringValue' => 'NEW'],
+                ['attributeDefinitionId' => '7000009', 'stringValue' => 'NEW'],
                 ['attributeDefinitionId' => 'other', 'stringValue' => 'KEEP'],
             ]))),
         ]);
 
         $result = $client->salesOrders()->setCustomAttribute(
             'ord-1',
-            CustomAttributeDTO::string('998852', 'NEW'),
+            CustomAttributeDTO::string('7000009', 'NEW'),
         );
 
-        self::assertSame('NEW', $result->getCustomAttributeValue('998852'));
+        self::assertSame('NEW', $result->getCustomAttributeValue('7000009'));
         self::assertSame('KEEP', $result->getCustomAttributeValue('other'));
     }
 

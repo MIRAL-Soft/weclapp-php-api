@@ -54,12 +54,23 @@ final class HttpClient
             'timeout'         => $config->getTimeout(),
             'connect_timeout' => $config->getConnectTimeout(),
             'http_errors'     => false, // We handle errors ourselves via ResponseParser
+            'allow_redirects' => ['protocols' => ['https']], // never on to an unencrypted address
             'headers'         => [
                 TokenHostGuard::HEADER => $config->getToken(),
                 'Content-Type'         => 'application/json',
                 'Accept'               => 'application/json',
             ],
         ]);
+    }
+
+    /**
+     * Leaves out the Guzzle client, whose default headers hold the API token.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return ['config' => $this->config, 'logger' => $this->logger::class];
     }
 
     /**
@@ -101,6 +112,23 @@ final class HttpClient
                 '[weclapp] {status} GET {path} ({elapsed}ms)',
                 ['status' => $response->getStatusCode(), 'path' => $path, 'elapsed' => $elapsed],
             );
+
+            if ($response->getStatusCode() !== 200) {
+                // An error raises its own exception here, so that nobody takes its text for the file.
+                ResponseParser::parse(
+                    $response->getStatusCode(),
+                    (string) $response->getBody(),
+                    $url,
+                    $this->extractHeaders($response),
+                );
+
+                throw new WeclappApiException(
+                    sprintf('weclapp sent no file (HTTP %d).', $response->getStatusCode()),
+                    $response->getStatusCode(),
+                    $url,
+                    (string) $response->getBody(),
+                );
+            }
 
             return (string) $response->getBody();
         } catch (ConnectException $e) {

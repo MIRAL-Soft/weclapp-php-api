@@ -15,8 +15,8 @@ record was found there, so they follow the specification alone; the section on t
 address endpoints this tenant has no permission for, so its specification does not list them.)
 
 Everything added is new surface, and existing signatures only gain optional parameters. The section
-on fixes below lists four changes in behaviour, two of which concern data: read it if you share a
-cache between clients or rely on a failed `create()` being repeated.
+on fixes below lists the changes in behaviour. Read it if you share a cache between clients, rely on a
+failed `create()` being repeated, download files, or build filters from values that may be null.
 
 ### Security: clients sharing a cache could read each other's data
 
@@ -30,8 +30,34 @@ own. Clients that never shared a cache were not affected.
 `bankTransactions()` and `sepaDirectDebitMandates()`, all new in this release, are never cached.
 `withoutCache()` does the same for any other resource, one call at a time.
 
+### Security: where the API token could leak
+
+- A redirect from https to http on the tenant's own host would have carried the token over an
+  unencrypted connection. Redirects are now followed to https only, and the token is removed from any
+  request that is not encrypted. weclapp does not redirect in normal operation.
+- The token no longer appears in the stack trace of an exception raised by the `WeclappConfig`
+  constructor, nor in `print_r()` or `var_dump()` of a client.
+
 ### Fixed: behaviour that changes
 
+- **A failed download raises an exception.** `getPdf()`, `documents()->download()` and every other
+  download returned the text of a 4xx or 5xx answer as if it were the file. They now raise the same
+  exceptions as any other request, and are repeated after a 429 or a 5xx.
+- **`filterIn()` and `FilterOperator::NOT_IN` work.** The values were sent separated by commas, which
+  weclapp rejects with HTTP 400. They are now sent as a JSON array.
+- **A filter with the value null raises an `InvalidArgumentException`.** The condition used to vanish,
+  and the query returned every record.
+- **A condition can be repeated.** Of two conditions with the same field and operator only the last was
+  sent. Now all of them are, except for `filterEq()`, where the last one still wins.
+- **`ensure()` and `ensureSubscription()` look past the cache.** With a cache configured, a second call
+  within five minutes created the attribute definition or the webhook again.
+- **A delete repeated after a server error counts as done when the record is gone.** It used to raise a
+  `NotFoundException`. A repeated update that ends in a version conflict now says that the first
+  attempt may have been stored, and `getPrevious()` returns the `ServerException`.
+- **`WECLAPP_MAX_RETRIES=0` switches retries off.** It was read as the default of 3.
+- **`ValidationException::getErrors()` always returns arrays.** If weclapp gave only an error text, the
+  entry was a plain string; the text is now under `detail`. The documented keys were wrong as well:
+  entries carry `location`, `title` and `detail`, not `field` and `message`.
 - **`create()` is no longer repeated after a server error.** A 5xx does not say whether weclapp had
   already stored the record, so the automatic retry could store it twice. The same goes for document
   uploads and `quotations()->convertToSalesOrder()`. Reads, updates and deletes are repeated as
@@ -45,7 +71,9 @@ own. Clients that never shared a cache were not affected.
   `optimistic_lock` now raises a `WeclappApiException` that carries it. An answer that names none is
   treated as a version conflict, as before.
 - **`documents()->withDryRun()` really is a dry run.** `update()` and `delete()` ignored the setting
-  on this one resource and changed or deleted the document.
+  on this one resource and changed or deleted the document. `upload()` and `uploadVersion()`, as well as
+  `quotations()->convertToSalesOrder()` and `customAttributeDefinitions()->updateOrder()`, have no dry
+  run in weclapp. They were carried out all the same and now raise a `LogicException`.
 
 `documents()->findByEntity()` now also honours the sort order of the query passed to it, which it
 silently dropped before.
@@ -64,6 +92,9 @@ compares the DTO of every resource with the specification, so that a field wecla
 
 Every date field of the DTOs added in this release has an accessor that returns a
 `DateTimeImmutable`, such as `PurchaseInvoiceDTO::getDueDate()`, next to the raw epoch milliseconds.
+
+These and all earlier accessors return UTC, in which most of weclapp's calendar dates read as the day
+before. That is unchanged, and now documented: see "Dates and Time Zones" in the README.
 
 ### Added: the seven lookup tables the DTOs already pointed at
 
@@ -430,14 +461,14 @@ Build the canonical browser detail-page URL for a weclapp entity, e.g. to store
 a clickable cross-link in an external system (mirrors Docbee's `webLink`). Pure
 URL builder: no HTTP call, no auth parameters in the URL.
 
-**URL format (verified live against the miralsoft tenant, 2026-06-12):**
+**URL format (verified live, 2026-06-12):**
 ```
 https://{tenant}.weclapp.com/app/{segment}/{id}
 ```
 Confirmed by opening the pages in a logged-in browser and matching the URL id
 against the API `id`:
-- `salesInvoice` RE28655 → `/app/sales-invoice/1000372` (DTO id 1000372 ✓)
-- `salesOrder` 4361 → `/app/sales-order/488081` (DTO id 488081 ✓)
+- `salesInvoice` → `/app/sales-invoice/{DTO id}`
+- `salesOrder` → `/app/sales-order/{DTO id}`
 
 > The weclapp **API does not expose a deep-link/url field** for salesOrder or
 > salesInvoice (checked in the spec and live on full records, no url/link value
@@ -457,8 +488,8 @@ against the API `id`:
   typed convenience wrappers
 
 ```php
-$client->salesOrders()->webUrl($order->id);     // https://…/app/sales-order/488081
-$client->salesInvoices()->webUrl($invoice->id); // https://…/app/sales-invoice/1000372
+$client->salesOrders()->webUrl($order->id);     // https://…/app/sales-order/7000006
+$client->salesInvoices()->webUrl($invoice->id); // https://…/app/sales-invoice/7000005
 $client->webUrl('salesOrder', $id);             // generic
 ```
 
@@ -488,7 +519,7 @@ available is a random token embedded in the subscribed URL.
 The same logged delivery confirmed the exact payload structure:
 
 ```json
-{"entityId":"975300","entityName":"contact","type":"UPDATE"}
+{"entityId":"7000001","entityName":"contact","type":"UPDATE"}
 ```
 
 Key finding: the action field is named **`type`** (not `eventType` as previously
@@ -746,7 +777,7 @@ Felder"), managing the **definitions** (the field schema) and reading/writing
 `setCustomFieldValue` / `getCustomFieldValue` ergonomics.
 
 **All behaviours verified live against the miralsoft tenant** (definition
-`docbeeTicketId`, id=998852, STRING, scoped to salesOrder):
+`docbeeTicketId`, id=7000009, STRING, scoped to salesOrder):
 ensure idempotency, atomic create-with-value + read-back, update-existing + read-back.
 
 **New files:**
@@ -1387,7 +1418,7 @@ data error in any downstream system.
   `ContactDTO` objects.
 
   **Background:** The weclapp API embeds contacts in a customer response as stubs,
-  `[{"id": "975300"}]`, with no other fields populated. Filtering via
+  `[{"id": "7000001"}]`, with no other fields populated. Filtering via
   `parentPartyId-eq` does not work either, because weclapp returns contact objects with
   `parentPartyId: null` even when the contact is linked to a parent organisation.
   Loading each contact individually by ID via `find()` is the only reliable approach.
@@ -1714,7 +1745,7 @@ Any field that was not in the spec has been removed from the corresponding DTO.
   - `findByEntityAndType(string $entityId, string $entityName, DocumentType $type): array<DocumentDTO>`
   - `findCancellationDocument(string $salesInvoiceId): ?DocumentDTO`, find the `SALES_INVOICE_CANCELLATION` attachment
   - `find(string $id): DocumentDTO`, fetch a single document (ID is URL-encoded automatically)
-  - `download(string $id): string`, download binary content; handles compound IDs like `salesInvoice.926104.926166`
+  - `download(string $id): string`, download binary content; handles compound IDs like `salesInvoice.7000002.7000003`
   - `downloadCancellationInvoice(string $salesInvoiceId): ?string`, combined lookup + download
   - `upload(string $entityId, string $entityName, string $name, string $binary, ?DocumentType $type, string $description, string $contentType): DocumentDTO`
   - `uploadVersion(string $id, string $binary, string $comment, string $contentType): DocumentDTO`

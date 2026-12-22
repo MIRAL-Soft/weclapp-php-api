@@ -169,4 +169,39 @@ class WeclappConfigTest extends TestCase
         putenv('WECLAPP_TENANT');
         putenv('WECLAPP_TOKEN');
     }
+
+    public function test_from_env_reads_zero_retries_as_zero(): void
+    {
+        $names  = ['WECLAPP_TENANT' => 'test', 'WECLAPP_TOKEN' => 'fake-value', 'WECLAPP_MAX_RETRIES' => '0'];
+        $before = array_map(getenv(...), array_combine(array_keys($names), array_keys($names)));
+
+        try {
+            foreach ($names as $name => $value) {
+                putenv("$name=$value");
+            }
+            self::assertSame(0, WeclappConfig::fromEnv()->getMaxRetries());
+
+            putenv('WECLAPP_MAX_RETRIES=');
+            self::assertSame(3, WeclappConfig::fromEnv()->getMaxRetries());
+        } finally {
+            foreach ($before as $name => $value) {
+                putenv($value === false ? $name : "$name=$value");
+            }
+        }
+    }
+
+    public function test_the_token_does_not_appear_in_a_stack_trace(): void
+    {
+        $before = ini_set('zend.exception_ignore_args', '0');
+
+        try {
+            new WeclappConfig(tenant: 'not a tenant', token: 'fake-value');
+            self::fail('no exception');
+        } catch (\InvalidArgumentException $e) {
+            self::assertArrayHasKey('args', $e->getTrace()[0], 'the trace has to carry arguments for this to say anything');
+            self::assertStringNotContainsString('fake-value', print_r($e->getTrace()[0], true));
+        } finally {
+            ini_set('zend.exception_ignore_args', (string) $before);
+        }
+    }
 }

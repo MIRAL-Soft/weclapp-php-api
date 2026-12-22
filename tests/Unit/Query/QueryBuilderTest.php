@@ -166,7 +166,8 @@ class QueryBuilderTest extends TestCase
             ->filterIn('status', ['OPEN', 'CONFIRMED'])
             ->build();
 
-        self::assertStringContainsString('status-in=OPEN%2CCONFIRMED', $query);
+        // A comma-separated list is answered with HTTP 400 by the live API, a JSON array is accepted.
+        self::assertStringContainsString('status-in=["OPEN","CONFIRMED"]&', urldecode($query));
     }
 
     public function test_build_for_count_excludes_pagination(): void
@@ -211,7 +212,7 @@ class QueryBuilderTest extends TestCase
             ->filter('status', \miralsoft\weclapp\api\Query\FilterOperator::NOT_IN, ['CANCELLED', 'VOID'])
             ->build();
 
-        self::assertStringContainsString('status-notin=', $query);
+        self::assertStringContainsString('status-notin=["CANCELLED","VOID"]&', urldecode($query));
     }
 
     /**
@@ -258,5 +259,52 @@ class QueryBuilderTest extends TestCase
         $result  = $builder->filterEq('active', true);
 
         self::assertSame($builder, $result);
+    }
+
+    public function test_a_list_takes_enums_booleans_and_numbers_and_may_be_empty(): void
+    {
+        $query = QueryBuilder::new()
+            ->filterIn('a', [\miralsoft\weclapp\api\Enum\CustomAttributeType::String, true, 7])
+            ->filterIn('b', [])
+            ->buildForCount();
+
+        self::assertSame('?a-in=["STRING","true","7"]&b-in=[]', urldecode($query));
+    }
+
+    /**
+     * Sent without its value, the condition would be lost and the query would return everything.
+     */
+    public function test_a_null_value_is_refused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('customerId');
+
+        QueryBuilder::new()->filterEq('customerId', null);
+    }
+
+    public function test_a_null_inside_a_list_is_refused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        QueryBuilder::new()->filterIn('customerId', ['1', null]);
+    }
+
+    /**
+     * The live API applies both conditions when a parameter is sent twice.
+     */
+    public function test_a_repeated_condition_is_sent_as_well(): void
+    {
+        self::assertSame(
+            '?status-ne=NEW&status-ne=VOID',
+            QueryBuilder::new()->filterNeq('status', 'NEW')->filterNeq('status', 'VOID')->buildForCount(),
+        );
+    }
+
+    public function test_a_second_eq_on_a_field_replaces_the_first(): void
+    {
+        self::assertSame(
+            '?status-eq=VOID',
+            QueryBuilder::new()->filterEq('status', 'NEW')->filterEq('status', 'VOID')->buildForCount(),
+        );
     }
 }

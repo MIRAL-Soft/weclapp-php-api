@@ -11,6 +11,9 @@ use miralsoft\weclapp\api\DTO\UserDTO;
  *
  * A weclapp user account, the thing every responsibleUserId points at.
  *
+ * The specification lists no delete operation for it. The inherited
+ * methods still exist and pass on whatever the API answers.
+ *
  * Endpoint: /api/v2/user
  *
  * @extends AbstractResource<\miralsoft\weclapp\api\DTO\UserDTO>

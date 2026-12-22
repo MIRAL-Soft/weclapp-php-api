@@ -13,6 +13,9 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  *
  * The movements on the tenant's bank accounts, as the bank delivered them.
  *
+ * The specification lists no create or update operation for it. The inherited
+ * methods still exist and pass on whatever the API answers.
+ *
  * Endpoint: /api/v2/bankTransaction
  *
  * @extends AbstractResource<\miralsoft\weclapp\api\DTO\BankTransactionDTO>

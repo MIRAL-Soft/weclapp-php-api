@@ -209,7 +209,8 @@ class CustomAttributeDefinitionResource extends AbstractResource
         string $label,
         CustomAttributeType $type = CustomAttributeType::String,
     ): CustomAttributeDefinitionDTO {
-        $existing = $this->findByKey($key, $entity);
+        // Past the cache: a result from before the definition was created would create it again.
+        $existing = $this->withoutCache()->findByKey($key, $entity);
 
         if ($existing !== null) {
             return $existing;
@@ -286,6 +287,7 @@ class CustomAttributeDefinitionResource extends AbstractResource
      * @param list<array{id: string, overrideGroupName?: string|null}> $order     Ordered definition entries.
      * @return list<CustomAttributeDefinitionOrderDTO>
      *
+     * @throws \LogicException In dry-run mode, which weclapp does not offer for this operation.
      * @throws \miralsoft\weclapp\api\Exception\ValidationException If the payload is rejected.
      * @throws WeclappApiException
      *
@@ -293,13 +295,15 @@ class CustomAttributeDefinitionResource extends AbstractResource
      * $client->customAttributeDefinitions()->updateOrder(
      *     CustomAttributeEntityType::SalesOrder,
      *     [
-     *         ['id' => '998852'],
-     *         ['id' => '214107', 'overrideGroupName' => 'Integration'],
+     *         ['id' => '7000009'],
+     *         ['id' => '7000008', 'overrideGroupName' => 'Integration'],
      *     ],
      * );
      */
     public function updateOrder(CustomAttributeEntityType|string $entityType, array $order): array
     {
+        $this->refuseDryRun(__FUNCTION__);
+
         $entityValue = $entityType instanceof CustomAttributeEntityType ? $entityType->value : $entityType;
 
         $data = $this->rateLimiter->execute(

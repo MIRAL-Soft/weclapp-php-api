@@ -496,9 +496,10 @@ final class WeclappClient
      *
      * @example Read the billing interval and next run of a customer's recurring invoices:
      * ```php
+     * $zone = new DateTimeZone('Europe/Berlin');   // the tenant's; dates come in UTC
      * foreach ($client->recurringInvoices()->findByCustomer($customerId) as $ri) {
      *     echo $ri->getCadenceLabel();              // "every 1 MONTHLY"
-     *     echo $ri->getNextInvoiceDate()?->format('Y-m-d');
+     *     echo $ri->getNextInvoiceDate()?->setTimezone($zone)->format('Y-m-d');
      *     foreach ($ri->recurringInvoiceItems as $item) {
      *         echo $item->title . ' × ' . $item->getQuantity();
      *     }
@@ -533,7 +534,7 @@ final class WeclappClient
      *
      * @example
      * $url = $client->webUrl('salesOrder', $order->id);
-     * // "https://miralsoft.weclapp.com/app/sales-order/488081"
+     * // "https://miralsoft.weclapp.com/app/sales-order/7000006"
      */
     public function webUrl(string $entityName, string $id): string
     {

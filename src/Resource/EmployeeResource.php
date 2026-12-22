@@ -14,6 +14,9 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  * The personnel records behind the user accounts. These carry personal data; see
  * {@see \miralsoft\weclapp\api\DTO\EmployeeDTO} for what that means in practice.
  *
+ * The specification lists no create, update or delete operation for it. The inherited
+ * methods still exist and pass on whatever the API answers.
+ *
  * Endpoint: /api/v2/employee
  *
  * @extends AbstractResource<\miralsoft\weclapp\api\DTO\EmployeeDTO>

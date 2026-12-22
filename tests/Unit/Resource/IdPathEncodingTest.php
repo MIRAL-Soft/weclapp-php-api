@@ -104,9 +104,9 @@ final class IdPathEncodingTest extends TestCase
     {
         $client = $this->makeClient([new Response(200, [], json_encode($this->articlePayload()))]);
 
-        $client->articles()->find('998421');
+        $client->articles()->find('7000004');
 
         $path = $this->mock->getLastRequest()->getUri()->getPath();
-        self::assertStringContainsString('/article/id/998421', $path);
+        self::assertStringContainsString('/article/id/7000004', $path);
     }
 }

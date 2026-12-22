@@ -14,6 +14,9 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  * The receivables side of the ledger: one item per invoice, carrying what is still
  * outstanding and the payments applied so far.
  *
+ * The specification lists no create, update or delete operation for it. The inherited
+ * methods still exist and pass on whatever the API answers.
+ *
  * Endpoint: /api/v2/salesOpenItem
  *
  * @extends AbstractResource<\miralsoft\weclapp\api\DTO\SalesOpenItemDTO>

@@ -18,8 +18,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Unit tests for RecurringInvoiceResource and its DTOs.
  *
- * Fixtures mirror the live miralsoft tenant structure (recurringInvoice 16142,
- * MONTHLY, interval=1, 3 items).
+ * The fixture has the fields of a live record. All its values are invented.
  */
 final class RecurringInvoiceResourceTest extends TestCase
 {
@@ -35,38 +34,38 @@ final class RecurringInvoiceResourceTest extends TestCase
         );
     }
 
-    private function recurringInvoicePayload(string $id = '16142'): array
+    private function recurringInvoicePayload(string $id = '7000011'): array
     {
         return [
             'id'                     => $id,
             'version'                => '5',
-            'createdDate'            => 1576843563276,
-            'lastModifiedDate'       => 1780281977110,
-            'recurringInvoiceNumber' => '1001',
-            'customerId'             => '9020',
+            'createdDate'            => 1700000000000,
+            'lastModifiedDate'       => 1700086400000,
+            'recurringInvoiceNumber' => 'RI-1',
+            'customerId'             => '7000012',
             'interval'               => 1,
             'intervalType'           => 'MONTHLY',
             'intervalDayOfMonth'     => 1,
-            'nextInvoiceDate'        => 1782856800000,
+            'nextInvoiceDate'        => 1767222000000,
             'desiredInvoiceStatus'   => 'OPEN_ITEM_CREATED',
-            'servicePeriodFromKey'   => 'LAST_RI_DATE_NEXT_START_OF_MONTH',
-            'servicePeriodToKey'     => 'NEXT_RI_DATE_LESS1',
-            'netAmount'              => '67',
-            'grossAmount'            => '79.73',
+            'servicePeriodFromKey'   => 'INVENTED_FROM_KEY',
+            'servicePeriodToKey'     => 'INVENTED_TO_KEY',
+            'netAmount'              => '100',
+            'grossAmount'            => '119',
             'sentToRecipient'        => true,
             'recurringInvoiceItems'  => [
                 [
-                    'id'             => '330203',
+                    'id'             => '7000010',
                     'version'        => '1',
-                    'articleId'      => '307203',
+                    'articleId'      => '7000007',
                     'positionNumber' => 2,
-                    'title'          => 'E-Mail-Archivierung',
+                    'title'          => 'Beispielartikel',
                     'quantity'       => '1',
-                    'unitId'         => '2220',
-                    'unitPrice'      => '7.5',
-                    'netAmount'      => '7.5',
-                    'grossAmount'    => '8.93',
-                    'taxId'          => '2181',
+                    'unitId'         => '7000013',
+                    'unitPrice'      => '12.5',
+                    'netAmount'      => '12.5',
+                    'grossAmount'    => '14.88',
+                    'taxId'          => '7000014',
                     'itemType'       => 'DEFAULT',
                 ],
             ],
@@ -80,8 +79,8 @@ final class RecurringInvoiceResourceTest extends TestCase
     {
         $ri = RecurringInvoiceDTO::fromArray($this->recurringInvoicePayload());
 
-        self::assertSame('1001', $ri->recurringInvoiceNumber);
-        self::assertSame('9020', $ri->customerId);
+        self::assertSame('RI-1', $ri->recurringInvoiceNumber);
+        self::assertSame('7000012', $ri->customerId);
         self::assertSame(1, $ri->interval);
         self::assertSame('MONTHLY', $ri->intervalType);
         self::assertSame(RecurringInvoiceIntervalType::Monthly, $ri->getIntervalType());
@@ -111,15 +110,26 @@ final class RecurringInvoiceResourceTest extends TestCase
         $ri = RecurringInvoiceDTO::fromArray($this->recurringInvoicePayload());
 
         // Assert via timestamp to stay timezone-independent (epoch ms / 1000).
-        self::assertSame(intdiv(1782856800000, 1000), $ri->getNextInvoiceDate()?->getTimestamp());
+        self::assertSame(intdiv(1767222000000, 1000), $ri->getNextInvoiceDate()?->getTimestamp());
+    }
+
+    /**
+     * weclapp stores the date as midnight in the tenant's time zone, 2026-01-01 in this fixture.
+     */
+    public function test_a_date_reads_as_the_day_weclapp_means_after_conversion(): void
+    {
+        $date = RecurringInvoiceDTO::fromArray($this->recurringInvoicePayload())->getNextInvoiceDate();
+
+        self::assertSame('2025-12-31 +00:00', $date?->format('Y-m-d P'));
+        self::assertSame('2026-01-01', $date->setTimezone(new \DateTimeZone('Europe/Berlin'))->format('Y-m-d'));
     }
 
     public function test_amounts_as_float(): void
     {
         $ri = RecurringInvoiceDTO::fromArray($this->recurringInvoicePayload());
 
-        self::assertSame(67.0, $ri->getNetAmount());
-        self::assertSame(79.73, $ri->getGrossAmount());
+        self::assertSame(100.0, $ri->getNetAmount());
+        self::assertSame(119.0, $ri->getGrossAmount());
     }
 
     public function test_items_are_typed(): void
@@ -129,9 +139,9 @@ final class RecurringInvoiceResourceTest extends TestCase
         self::assertCount(1, $ri->recurringInvoiceItems);
         $item = $ri->recurringInvoiceItems[0];
         self::assertInstanceOf(RecurringInvoiceItemDTO::class, $item);
-        self::assertSame('307203', $item->articleId);
+        self::assertSame('7000007', $item->articleId);
         self::assertSame(1.0, $item->getQuantity());
-        self::assertSame(7.5, $item->getUnitPrice());
+        self::assertSame(12.5, $item->getUnitPrice());
     }
 
     // ── Resource read operations ─────────────────────────────────────────────────
@@ -142,10 +152,10 @@ final class RecurringInvoiceResourceTest extends TestCase
             new Response(200, [], json_encode($this->recurringInvoicePayload())),
         ]);
 
-        $ri = $client->recurringInvoices()->find('16142');
+        $ri = $client->recurringInvoices()->find('7000011');
 
         self::assertInstanceOf(RecurringInvoiceDTO::class, $ri);
-        self::assertSame('1001', $ri->recurringInvoiceNumber);
+        self::assertSame('RI-1', $ri->recurringInvoiceNumber);
     }
 
     public function test_find_by_customer_returns_list(): void
@@ -154,10 +164,10 @@ final class RecurringInvoiceResourceTest extends TestCase
             new Response(200, [], json_encode(['result' => [$this->recurringInvoicePayload()]])),
         ]);
 
-        $list = $client->recurringInvoices()->findByCustomer('9020');
+        $list = $client->recurringInvoices()->findByCustomer('7000012');
 
         self::assertCount(1, $list);
-        self::assertSame('9020', $list[0]->customerId);
+        self::assertSame('7000012', $list[0]->customerId);
     }
 
     public function test_find_by_customer_returns_empty_for_empty_id_without_request(): void
@@ -173,10 +183,10 @@ final class RecurringInvoiceResourceTest extends TestCase
             new Response(200, [], json_encode(['result' => [$this->recurringInvoicePayload()]])),
         ]);
 
-        $ri = $client->recurringInvoices()->findByNumber('1001');
+        $ri = $client->recurringInvoices()->findByNumber('RI-1');
 
         self::assertNotNull($ri);
-        self::assertSame('1001', $ri->recurringInvoiceNumber);
+        self::assertSame('RI-1', $ri->recurringInvoiceNumber);
     }
 
     public function test_find_by_number_returns_null_when_missing(): void
@@ -208,7 +218,7 @@ final class RecurringInvoiceResourceTest extends TestCase
         $this->expectExceptionMessage('read-only');
 
         $client = $this->makeClient([]);
-        $client->recurringInvoices()->create(['customerId' => '9020']);
+        $client->recurringInvoices()->create(['customerId' => '7000012']);
     }
 
     public function test_update_throws_logic_exception(): void
@@ -216,7 +226,7 @@ final class RecurringInvoiceResourceTest extends TestCase
         $this->expectException(\LogicException::class);
 
         $client = $this->makeClient([]);
-        $client->recurringInvoices()->update('16142', ['interval' => 2]);
+        $client->recurringInvoices()->update('7000011', ['interval' => 2]);
     }
 
     public function test_delete_throws_logic_exception(): void
@@ -224,7 +234,7 @@ final class RecurringInvoiceResourceTest extends TestCase
         $this->expectException(\LogicException::class);
 
         $client = $this->makeClient([]);
-        $client->recurringInvoices()->delete('16142');
+        $client->recurringInvoices()->delete('7000011');
     }
 
     public function test_client_exposes_recurring_invoices_method(): void

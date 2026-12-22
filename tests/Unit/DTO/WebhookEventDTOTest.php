@@ -12,19 +12,19 @@ use PHPUnit\Framework\TestCase;
 /**
  * Unit tests for WebhookEventDTO.
  *
- * The fixture is the EXACT payload logged from a live weclapp delivery
- * (2026-06-11): {"entityId":"975300","entityName":"contact","type":"UPDATE"}
+ * The fixture has the exact form of a payload logged from a live weclapp delivery
+ * (2026-06-11). The id is invented.
  */
 final class WebhookEventDTOTest extends TestCase
 {
-    private const LIVE_PAYLOAD = '{"entityId":"975300","entityName":"contact","type":"UPDATE"}';
+    private const LIVE_PAYLOAD = '{"entityId":"7000001","entityName":"contact","type":"UPDATE"}';
 
     public function test_from_json_parses_live_confirmed_payload(): void
     {
         $event = WebhookEventDTO::fromJson(self::LIVE_PAYLOAD);
 
         self::assertNotNull($event);
-        self::assertSame('975300', $event->entityId);
+        self::assertSame('7000001', $event->entityId);
         self::assertSame('contact', $event->entityName);
         self::assertSame('UPDATE', $event->type);
     }

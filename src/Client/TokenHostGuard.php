@@ -9,7 +9,7 @@ use GuzzleHttp\Middleware;
 use Psr\Http\Message\RequestInterface;
 
 /**
- * Keeps the weclapp API token on the tenant host.
+ * Keeps the weclapp API token on the tenant host, and on an encrypted connection.
  *
  * The token travels in a custom "AuthenticationToken" header, which HttpClient installs as a
  * Guzzle default header, so it is attached to every request the client makes. Guzzle follows
@@ -20,7 +20,7 @@ use Psr\Http\Message\RequestInterface;
  *
  * The middleware is pushed onto the stack after the redirect middleware, which puts it below
  * that one once the stack is resolved. It therefore sees every request that actually goes out,
- * redirect hops included, and strips the token from any addressed elsewhere.
+ * redirect hops included, and strips the token from any addressed elsewhere or sent over plain http.
  *
  * The weclapp REST API does not redirect in normal operation: an invoice PDF download, the
  * largest response this library handles, answers 200 directly. The guard is there for the case
@@ -38,7 +38,7 @@ final class TokenHostGuard
     public const HEADER = 'AuthenticationToken';
 
     /**
-     * Build a Guzzle handler stack that drops the token header on requests to a foreign host.
+     * Build a Guzzle handler stack that drops the token header on requests to a foreign host or over plain http.
      *
      * @param string        $apiHost The tenant host, e.g. "example.weclapp.com".
      * @param callable|null $handler Optional inner handler. Tests pass a MockHandler here;
@@ -62,7 +62,8 @@ final class TokenHostGuard
     {
         return Middleware::mapRequest(
             static fn (RequestInterface $request): RequestInterface =>
-                strcasecmp($request->getUri()->getHost(), $apiHost) === 0
+                $request->getUri()->getScheme() === 'https'
+                    && strcasecmp($request->getUri()->getHost(), $apiHost) === 0
                     ? $request
                     : $request->withoutHeader(self::HEADER)
         );

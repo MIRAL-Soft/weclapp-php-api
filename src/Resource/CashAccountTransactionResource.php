@@ -13,6 +13,9 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  *
  * The movements booked on a cash register sheet.
  *
+ * The specification lists no update operation for it. The inherited
+ * methods still exist and pass on whatever the API answers.
+ *
  * Endpoint: /api/v2/cashAccountTransaction
  *
  * @extends AbstractResource<\miralsoft\weclapp\api\DTO\CashAccountTransactionDTO>

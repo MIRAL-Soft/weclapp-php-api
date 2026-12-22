@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace miralsoft\weclapp\api\Query;
 
+use BackedEnum;
 use DateTimeInterface;
+use InvalidArgumentException;
 
 /**
  * Fluent query builder for weclapp API v2 request parameters.
@@ -21,7 +23,7 @@ use DateTimeInterface;
  *     ->page(1)
  *     ->pageSize(50);
  *
- * // Produces: ?active-eq=1&company-ilike=acme&lastModifiedDate-gt=...&sort=company&page=1&pageSize=50
+ * // Produces: ?active-eq=true&company-ilike=acme&lastModifiedDate-gt=...&sort=company&page=1&pageSize=50
  *
  * @phpstan-consistent-constructor
  */
@@ -46,16 +48,31 @@ class QueryBuilder
     }
 
     /**
-     * Add a filter condition.
+     * Add a filter condition. All conditions have to be met.
+     *
+     * Conditions on the same field may be repeated, with the same operator as well. The exception is
+     * EQ: a second EQ on a field replaces the first, so that a builder can be reused with another value.
      *
      * @param string         $field    The API field name (e.g. "company", "lastModifiedDate").
      * @param FilterOperator $operator The comparison operator.
      * @param mixed          $value    The value to compare against.
      *                                 For IN/NOT_IN pass an array.
      *                                 For IS_NULL/NOT_NULL pass null or omit.
+     *
+     * @throws InvalidArgumentException If $value is or contains null where a value is needed. Sent
+     *                                  without its value the condition would be lost, and the query
+     *                                  would return every record.
      */
     public function filter(string $field, FilterOperator $operator, mixed $value = null): static
     {
+        if (!$operator->isUnary() && ($value === null || (is_array($value) && in_array(null, $value, true)))) {
+            throw new InvalidArgumentException(sprintf(
+                'The filter on "%s" needs a value, null given. To find records where the field is empty, '
+                . 'use FilterOperator::IS_NULL.',
+                $field,
+            ));
+        }
+
         $this->filters[] = [$field, $operator, $value];
 
         return $this;
@@ -120,7 +137,7 @@ class QueryBuilder
     }
 
     /**
-     * Shorthand for FilterOperator::IN (value is in list).
+     * Shorthand for FilterOperator::IN (value is in list). An empty list matches no record.
      *
      * @param list<mixed> $values
      */
@@ -243,7 +260,7 @@ class QueryBuilder
      */
     public function build(): string
     {
-        $params = $this->buildFilterParams();
+        $params = [];
 
         if (!empty($this->sorts)) {
             $params['sort'] = implode(',', $this->sorts);
@@ -252,7 +269,7 @@ class QueryBuilder
         $params['page']     = $this->page;
         $params['pageSize'] = $this->pageSize;
 
-        return '?' . http_build_query($params);
+        return '?' . implode('&', [...$this->buildFilterParts(), http_build_query($params)]);
     }
 
     /**
@@ -262,42 +279,51 @@ class QueryBuilder
      */
     public function buildForCount(): string
     {
-        $params = $this->buildFilterParams();
+        $parts = $this->buildFilterParts();
 
-        return empty($params) ? '' : ('?' . http_build_query($params));
+        return $parts === [] ? '' : ('?' . implode('&', $parts));
     }
 
     /**
-     * Build an array of filter key-value pairs from the registered filters.
+     * The filters as encoded "key=value" parts of a query string.
      *
-     * @return array<string, mixed>
+     * A list of parts rather than an array keyed by parameter name, because weclapp accepts the same
+     * parameter several times and applies each, as in status-ne=A&status-ne=B.
+     *
+     * @return list<string>
      */
-    private function buildFilterParams(): array
+    private function buildFilterParts(): array
     {
-        $params = [];
+        $parts = [];
 
-        foreach ($this->filters as [$field, $operator, $value]) {
-            $key = $field . $operator->value;
+        foreach ($this->filters as $i => [$field, $operator, $value]) {
+            $key   = $field . $operator->value;
+            $value = match (true) {
+                $operator->isUnary() => 'true',
+                // weclapp takes a list as a JSON array and rejects a comma-separated one with HTTP 400.
+                $operator->isList()  => json_encode(
+                    array_map(self::scalar(...), array_values((array) $value)),
+                    JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
+                ),
+                default              => self::scalar($value),
+            };
 
-            if ($operator->isUnary()) {
-                // IS NULL / NOT NULL: no value needed
-                $params[$key] = 'true';
-            } elseif ($operator->isList()) {
-                // IN / NOT IN: comma-separated list
-                $params[$key] = implode(',', array_map(
-                    static fn (mixed $v): string => (string) $v,
-                    (array) $value
-                ));
-            } elseif ($value instanceof \BackedEnum) {
-                $params[$key] = $value->value;
-            } elseif (is_bool($value)) {
-                $params[$key] = $value ? 'true' : 'false';
-            } else {
-                $params[$key] = $value;
-            }
+            $parts[$operator === FilterOperator::EQ ? $key : "$key#$i"] = http_build_query([$key => $value]);
         }
 
-        return $params;
+        return array_values($parts);
+    }
+
+    /**
+     * A filter value the way weclapp expects it in a query string.
+     */
+    private static function scalar(mixed $value): string
+    {
+        return match (true) {
+            $value instanceof BackedEnum => (string) $value->value,
+            is_bool($value)              => $value ? 'true' : 'false',
+            default                      => (string) $value,
+        };
     }
 
     /**

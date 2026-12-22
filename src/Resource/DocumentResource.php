@@ -19,7 +19,7 @@ use miralsoft\weclapp\api\Util\ResponseParser;
  * separately using entityId + entityName.
  *
  * Document IDs use a compound dot-notation format:
- *   {entityName}.{entityId}.{docId}   e.g. "salesInvoice.926104.926166"
+ *   {entityName}.{entityId}.{docId}   e.g. "salesInvoice.7000002.7000003"
  *
  * Typical usage for cancellation invoice download:
  *
@@ -118,7 +118,7 @@ class DocumentResource extends AbstractResource
     /**
      * Download the binary content of a document by its ID.
      *
-     * The document ID may contain dots (e.g. "salesInvoice.926104.926166"),
+     * The document ID may contain dots (e.g. "salesInvoice.7000002.7000003"),
      * it is URL-encoded automatically before building the request path.
      *
      * @param string $id The compound document ID.
@@ -127,7 +127,7 @@ class DocumentResource extends AbstractResource
      * @throws WeclappApiException
      *
      * @example
-     * $pdf = $client->documents()->download('salesInvoice.926104.926166');
+     * $pdf = $client->documents()->download('salesInvoice.7000002.7000003');
      * file_put_contents('storno.pdf', $pdf);
      */
     public function download(string $id): string
@@ -188,6 +188,7 @@ class DocumentResource extends AbstractResource
      * @param string       $contentType MIME type of the file. Default: application/octet-stream.
      * @return DocumentDTO             The newly created document.
      *
+     * @throws \LogicException     In dry-run mode, which weclapp does not offer for uploads.
      * @throws WeclappApiException
      *
      * @example
@@ -210,6 +211,8 @@ class DocumentResource extends AbstractResource
         string $description = '',
         string $contentType = 'application/octet-stream',
     ): DocumentDTO {
+        $this->refuseDryRun(__FUNCTION__);
+
         $params = [
             'entityId'   => $entityId,
             'entityName' => $entityName,
@@ -248,17 +251,18 @@ class DocumentResource extends AbstractResource
      * Adds a new version entry to the document's version history.
      * The document ID may contain dots: it is URL-encoded automatically.
      *
-     * @param string $id          The compound document ID (e.g. "salesInvoice.926104.926166").
+     * @param string $id          The compound document ID (e.g. "salesInvoice.7000002.7000003").
      * @param string $binary      Raw binary content of the new version.
      * @param string $comment     Optional comment for this version (shown in version history).
      * @param string $contentType MIME type of the file. Default: application/octet-stream.
      * @return DocumentDTO        The updated document with new version history entry.
      *
+     * @throws \LogicException     In dry-run mode, which weclapp does not offer for uploads.
      * @throws WeclappApiException
      *
      * @example
      * $updatedDoc = $client->documents()->uploadVersion(
-     *     id:          'salesInvoice.926104.926166',
+     *     id:          'salesInvoice.7000002.7000003',
      *     binary:      file_get_contents('new-version.pdf'),
      *     comment:     'Corrected amount',
      *     contentType: 'application/pdf',
@@ -270,6 +274,8 @@ class DocumentResource extends AbstractResource
         string $comment = '',
         string $contentType = 'application/octet-stream',
     ): DocumentDTO {
+        $this->refuseDryRun(__FUNCTION__);
+
         $queryString = $comment !== '' ? ('?' . http_build_query(['comment' => $comment])) : '';
 
         $response = $this->rateLimiter->execute(
@@ -296,7 +302,7 @@ class DocumentResource extends AbstractResource
      * {@inheritdoc}
      *
      * Overrides AbstractResource::find() to URL-encode the document ID,
-     * which may contain dots (e.g. "salesInvoice.926104.926166").
+     * which may contain dots (e.g. "salesInvoice.7000002.7000003").
      *
      * @return DocumentDTO
      */

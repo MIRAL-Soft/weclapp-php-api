@@ -131,4 +131,18 @@ class TokenHostGuardTest extends TestCase
             'HttpClient built a stack without the token guard',
         );
     }
+
+    public function test_the_token_is_not_sent_over_an_unencrypted_connection(): void
+    {
+        $history = [];
+        $this->send(TokenHostGuard::stack(self::TENANT_HOST, new MockHandler([
+            new Response(302, ['Location' => 'http://' . self::TENANT_HOST . '/invoice.pdf']),
+            new Response(200),
+        ])), $history);
+
+        self::assertCount(2, $history, 'the redirect was not followed');
+        self::assertTrue($history[0]['request']->hasHeader(TokenHostGuard::HEADER));
+        self::assertSame('http', $history[1]['request']->getUri()->getScheme());
+        self::assertFalse($history[1]['request']->hasHeader(TokenHostGuard::HEADER));
+    }
 }

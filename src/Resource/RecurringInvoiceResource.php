@@ -27,10 +27,11 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  *
  * @example List the billing interval of every recurring invoice:
  * ```php
+ * $zone = new DateTimeZone('Europe/Berlin');   // the tenant's; dates come in UTC
  * foreach ($client->recurringInvoices()->listAll() as $ri) {
  *     echo $ri->recurringInvoiceNumber
  *        . ': ' . $ri->getCadenceLabel()                       // "every 1 MONTHLY"
- *        . ', next ' . $ri->getNextInvoiceDate()?->format('Y-m-d')
+ *        . ', next ' . $ri->getNextInvoiceDate()?->setTimezone($zone)->format('Y-m-d')
  *        . PHP_EOL;
  * }
  * ```

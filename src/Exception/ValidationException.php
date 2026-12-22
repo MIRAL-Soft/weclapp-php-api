@@ -16,7 +16,7 @@ namespace miralsoft\weclapp\api\Exception;
  *     $client->customers()->create(['unknownField' => 'value']);
  * } catch (ValidationException $e) {
  *     foreach ($e->getErrors() as $error) {
- *         echo $error['field'] . ': ' . $error['message'];
+ *         echo ($error['location'] ?? '') . ': ' . ($error['detail'] ?? $error['title'] ?? '');
  *     }
  * }
  *
@@ -49,7 +49,9 @@ class ValidationException extends WeclappApiException
     /**
      * Returns the list of validation error details returned by the weclapp API.
      *
-     * Each entry typically contains a "field" key and a "message" key.
+     * weclapp sends entries with the keys "title", "detail", "location" (which field it is about),
+     * "instance" and "type", not every one of them each time. If it gives only an error text, there is
+     * one entry with that text under "detail".
      *
      * @return list<array<string, mixed>>
      */

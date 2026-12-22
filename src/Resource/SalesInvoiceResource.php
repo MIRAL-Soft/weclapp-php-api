@@ -51,7 +51,7 @@ class SalesInvoiceResource extends AbstractResource
      * cross-link in an external system.
      *
      * @param string $id The weclapp sales invoice id (`SalesInvoiceDTO::id`).
-     * @return string e.g. "https://miralsoft.weclapp.com/app/sales-invoice/1000372"
+     * @return string e.g. "https://miralsoft.weclapp.com/app/sales-invoice/7000005"
      *
      * @throws \InvalidArgumentException If $id is empty.
      *

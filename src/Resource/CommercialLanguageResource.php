@@ -11,6 +11,9 @@ use miralsoft\weclapp\api\DTO\CommercialLanguageDTO;
  *
  * A language documents can be issued in.
  *
+ * The specification lists no create, update or delete operation for it. The inherited
+ * methods still exist and pass on whatever the API answers.
+ *
  * Endpoint: /api/v2/commercialLanguage
  *
  * @extends AbstractResource<\miralsoft\weclapp\api\DTO\CommercialLanguageDTO>

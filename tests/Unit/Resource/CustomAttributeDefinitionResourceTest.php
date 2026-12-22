@@ -18,8 +18,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Unit tests for CustomAttributeDefinitionResource.
  *
- * Fixture values mirror the live miralsoft tenant response (definition
- * "docbeeTicketId", id=998852, STRING, entities=["salesOrder"]).
+ * The fixture has the form of a live response. The ids are invented.
  */
 final class CustomAttributeDefinitionResourceTest extends TestCase
 {
@@ -36,7 +35,7 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
     }
 
     private function definitionPayload(
-        string $id = '998852',
+        string $id = '7000009',
         string $key = 'docbeeTicketId',
         string $type = 'STRING',
         array $entities = ['salesOrder'],
@@ -64,7 +63,7 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
     {
         $dto = CustomAttributeDefinitionDTO::fromArray($this->definitionPayload());
 
-        self::assertSame('998852', $dto->id);
+        self::assertSame('7000009', $dto->id);
         self::assertSame('docbeeTicketId', $dto->attributeKey);
         self::assertSame('STRING', $dto->attributeType);
         self::assertSame(CustomAttributeType::String, $dto->getType());
@@ -87,7 +86,7 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
             new Response(200, [], json_encode($this->definitionPayload())),
         ]);
 
-        $def = $client->customAttributeDefinitions()->find('998852');
+        $def = $client->customAttributeDefinitions()->find('7000009');
 
         self::assertInstanceOf(CustomAttributeDefinitionDTO::class, $def);
         self::assertSame('docbeeTicketId', $def->attributeKey);
@@ -118,14 +117,14 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
         $def = $client->customAttributeDefinitions()->findByKey('docbeeTicketId', CustomAttributeEntityType::SalesOrder);
 
         self::assertNotNull($def);
-        self::assertSame('998852', $def->id);
+        self::assertSame('7000009', $def->id);
     }
 
     public function test_find_by_key_returns_null_when_entity_does_not_match(): void
     {
         $client = $this->makeClient([
             new Response(200, [], json_encode(['result' => [
-                $this->definitionPayload('998852', 'docbeeTicketId', 'STRING', ['article']),
+                $this->definitionPayload('7000009', 'docbeeTicketId', 'STRING', ['article']),
             ]])),
         ]);
 
@@ -151,7 +150,7 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
             CustomAttributeType::String,
         );
 
-        self::assertSame('998852', $def->id);
+        self::assertSame('7000009', $def->id);
     }
 
     public function test_ensure_creates_when_absent(): void
@@ -185,20 +184,20 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
     public function test_update_returns_typed_definition(): void
     {
         $client = $this->makeClient([
-            new Response(200, [], json_encode($this->definitionPayload('998852', 'docbeeTicketId'))),
+            new Response(200, [], json_encode($this->definitionPayload('7000009', 'docbeeTicketId'))),
         ]);
 
-        $def = $client->customAttributeDefinitions()->update('998852', ['label' => 'New Label']);
+        $def = $client->customAttributeDefinitions()->update('7000009', ['label' => 'New Label']);
 
         self::assertInstanceOf(CustomAttributeDefinitionDTO::class, $def);
-        self::assertSame('998852', $def->id);
+        self::assertSame('7000009', $def->id);
     }
 
     public function test_delete_issues_delete_request(): void
     {
         $client = $this->makeClient([new Response(204)]);
 
-        $client->customAttributeDefinitions()->delete('998852');
+        $client->customAttributeDefinitions()->delete('7000009');
         $this->addToAssertionCount(1);
     }
 
@@ -208,17 +207,17 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
     {
         $client = $this->makeClient([
             new Response(200, [], json_encode(['result' => [
-                ['id' => '998852'],
-                ['id' => '214107', 'overrideGroupName' => 'Integration'],
+                ['id' => '7000009'],
+                ['id' => '7000008', 'overrideGroupName' => 'Integration'],
             ]])),
         ]);
 
         $order = $client->customAttributeDefinitions()->readOrder(CustomAttributeEntityType::SalesOrder);
 
         self::assertCount(2, $order);
-        self::assertSame('998852', $order[0]->id);
+        self::assertSame('7000009', $order[0]->id);
         self::assertNull($order[0]->overrideGroupName);
-        self::assertSame('214107', $order[1]->id);
+        self::assertSame('7000008', $order[1]->id);
         self::assertSame('Integration', $order[1]->overrideGroupName);
     }
 
@@ -226,18 +225,18 @@ final class CustomAttributeDefinitionResourceTest extends TestCase
     {
         $client = $this->makeClient([
             new Response(200, [], json_encode(['result' => [
-                ['id' => '214107'],
-                ['id' => '998852'],
+                ['id' => '7000008'],
+                ['id' => '7000009'],
             ]])),
         ]);
 
         $order = $client->customAttributeDefinitions()->updateOrder(
             CustomAttributeEntityType::SalesOrder,
-            [['id' => '214107'], ['id' => '998852']],
+            [['id' => '7000008'], ['id' => '7000009']],
         );
 
         self::assertCount(2, $order);
-        self::assertSame('214107', $order[0]->id);
-        self::assertSame('998852', $order[1]->id);
+        self::assertSame('7000008', $order[0]->id);
+        self::assertSame('7000009', $order[1]->id);
     }
 }

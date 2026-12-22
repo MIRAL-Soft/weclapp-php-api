@@ -46,14 +46,14 @@ enum FilterOperator: string
     case LIKE = '-like';
 
     /**
-     * Value must be one of the given comma-separated list.
-     * Example: ?status-in=OPEN,CONFIRMED
+     * Value must be one of the given list, which is sent as a JSON array.
+     * Example, before URL encoding: ?status-in=["OPEN","CONFIRMED"]
      */
     case IN = '-in';
 
     /**
-     * Value must not be in the given comma-separated list.
-     * Example: ?status-notin=CANCELLED,VOID
+     * Value must not be in the given list, which is sent as a JSON array.
+     * Example, before URL encoding: ?status-notin=["CANCELLED","VOID"]
      *
      * The suffix has no hyphen before "in". weclapp ignores an operator it does not know
      * instead of rejecting it, so `-not-in` silently returned unfiltered results until 2.1.0.

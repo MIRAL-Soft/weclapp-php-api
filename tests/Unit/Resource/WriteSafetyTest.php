@@ -13,10 +13,14 @@ use miralsoft\weclapp\api\Client\HttpClient;
 use miralsoft\weclapp\api\Client\RateLimiter;
 use miralsoft\weclapp\api\Client\WeclappClient;
 use miralsoft\weclapp\api\Config\WeclappConfig;
+use miralsoft\weclapp\api\Exception\NotFoundException;
+use miralsoft\weclapp\api\Exception\OptimisticLockException;
 use miralsoft\weclapp\api\Exception\ServerException;
+use miralsoft\weclapp\api\Resource\CustomAttributeDefinitionResource;
 use miralsoft\weclapp\api\Resource\DocumentResource;
 use miralsoft\weclapp\api\Resource\PurchaseInvoiceResource;
 use miralsoft\weclapp\api\Resource\QuotationResource;
+use miralsoft\weclapp\api\Resource\TaskResource;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -138,5 +142,90 @@ final class WriteSafetyTest extends TestCase
         } finally {
             self::assertCount(1, $history);
         }
+    }
+
+    /**
+     * @return array<string, array{class-string, callable}>
+     */
+    public static function operationsWithoutDryRun(): array
+    {
+        return array_diff_key(self::creatingRequests(), ['create' => 1]) + [
+            'updateOrder' => [
+                CustomAttributeDefinitionResource::class,
+                static fn (CustomAttributeDefinitionResource $r) => $r->updateOrder('salesOrder', []),
+            ],
+        ];
+    }
+
+    /**
+     * @param class-string $class
+     */
+    #[DataProvider('operationsWithoutDryRun')]
+    public function test_an_operation_without_a_dry_run_is_refused_and_not_sent(string $class, callable $call): void
+    {
+        $history  = [];
+        $resource = new $class($this->http([new Response(200, [], '{}')], $history), new RateLimiter(0, 0));
+
+        try {
+            $call($resource->withDryRun());
+            self::fail('the operation has to be refused');
+        } catch (\LogicException $e) {
+            self::assertStringContainsString('dry run', $e->getMessage());
+        }
+
+        self::assertCount(0, $history);
+    }
+
+    /**
+     * @param list<int> $statuses
+     */
+    private function tasks(array $statuses): TaskResource
+    {
+        $history = [];
+        $answers = array_map(static fn (int $status): Response => new Response($status, [], '{}'), $statuses);
+
+        return new TaskResource($this->http($answers, $history), new RateLimiter(maxRetries: 3, baseDelayMs: 0));
+    }
+
+    public function test_a_conflict_after_a_repeated_update_says_that_the_first_attempt_may_have_been_stored(): void
+    {
+        try {
+            $this->tasks([502, 409])->update('1', ['version' => '1']);
+            self::fail('no exception');
+        } catch (OptimisticLockException $e) {
+            self::assertInstanceOf(ServerException::class, $e->getPrevious());
+            self::assertStringContainsString('HTTP 502', $e->getMessage());
+        }
+    }
+
+    public function test_an_ordinary_conflict_is_reported_as_before(): void
+    {
+        try {
+            $this->tasks([409])->update('1', ['version' => '1']);
+            self::fail('no exception');
+        } catch (OptimisticLockException $e) {
+            self::assertNull($e->getPrevious());
+        }
+    }
+
+    public function test_a_record_gone_after_a_repeated_delete_counts_as_deleted(): void
+    {
+        $this->expectNotToPerformAssertions();
+
+        $this->tasks([502, 404])->delete('1');
+    }
+
+    public function test_deleting_an_unknown_record_still_raises_an_exception(): void
+    {
+        $this->expectException(NotFoundException::class);
+
+        $this->tasks([404])->delete('1');
+    }
+
+    public function test_a_repeated_dry_run_delete_of_an_unknown_record_raises_an_exception(): void
+    {
+        $this->expectException(NotFoundException::class);
+
+        $this->tasks([502, 404])->withDryRun()->delete('1');
     }
 }
