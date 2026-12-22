@@ -7,9 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-Work towards covering the rest of the API. The specification this tenant is served describes 109
-entities, and 2.1.0 reached 13 of them. These batches take it to 56, which is every entity that
-tenant holds a record for.
+Work towards covering the rest of the API. The specification this tenant is served names 109
+entities, and 2.1.0 reached 13 of them. This release takes it to 96. For 38 of those no
+record was found there, so they follow the specification alone; the section on them says which.
 
 (2.1.0 shipped 16 resources; three of them, `purchaseOrder`, `shipment` and `recurringInvoice`,
 address endpoints this tenant has no permission for, so its specification does not list them.)
@@ -91,13 +91,12 @@ Amounts stay decimal strings, exactly as weclapp sends them, rather than being c
 
 All nine were read against a real tenant. `purchaseInvoice`, `purchaseOpenItem`, `paymentRun`, `paymentRunItem`,
 `sepaDirectDebitMandate`, `costCenter` and `costType` are deliberately **not** in this batch:
-that tenant holds no record of any of them, so their mapping could be written from the schema but
-not confirmed against data.
+that tenant holds no record of any of them, so they are listed further down, with the entities
+mapped from the specification alone.
 
-### Added: everything else the reference tenant could confirm
+### Added: nineteen more entities confirmed against live records
 
-Nineteen entities, which is every one left in the specification that holds a record in the
-reference tenant. What remains uncovered after this batch holds no data there at all.
+Each of these holds at least one record in the reference tenant.
 
 Six classification tables: `crmCallCategory`, `crmEventCategory`, `customerLeadLossReason`,
 `articleRating`, `partyRating` and `salesStage`. The first three share the shape of every other
@@ -140,7 +139,40 @@ caller, and no value from the real record went into a test fixture.
 One caution worth writing down. In the reference tenant weclapp cannot serve one of three
 `reminder` records: reading it by ID answers HTTP 500, and so does every list page that contains
 it, while the other two read back normally. That is a fault on weclapp's side, and the resource
-raises a `ServerException` rather than quietly returning a short list. The user filter it relies on was proved against `/reminder/count`, which answers normally.
+raises a `ServerException` rather than quietly returning a short list. The user filter it relies
+on was proved against `/reminder/count`, which answers normally.
+
+### Added: forty entities mapped from the specification
+
+`absenceType`, `approval`, `approvalGroup`, `approvalRule`, `archivedEmail`, `articleItemGroup`,
+`attendance`, `blanketSalesOrder`, `calendar`, `calendarEvent`, `campaign`, `campaignParticipant`,
+`comment`, `costCenter`, `costType`, `crmEvent`, `externalConnection`, `manufacturer`,
+`opportunity`, `paymentRun`, `paymentRunItem`, `performanceRecord`, `priceCalculationParameter`,
+`projectOrderStatusPage`, `purchaseInvoice`, `purchaseOpenItem`, `rebate`, `recordEmailingRule`,
+`remotePrintJob`, `salesChannel`, `salesTeam`, `sepaDirectDebitMandate`, `serviceQuota`,
+`shipmentMethod`, `tag`, `task`, `taskList`, `taskTemplate`, `timeRecord` and `workingTimeRule`.
+
+**No record of 38 of these was found in the reference tenant, so they were mapped from the
+specification and not confirmed against data.** Each DTO says so. For `comment` that rests on a
+sample, because weclapp does not count comments across a tenant. `archivedEmail` and
+`salesChannel` are the two exceptions; both were read live. The tests build their payloads from
+`openapi_v2.json` and check that every field it lists is carried, down through the nested objects.
+That shows the DTOs agree with the specification, not that weclapp's records do.
+
+Forty-six lookups beyond the usual CRUD, among them `purchaseOpenItems()->findOpen()`,
+`tasks()->findByAssignee()`, `timeRecords()->findBySalesOrderId()` and
+`opportunities()->findBySalesStageId()`. Every filter they send was checked against the live API,
+which answers HTTP 400 for a field name it does not know, even on an empty table.
+
+- `comments()` and `archivedEmails()` have `findByEntity()`, because the API refuses to list or count
+  either without the entity they belong to.
+- `salesChannels()` offers `findActive()` and `asMap()` and is not an `AbstractResource`: the API has
+  no list, no count and no access by ID for it.
+- `StatusChangeDTO` is shared by the four entities whose status history has exactly a status, a date
+  and a user.
+
+Not covered: thirteen entities with neither a schema nor a record to read, listed in the README, and
+the operations beyond reading and writing a record.
 
 ### Changed: `ArticlePriceDTO` can now name its article
 

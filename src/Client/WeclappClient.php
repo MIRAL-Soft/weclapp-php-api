@@ -6,23 +6,39 @@ namespace miralsoft\weclapp\api\Client;
 
 use GuzzleHttp\Client as GuzzleClient;
 use miralsoft\weclapp\api\Config\WeclappConfig;
+use miralsoft\weclapp\api\Resource\AbsenceTypeResource;
 use miralsoft\weclapp\api\Resource\AccountingTransactionResource;
+use miralsoft\weclapp\api\Resource\ApprovalGroupResource;
+use miralsoft\weclapp\api\Resource\ApprovalResource;
+use miralsoft\weclapp\api\Resource\ApprovalRuleResource;
+use miralsoft\weclapp\api\Resource\ArchivedEmailResource;
 use miralsoft\weclapp\api\Resource\ArticleCategoryResource;
+use miralsoft\weclapp\api\Resource\ArticleItemGroupResource;
 use miralsoft\weclapp\api\Resource\ArticlePriceResource;
 use miralsoft\weclapp\api\Resource\ArticleRatingResource;
 use miralsoft\weclapp\api\Resource\ArticleResource;
 use miralsoft\weclapp\api\Resource\ArticleSupplySourceResource;
+use miralsoft\weclapp\api\Resource\AttendanceResource;
 use miralsoft\weclapp\api\Resource\BankAccountResource;
 use miralsoft\weclapp\api\Resource\BankTransactionResource;
+use miralsoft\weclapp\api\Resource\BlanketSalesOrderResource;
 use miralsoft\weclapp\api\Resource\BusinessHolidaysResource;
+use miralsoft\weclapp\api\Resource\CalendarEventResource;
+use miralsoft\weclapp\api\Resource\CalendarResource;
+use miralsoft\weclapp\api\Resource\CampaignParticipantResource;
+use miralsoft\weclapp\api\Resource\CampaignResource;
 use miralsoft\weclapp\api\Resource\CashAccountResource;
 use miralsoft\weclapp\api\Resource\CashAccountSheetResource;
 use miralsoft\weclapp\api\Resource\CashAccountTransactionResource;
+use miralsoft\weclapp\api\Resource\CommentResource;
 use miralsoft\weclapp\api\Resource\CommercialLanguageResource;
 use miralsoft\weclapp\api\Resource\CompanySizeResource;
 use miralsoft\weclapp\api\Resource\ContactResource;
+use miralsoft\weclapp\api\Resource\CostCenterResource;
+use miralsoft\weclapp\api\Resource\CostTypeResource;
 use miralsoft\weclapp\api\Resource\CrmCallCategoryResource;
 use miralsoft\weclapp\api\Resource\CrmEventCategoryResource;
+use miralsoft\weclapp\api\Resource\CrmEventResource;
 use miralsoft\weclapp\api\Resource\CurrencyResource;
 use miralsoft\weclapp\api\Resource\CustomAttributeDefinitionResource;
 use miralsoft\weclapp\api\Resource\CustomerCategoryResource;
@@ -30,6 +46,7 @@ use miralsoft\weclapp\api\Resource\CustomerLeadLossReasonResource;
 use miralsoft\weclapp\api\Resource\CustomerResource;
 use miralsoft\weclapp\api\Resource\DocumentResource;
 use miralsoft\weclapp\api\Resource\EmployeeResource;
+use miralsoft\weclapp\api\Resource\ExternalConnectionResource;
 use miralsoft\weclapp\api\Resource\FinancialYearResource;
 use miralsoft\weclapp\api\Resource\FulfillmentProviderResource;
 use miralsoft\weclapp\api\Resource\LeadRatingResource;
@@ -37,37 +54,60 @@ use miralsoft\weclapp\api\Resource\LeadSourceResource;
 use miralsoft\weclapp\api\Resource\LedgerAccountResource;
 use miralsoft\weclapp\api\Resource\LegalFormResource;
 use miralsoft\weclapp\api\Resource\MailTemplateResource;
+use miralsoft\weclapp\api\Resource\ManufacturerResource;
 use miralsoft\weclapp\api\Resource\NotificationResource;
 use miralsoft\weclapp\api\Resource\NumberRangeResource;
 use miralsoft\weclapp\api\Resource\NumberRangeValueResource;
+use miralsoft\weclapp\api\Resource\OpportunityResource;
 use miralsoft\weclapp\api\Resource\PartyRatingResource;
 use miralsoft\weclapp\api\Resource\PartyResource;
 use miralsoft\weclapp\api\Resource\PaymentMethodResource;
+use miralsoft\weclapp\api\Resource\PaymentRunItemResource;
+use miralsoft\weclapp\api\Resource\PaymentRunResource;
+use miralsoft\weclapp\api\Resource\PerformanceRecordResource;
+use miralsoft\weclapp\api\Resource\PriceCalculationParameterResource;
+use miralsoft\weclapp\api\Resource\ProjectOrderStatusPageResource;
+use miralsoft\weclapp\api\Resource\PurchaseInvoiceResource;
+use miralsoft\weclapp\api\Resource\PurchaseOpenItemResource;
 use miralsoft\weclapp\api\Resource\PurchaseOrderResource;
 use miralsoft\weclapp\api\Resource\QuantityUnitResource;
 use miralsoft\weclapp\api\Resource\QuotationResource;
+use miralsoft\weclapp\api\Resource\RebateResource;
+use miralsoft\weclapp\api\Resource\RecordEmailingRuleResource;
 use miralsoft\weclapp\api\Resource\RecurringInvoiceResource;
 use miralsoft\weclapp\api\Resource\RegionResource;
 use miralsoft\weclapp\api\Resource\ReminderResource;
+use miralsoft\weclapp\api\Resource\RemotePrintJobResource;
+use miralsoft\weclapp\api\Resource\SalesChannelResource;
 use miralsoft\weclapp\api\Resource\SalesInvoiceResource;
 use miralsoft\weclapp\api\Resource\SalesOpenItemResource;
 use miralsoft\weclapp\api\Resource\SalesOrderResource;
 use miralsoft\weclapp\api\Resource\SalesStageResource;
+use miralsoft\weclapp\api\Resource\SalesTeamResource;
 use miralsoft\weclapp\api\Resource\SectorResource;
+use miralsoft\weclapp\api\Resource\SepaDirectDebitMandateResource;
+use miralsoft\weclapp\api\Resource\ServiceQuotaResource;
+use miralsoft\weclapp\api\Resource\ShipmentMethodResource;
 use miralsoft\weclapp\api\Resource\ShipmentResource;
 use miralsoft\weclapp\api\Resource\ShippingCarrierResource;
 use miralsoft\weclapp\api\Resource\SupplierResource;
+use miralsoft\weclapp\api\Resource\TagResource;
+use miralsoft\weclapp\api\Resource\TaskListResource;
+use miralsoft\weclapp\api\Resource\TaskResource;
+use miralsoft\weclapp\api\Resource\TaskTemplateResource;
 use miralsoft\weclapp\api\Resource\TaxDeterminationRuleResource;
 use miralsoft\weclapp\api\Resource\TaxResource;
 use miralsoft\weclapp\api\Resource\TermOfPaymentResource;
 use miralsoft\weclapp\api\Resource\TicketPoolingGroupResource;
 use miralsoft\weclapp\api\Resource\TicketResource;
+use miralsoft\weclapp\api\Resource\TimeRecordResource;
 use miralsoft\weclapp\api\Resource\TitleResource;
 use miralsoft\weclapp\api\Resource\TranslationResource;
 use miralsoft\weclapp\api\Resource\UserResource;
 use miralsoft\weclapp\api\Resource\UserRoleResource;
 use miralsoft\weclapp\api\Resource\WebhookResource;
 use miralsoft\weclapp\api\Resource\WorkScheduleProfileResource;
+use miralsoft\weclapp\api\Resource\WorkingTimeRuleResource;
 use miralsoft\weclapp\api\Util\WebUrlBuilder;
 use Psr\Log\LoggerInterface;
 use Psr\SimpleCache\CacheInterface;
@@ -949,5 +989,485 @@ final class WeclappClient
     public function ticketPoolingGroups(): TicketPoolingGroupResource
     {
         return new TicketPoolingGroupResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `absenceType`.
+     *
+     * A kind of absence, such as leave or sickness, and how it counts.
+     *
+     * Endpoint: /api/v2/absenceType
+     */
+    public function absenceTypes(): AbsenceTypeResource
+    {
+        return new AbsenceTypeResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `approval`.
+     *
+     * One approval process on one record, with the state of each approver.
+     *
+     * Endpoint: /api/v2/approval
+     */
+    public function approvals(): ApprovalResource
+    {
+        return new ApprovalResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `approvalGroup`.
+     *
+     * A named group of users who can approve.
+     *
+     * Endpoint: /api/v2/approvalGroup
+     */
+    public function approvalGroups(): ApprovalGroupResource
+    {
+        return new ApprovalGroupResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `approvalRule`.
+     *
+     * A rule saying which event needs whose approval.
+     *
+     * Endpoint: /api/v2/approvalRule
+     */
+    public function approvalRules(): ApprovalRuleResource
+    {
+        return new ApprovalRuleResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `archivedEmail`.
+     *
+     * An email weclapp has archived against a record.
+     *
+     * Endpoint: /api/v2/archivedEmail
+     */
+    public function archivedEmails(): ArchivedEmailResource
+    {
+        return new ArchivedEmailResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `articleItemGroup`.
+     *
+     * A named set of articles with quantities.
+     *
+     * Endpoint: /api/v2/articleItemGroup
+     */
+    public function articleItemGroups(): ArticleItemGroupResource
+    {
+        return new ArticleItemGroupResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `attendance`.
+     *
+     * One stretch of attendance of an employee, with its breaks.
+     *
+     * Endpoint: /api/v2/attendance
+     */
+    public function attendances(): AttendanceResource
+    {
+        return new AttendanceResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `blanketSalesOrder`.
+     *
+     * A blanket order for one article, released in parts.
+     *
+     * Endpoint: /api/v2/blanketSalesOrder
+     */
+    public function blanketSalesOrders(): BlanketSalesOrderResource
+    {
+        return new BlanketSalesOrderResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `calendar`.
+     *
+     * A calendar and who it is shared with.
+     *
+     * Endpoint: /api/v2/calendar
+     */
+    public function calendars(): CalendarResource
+    {
+        return new CalendarResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `calendarEvent`.
+     *
+     * One entry in a calendar, with its attendees.
+     *
+     * Endpoint: /api/v2/calendarEvent
+     */
+    public function calendarEvents(): CalendarEventResource
+    {
+        return new CalendarEventResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `campaign`.
+     *
+     * A marketing campaign, with what it is expected to cost and bring in.
+     *
+     * Endpoint: /api/v2/campaign
+     */
+    public function campaigns(): CampaignResource
+    {
+        return new CampaignResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `campaignParticipant`.
+     *
+     * The link between a campaign and one party.
+     *
+     * Endpoint: /api/v2/campaignParticipant
+     */
+    public function campaignParticipants(): CampaignParticipantResource
+    {
+        return new CampaignParticipantResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `comment`.
+     *
+     * A comment on a record.
+     *
+     * Endpoint: /api/v2/comment
+     */
+    public function comments(): CommentResource
+    {
+        return new CommentResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `costCenter`.
+     *
+     * A cost center.
+     *
+     * Endpoint: /api/v2/costCenter
+     */
+    public function costCenters(): CostCenterResource
+    {
+        return new CostCenterResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `costType`.
+     *
+     * A cost type.
+     *
+     * Endpoint: /api/v2/costType
+     */
+    public function costTypes(): CostTypeResource
+    {
+        return new CostTypeResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `crmEvent`.
+     *
+     * A logged contact with a party, such as a call or a letter.
+     *
+     * Endpoint: /api/v2/crmEvent
+     */
+    public function crmEvents(): CrmEventResource
+    {
+        return new CrmEventResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `externalConnection`.
+     *
+     * A connection to an outside system, such as a web shop.
+     *
+     * Endpoint: /api/v2/externalConnection
+     */
+    public function externalConnections(): ExternalConnectionResource
+    {
+        return new ExternalConnectionResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `manufacturer`.
+     *
+     * A manufacturer of articles.
+     *
+     * Endpoint: /api/v2/manufacturer
+     */
+    public function manufacturers(): ManufacturerResource
+    {
+        return new ManufacturerResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `opportunity`.
+     *
+     * A sales opportunity on its way through the pipeline.
+     *
+     * Endpoint: /api/v2/opportunity
+     */
+    public function opportunities(): OpportunityResource
+    {
+        return new OpportunityResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `paymentRun`.
+     *
+     * A payment run with the payments it is made of.
+     *
+     * Endpoint: /api/v2/paymentRun
+     */
+    public function paymentRuns(): PaymentRunResource
+    {
+        return new PaymentRunResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `paymentRunItem`.
+     *
+     * One payment within a payment run.
+     *
+     * Endpoint: /api/v2/paymentRunItem
+     */
+    public function paymentRunItems(): PaymentRunItemResource
+    {
+        return new PaymentRunItemResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `performanceRecord`.
+     *
+     * A record of work performed for a customer.
+     *
+     * Endpoint: /api/v2/performanceRecord
+     */
+    public function performanceRecords(): PerformanceRecordResource
+    {
+        return new PerformanceRecordResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `priceCalculationParameter`.
+     *
+     * The surcharges and margins a sales price is calculated with.
+     *
+     * Endpoint: /api/v2/priceCalculationParameter
+     */
+    public function priceCalculationParameters(): PriceCalculationParameterResource
+    {
+        return new PriceCalculationParameterResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `projectOrderStatusPage`.
+     *
+     * What the status page of a project order shows.
+     *
+     * Endpoint: /api/v2/projectOrderStatusPage
+     */
+    public function projectOrderStatusPages(): ProjectOrderStatusPageResource
+    {
+        return new ProjectOrderStatusPageResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `purchaseInvoice`.
+     *
+     * An invoice received from a supplier, with its items.
+     *
+     * Endpoint: /api/v2/purchaseInvoice
+     */
+    public function purchaseInvoices(): PurchaseInvoiceResource
+    {
+        return new PurchaseInvoiceResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `purchaseOpenItem`.
+     *
+     * A payable, with what is still outstanding on it.
+     *
+     * Endpoint: /api/v2/purchaseOpenItem
+     */
+    public function purchaseOpenItems(): PurchaseOpenItemResource
+    {
+        return new PurchaseOpenItemResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `rebate`.
+     *
+     * A rebate or surcharge, optionally limited to a customer, a channel or a period.
+     *
+     * Endpoint: /api/v2/rebate
+     */
+    public function rebates(): RebateResource
+    {
+        return new RebateResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `recordEmailingRule`.
+     *
+     * A rule saying which event sends which email.
+     *
+     * Endpoint: /api/v2/recordEmailingRule
+     */
+    public function recordEmailingRules(): RecordEmailingRuleResource
+    {
+        return new RecordEmailingRuleResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `remotePrintJob`.
+     *
+     * A document sent to a printer through weclapp OS.
+     *
+     * Endpoint: /api/v2/remotePrintJob
+     */
+    public function remotePrintJobs(): RemotePrintJobResource
+    {
+        return new RemotePrintJobResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `salesChannel`.
+     *
+     * The sales channels the tenant has switched on.
+     *
+     * Endpoint: /api/v2/salesChannel
+     */
+    public function salesChannels(): SalesChannelResource
+    {
+        return new SalesChannelResource($this->http, $this->rateLimiter);
+    }
+
+    /**
+     * Returns the resource for `salesTeam`.
+     *
+     * A named team of users in sales.
+     *
+     * Endpoint: /api/v2/salesTeam
+     */
+    public function salesTeams(): SalesTeamResource
+    {
+        return new SalesTeamResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `sepaDirectDebitMandate`.
+     *
+     * A SEPA direct debit mandate.
+     *
+     * Endpoint: /api/v2/sepaDirectDebitMandate
+     */
+    public function sepaDirectDebitMandates(): SepaDirectDebitMandateResource
+    {
+        return new SepaDirectDebitMandateResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `serviceQuota`.
+     *
+     * A prepaid amount of service time a customer can draw on.
+     *
+     * Endpoint: /api/v2/serviceQuota
+     */
+    public function serviceQuotas(): ServiceQuotaResource
+    {
+        return new ServiceQuotaResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `shipmentMethod`.
+     *
+     * A way of shipping.
+     *
+     * Endpoint: /api/v2/shipmentMethod
+     */
+    public function shipmentMethods(): ShipmentMethodResource
+    {
+        return new ShipmentMethodResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `tag`.
+     *
+     * A tag that can be put on records.
+     *
+     * Endpoint: /api/v2/tag
+     */
+    public function tags(): TagResource
+    {
+        return new TagResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `task`.
+     *
+     * A task, with its assignees and what it refers to.
+     *
+     * Endpoint: /api/v2/task
+     */
+    public function tasks(): TaskResource
+    {
+        return new TaskResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `taskList`.
+     *
+     * A named list of tasks.
+     *
+     * Endpoint: /api/v2/taskList
+     */
+    public function taskLists(): TaskListResource
+    {
+        return new TaskListResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `taskTemplate`.
+     *
+     * A template tasks are created from.
+     *
+     * Endpoint: /api/v2/taskTemplate
+     */
+    public function taskTemplates(): TaskTemplateResource
+    {
+        return new TaskTemplateResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `timeRecord`.
+     *
+     * Time booked by a user on a task, a ticket or an order.
+     *
+     * Endpoint: /api/v2/timeRecord
+     */
+    public function timeRecords(): TimeRecordResource
+    {
+        return new TimeRecordResource($this->http, $this->rateLimiter, $this->cache);
+    }
+
+    /**
+     * Returns the resource for `workingTimeRule`.
+     *
+     * A rule limiting working time, with the breaks it requires.
+     *
+     * Endpoint: /api/v2/workingTimeRule
+     */
+    public function workingTimeRules(): WorkingTimeRuleResource
+    {
+        return new WorkingTimeRuleResource($this->http, $this->rateLimiter, $this->cache);
     }
 }

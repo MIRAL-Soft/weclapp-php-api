@@ -166,6 +166,46 @@ $config = WeclappConfig::fromArray([
 | `$client->businessHolidays()` | `/businessHolidays` | Calendars of days that are not worked |
 | `$client->workScheduleProfiles()` | `/workScheduleProfile` | Weekly patterns of working hours |
 | `$client->ticketPoolingGroups()` | `/ticketPoolingGroup` | Groups of users who share tickets |
+| `$client->absenceTypes()` | `/absenceType` | A kind of absence, such as leave or sickness, and how it counts |
+| `$client->approvals()` | `/approval` | One approval process on one record, with the state of each approver |
+| `$client->approvalGroups()` | `/approvalGroup` | A named group of users who can approve |
+| `$client->approvalRules()` | `/approvalRule` | A rule saying which event needs whose approval |
+| `$client->archivedEmails()` | `/archivedEmail` | An email weclapp has archived against a record |
+| `$client->articleItemGroups()` | `/articleItemGroup` | A named set of articles with quantities |
+| `$client->attendances()` | `/attendance` | One stretch of attendance of an employee, with its breaks |
+| `$client->blanketSalesOrders()` | `/blanketSalesOrder` | A blanket order for one article, released in parts |
+| `$client->calendars()` | `/calendar` | A calendar and who it is shared with |
+| `$client->calendarEvents()` | `/calendarEvent` | One entry in a calendar, with its attendees |
+| `$client->campaigns()` | `/campaign` | A marketing campaign, with what it is expected to cost and bring in |
+| `$client->campaignParticipants()` | `/campaignParticipant` | The link between a campaign and one party |
+| `$client->comments()` | `/comment` | A comment on a record |
+| `$client->costCenters()` | `/costCenter` | A cost center |
+| `$client->costTypes()` | `/costType` | A cost type |
+| `$client->crmEvents()` | `/crmEvent` | A logged contact with a party, such as a call or a letter |
+| `$client->externalConnections()` | `/externalConnection` | A connection to an outside system, such as a web shop |
+| `$client->manufacturers()` | `/manufacturer` | A manufacturer of articles |
+| `$client->opportunities()` | `/opportunity` | A sales opportunity on its way through the pipeline |
+| `$client->paymentRuns()` | `/paymentRun` | A payment run with the payments it is made of |
+| `$client->paymentRunItems()` | `/paymentRunItem` | One payment within a payment run |
+| `$client->performanceRecords()` | `/performanceRecord` | A record of work performed for a customer |
+| `$client->priceCalculationParameters()` | `/priceCalculationParameter` | The surcharges and margins a sales price is calculated with |
+| `$client->projectOrderStatusPages()` | `/projectOrderStatusPage` | What the status page of a project order shows |
+| `$client->purchaseInvoices()` | `/purchaseInvoice` | An invoice received from a supplier, with its items |
+| `$client->purchaseOpenItems()` | `/purchaseOpenItem` | A payable, with what is still outstanding on it |
+| `$client->rebates()` | `/rebate` | A rebate or surcharge, optionally limited to a customer, a channel or a period |
+| `$client->recordEmailingRules()` | `/recordEmailingRule` | A rule saying which event sends which email |
+| `$client->remotePrintJobs()` | `/remotePrintJob` | A document sent to a printer through weclapp OS |
+| `$client->salesChannels()` | `/salesChannel/activeSalesChannels` | The sales channels the tenant has switched on |
+| `$client->salesTeams()` | `/salesTeam` | A named team of users in sales |
+| `$client->sepaDirectDebitMandates()` | `/sepaDirectDebitMandate` | A SEPA direct debit mandate |
+| `$client->serviceQuotas()` | `/serviceQuota` | A prepaid amount of service time a customer can draw on |
+| `$client->shipmentMethods()` | `/shipmentMethod` | A way of shipping |
+| `$client->tags()` | `/tag` | A tag that can be put on records |
+| `$client->tasks()` | `/task` | A task, with its assignees and what it refers to |
+| `$client->taskLists()` | `/taskList` | A named list of tasks |
+| `$client->taskTemplates()` | `/taskTemplate` | A template tasks are created from |
+| `$client->timeRecords()` | `/timeRecord` | Time booked by a user on a task, a ticket or an order |
+| `$client->workingTimeRules()` | `/workingTimeRule` | A rule limiting working time, with the breaks it requires |
 
 ---
 
@@ -1228,83 +1268,60 @@ library hydrates them into DTOs along with their parent: `FinancialYearDTO::$per
 Amounts come back as decimal **strings**, not floats, exactly as weclapp sends them. Keep them
 that way through any arithmetic that has to balance.
 
-> **What could not be confirmed.** `purchaseInvoice`, `purchaseOpenItem`, `paymentRun`,
-> `sepaDirectDebitMandate`, `costCenter` and `costType` hold no records in the reference tenant,
-> so they are not in this release. Everything listed above was read against real data.
+## Sales, Projects, Purchasing and Time
 
----
+These forty entities complete 2.2.0: the CRM pipeline, calendars, tasks and time records, purchase
+invoices and payment runs, approvals, and the remaining settings.
 
-## Catalogue, Staff and Settings
-
-2.2.0 also covers the remaining entities the reference tenant holds records for: prices and
-supplier offers, the tax determination rules, the classification tables, and the personnel,
-permission and messaging side.
+> **Mapped from the specification, not from data.** No record of 38 of them was found in the
+> reference tenant, so their DTOs follow the specification the live API serves and nothing more. The filters
+> below were checked against the live API, which rejects a field name it does not know; what a real
+> record looks like was not observed. If one of yours disagrees, please open an issue. The two
+> exceptions are `archivedEmail` and `salesChannel`, which were read live.
 
 ```php
-// Prices without their article. An article carries the same records inside it; this is the
-// cheap way to read one price, or to build a price list across articles.
-foreach ($client->articlePrices()->findByArticleId($article->id) as $price) {
-    echo "{$price->price} {$price->salesChannel} from {$price->priceScaleValue}\n";
+// Everything still outstanding towards suppliers.
+foreach ($client->purchaseOpenItems()->findOpen() as $item) {
+    echo "{$item->openItemNumber}: {$item->amountOpen}\n";
 }
 
-// What a supplier offers, with their own article number and their purchase prices.
-$source = $client->articleSupplySources()->findByArticleNumber('1000');
-echo count($source->articlePrices) . " purchase prices, lead time {$source->procurementLeadDays} days";
-
-// Which tax rate a record gets, read one side of the business at a time.
-foreach ($client->taxDeterminationRules()->findForSales() as $rule) {
-    echo "{$rule->dispatchCountryCode} -> {$rule->recipientCountryCode}: tax {$rule->taxId}\n";
+// Time booked on one order.
+$seconds = 0;
+foreach ($client->timeRecords()->findBySalesOrderId($order->id) as $record) {
+    $seconds += $record->durationSeconds;
 }
 
-// A phrase in every locale the tenant maintains.
-$phrase = $client->translations()->findByKey('ex store');
-foreach ($phrase->values as $value) {
-    echo "{$value->locale}: {$value->text}\n";
-}
+// Tasks assigned to one user.
+$tasks = $client->tasks()->findByAssignee($user->id);
 
-// The personnel record behind a user account.
-$employee = $client->employees()->findByUserId($order->responsibleUserId);
-echo $employee?->employeeNumber;
+// Comments and archived emails can only be listed for the record they belong to.
+$mails = $client->archivedEmails()->findByEntity($invoice->id, 'salesInvoice');
 
-// Messages this token's user has not read.
-foreach ($client->notifications()->findUnread() as $note) {
-    echo "{$note->title} ({$note->entityName} {$note->entityId})\n";
-}
+// Resolve the channel key other records carry.
+$channels = $client->salesChannels()->asMap();
+echo $channels[$price->salesChannel] ?? $price->salesChannel;
 ```
 
-More nested objects are hydrated along with their parent, for the same reason as in the finance
-group: the API has no endpoint of its own for them. They are `TranslationDTO::$values`,
-`ArticleSupplySourceDTO::$articlePrices`, `WorkScheduleProfileDTO::$workScheduleDays`,
-`BusinessHolidaysDTO::$businessTimesDayOffs`, `ReminderDTO::$recurringEvent`, and the two
-assignment lists on `EmployeeDTO`.
+Two resources behave differently from the rest:
 
-`ArticlePriceDTO` now carries `$articleId`. It is filled only when the price was read through
-`/articlePrice`; a price that travelled inside an article, or a purchase price inside a supply
-source, leaves it null, as it does `$salesChannel`. The property is appended to the end of the
-constructor with a default, so existing code that builds one keeps working unchanged.
+- `comments()` and `archivedEmails()`: without an entity the API answers HTTP 400, and so `list()`,
+  `listAll()` and `count()` raise a `ValidationException`. Use `findByEntity()`.
+- `salesChannels()` offers `findActive()` and `asMap()` only. The API has no list, no count and no
+  access by ID for this entity.
 
-Three of the new classification tables share the shape of every other simple lookup and extend
-`AbstractLookupDTO`. Three do not: `articleRating` and `partyRating` carry a description of what
-the grade means, and `salesStage` carries a win probability instead of an active flag and a sort
-position. Those three map the entity themselves, which is the rule the shared base documents.
+Where the specification lists no create, update or delete for an entity, its resource class says so.
 
-> **Personal data.** An `employee` record is personnel data: date and place of birth, religion,
-> tax and social security numbers, health insurance, private address and private contact
-> details. The library carries through whatever weclapp returns. Read it only where a task needs
-> it, and keep the record out of logs.
+Operations beyond reading and writing a record, such as `purchaseInvoice/id/{id}/createCreditNote`,
+`attendance/logOn` or `task/id/{id}/createPerformanceRecord`, are not covered yet.
 
-> **One weclapp fault worth knowing about.** In the reference tenant weclapp cannot serve one of
-> three `reminder` records: reading it by ID answers HTTP 500, and so does every list page that
-> contains it. `ReminderResource` raises a `ServerException` rather than quietly returning a
-> short list.
+> **Personal data.** Emails, comments, calendar entries, attendance, time records and SEPA mandates
+> describe people. Read them only where a task needs them, and keep them out of logs.
 
-> **What could not be confirmed.** Fifty further entities in the specification hold no record at
-> all in the reference tenant, among them `opportunity`, `campaign`, `task`, `timeRecord`,
-> `attendance`, `costCenter` and `purchaseInvoice`. Three more could not be counted there at
-> all: `archivedEmail` and `comment` answer the count endpoint with HTTP 400, and `salesChannel`
-> has none. None of the fifty-three is in this release. Everything listed above was read against
-> real data.
-
+> **Not covered.** Thirteen entities the specification names have neither a schema nor a record in
+> the reference tenant, so their fields would have to be guessed: `articleAccountingCode`,
+> `articleCategoryClassification`, `articleStatus`, `costCenterGroup`, `customerTopic`,
+> `customsTariffNumber`, `opportunityTopic`, `opportunityWinLossReason`, `personDepartment`,
+> `personRole`, `personalAccountingCode`, `placeOfService` and `salesChannelAccountingData`.
 
 ## Web UI Deep Links
 
