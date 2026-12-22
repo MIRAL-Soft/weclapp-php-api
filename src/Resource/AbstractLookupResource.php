@@ -45,7 +45,10 @@ abstract class AbstractLookupResource extends AbstractResource
      * Reads every entry, including the deactivated ones, because an older record may well
      * reference one of those and a map that silently omitted it would resolve to nothing.
      *
-     * @return array<string, string>
+     * PHP turns numeric string keys into integers, so the IDs come back as int when the map is
+     * iterated. Looking up by the string ID works as usual; cast to string before passing a key on.
+     *
+     * @return array<int|string, string>
      *
      * @throws WeclappApiException
      *

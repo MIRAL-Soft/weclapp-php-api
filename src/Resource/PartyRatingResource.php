@@ -43,7 +43,10 @@ class PartyRatingResource extends AbstractResource
      * Deactivated grades are included: a record graded before a grade was retired still
      * points at it, and a map that left it out would resolve to nothing.
      *
-     * @return array<string, string>
+     * PHP turns numeric string keys into integers, so the IDs come back as int when the map is
+     * iterated. Looking up by the string ID works as usual; cast to string before passing a key on.
+     *
+     * @return array<int|string, string>
      *
      * @throws WeclappApiException
      */

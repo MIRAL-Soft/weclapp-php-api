@@ -18,7 +18,8 @@ use miralsoft\weclapp\api\Query\QueryBuilder;
  * One caution from the reference tenant. weclapp cannot serve one of its three reminder records
  * in full: reading it by ID answers HTTP 500, and so does every list page that contains it. The
  * other two read back normally. The fault is on weclapp's side. This class raises a
- * ServerException rather than quietly returning a short answer.
+ * ServerException rather than quietly returning a short answer. It does so only after the usual
+ * retries, which take about seven seconds with the default settings.
  *
  * Endpoint: /api/v2/reminder
  *

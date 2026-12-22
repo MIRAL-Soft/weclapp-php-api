@@ -1191,6 +1191,9 @@ longer offered is deactivated rather than deleted, so a record written years ago
 at one, and a map that left it out would resolve it to nothing. `findActive()` is the one that
 filters, and it asks the API to do it rather than filtering afterwards.
 
+PHP turns numeric string keys into integers, so cast the key when you iterate over the map and pass
+it on: `$client->legalForms()->find((string) $id)`.
+
 > **Where the fields come from.** The specification describes none of these seven entities, so
 > their field set was read off live records rather than off the document. Everything here was
 > confirmed against a real tenant.
@@ -1207,8 +1210,10 @@ echo "{$tax->name}: {$tax->taxValue}% ({$tax->taxType})";   // "19% USt: 19 (VAL
 $term = $client->termsOfPayment()->find($invoice->termOfPaymentId);
 echo $term->dueDateOption;      // IMMEDIATE | PERIOD | FIX | END_OF_MONTH
 
-$owner = $client->users()->find($order->responsibleUserId);
-echo $owner->getFullName();     // falls back to the login name when no name is set
+if ($order->responsibleUserId !== null) {
+    $owner = $client->users()->find($order->responsibleUserId);
+    echo $owner->getFullName();     // falls back to the login name when no name is set
+}
 ```
 
 `taxes()`, `currencies()`, `paymentMethods()`, `termsOfPayment()`, `regions()`,
@@ -1240,7 +1245,8 @@ foreach ($client->salesOpenItems()->findOpen() as $item) {
 $account = $client->ledgerAccounts()->findByAccountNumber('4970');
 echo "{$account->accountNumber} {$account->description} ({$account->type})";
 
-// One journal entry with its debit and credit lines, which sum to zero.
+// One journal entry with its lines. Every amount is positive and debitCredit gives the side; the
+// debit total equals the credit total.
 $entry = $client->accountingTransactions()->findByTransactionNumber('10001');
 foreach ($entry->transactionDetails as $line) {
     echo "{$line->debitCredit} {$line->amount} to {$line->accountId}\n";
@@ -1267,6 +1273,76 @@ library hydrates them into DTOs along with their parent: `FinancialYearDTO::$per
 
 Amounts come back as decimal **strings**, not floats, exactly as weclapp sends them. Keep them
 that way through any arithmetic that has to balance.
+
+## Catalogue, Staff and Settings
+
+2.2.0 also covers these entities, all of them read against real records: prices and
+supplier offers, the tax determination rules, the classification tables, and the personnel,
+permission and messaging side.
+
+```php
+// Prices without their article. An article carries the same records inside it; this is the
+// cheap way to read one price, or to build a price list across articles.
+foreach ($client->articlePrices()->findByArticleId($article->id) as $price) {
+    echo "{$price->price} {$price->salesChannel} from {$price->priceScaleValue}\n";
+}
+
+// What a supplier offers, with their own article number and their purchase prices.
+// Several suppliers may use the same number, so this is a list.
+foreach ($client->articleSupplySources()->findByArticleNumber('1000') as $source) {
+    echo "{$source->supplierId}: " . count($source->articlePrices) . " purchase prices\n";
+}
+
+// Which tax rate a record gets, read one side of the business at a time.
+foreach ($client->taxDeterminationRules()->findForSales() as $rule) {
+    echo "{$rule->dispatchCountryCode} -> {$rule->recipientCountryCode}: tax {$rule->taxId}\n";
+}
+
+// A phrase in every locale the tenant maintains.
+$phrase = $client->translations()->findByKey('ex store');
+foreach ($phrase->values as $value) {
+    echo "{$value->locale}: {$value->text}\n";
+}
+
+// The personnel record behind a user account.
+if ($order->responsibleUserId !== null) {
+    $employee = $client->employees()->findByUserId($order->responsibleUserId);
+    echo $employee?->employeeNumber;
+}
+
+// Messages this token's user has not read.
+foreach ($client->notifications()->findUnread() as $note) {
+    echo "{$note->title} ({$note->entityName} {$note->entityId})\n";
+}
+```
+
+More nested objects are hydrated along with their parent, for the same reason as in the finance
+group: the API has no endpoint of its own for them. They are `TranslationDTO::$values`,
+`ArticleSupplySourceDTO::$articlePrices`, `WorkScheduleProfileDTO::$workScheduleDays`,
+`BusinessHolidaysDTO::$businessTimesDayOffs`, `ReminderDTO::$recurringEvent`, and the two
+assignment lists on `EmployeeDTO`.
+
+`ArticlePriceDTO` now carries `$articleId`. It is filled only when the price was read through
+`/articlePrice`; a price that travelled inside an article, or a purchase price inside a supply
+source, leaves it null, as it does `$salesChannel`. The property is appended to the end of the
+constructor with a default, so existing code that builds one keeps working unchanged.
+
+Three of the new classification tables share the shape of every other simple lookup and extend
+`AbstractLookupDTO`. Three do not: `articleRating` and `partyRating` carry a description of what
+the grade means, and `salesStage` carries a win probability instead of an active flag and a sort
+position. Those three map the entity themselves, which is the rule the shared base documents.
+
+> **Personal data.** An `employee` record is personnel data: date and place of birth, religion,
+> tax and social security numbers, health insurance, private address and private contact
+> details. The library carries through whatever weclapp returns. Read it only where a task needs
+> it, and keep the record out of logs.
+
+> **One weclapp fault worth knowing about.** In the reference tenant weclapp cannot serve one of
+> three `reminder` records: reading it by ID answers HTTP 500, and so does every list page that
+> contains it. `ReminderResource` raises a `ServerException` rather than quietly returning a
+> short list, after the usual retries, which take about seven seconds by default.
+
+---
 
 ## Sales, Projects, Purchasing and Time
 
@@ -1316,6 +1392,10 @@ Operations beyond reading and writing a record, such as `purchaseInvoice/id/{id}
 
 > **Personal data.** Emails, comments, calendar entries, attendance, time records and SEPA mandates
 > describe people. Read them only where a task needs them, and keep them out of logs.
+
+> **Untrusted HTML.** The body of an archived email was written by whoever sent it, and comments may
+> hold HTML as well. Sanitise `ArchivedEmailDTO::$body` and `CommentDTO::$htmlComment` before
+> showing them in a page.
 
 > **Not covered.** Thirteen entities the specification names have neither a schema nor a record in
 > the reference tenant, so their fields would have to be guessed: `articleAccountingCode`,
@@ -1394,7 +1474,8 @@ try {
     }
 
 } catch (OptimisticLockException $e) {
-    // HTTP 409: version conflict: record was changed by another process
+    // HTTP 409: version conflict: record was changed by another process. A 409 for any other
+    // reason weclapp names, e.g. "time booking disabled", raises a plain WeclappApiException.
     // Re-fetch the latest version and retry the update
     $fresh = $client->customers()->find($customerId);
     $client->customers()->update($customerId, [
@@ -1407,7 +1488,7 @@ try {
     echo 'Rate limited. Retry after: ' . $e->getRetryAfter() . 's';
 
 } catch (ServerException $e) {
-    // HTTP 5xx: weclapp server error (also auto-retried, see below)
+    // HTTP 5xx: weclapp server error (reads, updates and deletes are auto-retried, see below)
     echo 'weclapp server error (HTTP ' . $e->getStatusCode() . ')';
 
 } catch (WeclappApiException $e) {
@@ -1429,6 +1510,11 @@ Attempt 2 → wait  Retry-After × 2 seconds
 Attempt 3 → wait  Retry-After × 4 seconds
 Attempt 4 → throws RateLimitException / ServerException
 ```
+
+A request that creates something (`create()`, a document upload, `convertToSalesOrder()`) is not
+repeated after a 5xx. The error does not say whether weclapp had already stored the record, and a
+second attempt could store it twice. Check whether it exists before trying again. After a 429 it is
+repeated like any other request, because weclapp has not processed it.
 
 Configure the number of retries via `WeclappConfig`:
 
@@ -1535,7 +1621,22 @@ $articles = $client->articles()->listAll();
 // Invalidate after a write
 $client->articles()->create([...]);
 $client->articles()->clearCache(); // next listAll() will re-fetch
+
+// Read past the cache, and keep the result out of it
+$customers = $client->customers()->withoutCache()->listAll();
 ```
+
+`clearCache()` drops every cached result of the endpoint, filtered ones and those of lookup methods
+such as `findActive()` included. Pass a `QueryBuilder` to drop only the result of that query.
+
+Clients of different tenants or with different tokens can share one cache: each sees only its own
+entries.
+
+> **What ends up in the cache.** The cache holds complete records, unencrypted unless your cache
+> encrypts them. `employees()`, `attendances()`, `timeRecords()`, `calendarEvents()`,
+> `bankAccounts()`, `bankTransactions()` and `sepaDirectDebitMandates()` are therefore never
+> cached. Customers, contacts and invoices hold personal data too and are cached; use
+> `withoutCache()` where that is not acceptable.
 
 ---
 

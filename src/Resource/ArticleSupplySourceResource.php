@@ -37,20 +37,18 @@ class ArticleSupplySourceResource extends AbstractResource
     }
 
     /**
-     * The supply source carrying one supplier article number, or null when there is none.
+     * Every supply source carrying one supplier article number.
      *
-     * Nothing in the API says the number is unique. Where several supply sources carry the same
-     * one, this returns whichever weclapp lists first.
+     * A list, because the number is not unique: several suppliers may use the same one. Compare
+     * $supplierId to pick the right entry.
+     *
+     * @return list<ArticleSupplySourceDTO>
      *
      * @throws WeclappApiException
      */
-    public function findByArticleNumber(string $articleNumber): ?ArticleSupplySourceDTO
+    public function findByArticleNumber(string $articleNumber): array
     {
-        $result = $this->list(
-            QueryBuilder::new()->filterEq('articleNumber', $articleNumber)->pageSize(1)
-        );
-
-        /** @var ArticleSupplySourceDTO|null */
-        return $result->items[0] ?? null;
+        /** @var list<ArticleSupplySourceDTO> */
+        return $this->listAll(QueryBuilder::new()->filterEq('articleNumber', $articleNumber));
     }
 }

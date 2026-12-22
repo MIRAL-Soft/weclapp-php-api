@@ -222,7 +222,7 @@ class CatalogueResourcesTest extends TestCase
         $history = [];
         $client  = $this->makeClient([
             new Response(200, [], (string) json_encode(['result' => []])),
-            new Response(200, [], (string) json_encode(['result' => [['id' => '700032']]])),
+            new Response(200, [], (string) json_encode(['result' => [['id' => '700032'], ['id' => '700033']]])),
         ], $history);
 
         $client->articleSupplySources()->findBySupplierId('700031');
@@ -230,16 +230,19 @@ class CatalogueResourcesTest extends TestCase
 
         self::assertStringContainsString('supplierId-eq=700031', $this->query($history, 0));
         self::assertStringContainsString('articleNumber-eq=700001', $this->query($history, 1));
-        self::assertNotNull($found);
-        self::assertSame('700032', $found->id);
+        self::assertSame(
+            ['700032', '700033'],
+            array_column($found, 'id'),
+            'several suppliers may use the same number, and none of them may go missing',
+        );
     }
 
-    public function test_an_unknown_supplier_article_number_returns_null(): void
+    public function test_an_unknown_supplier_article_number_returns_an_empty_list(): void
     {
         $history = [];
         $client  = $this->clientForList([], $history);
 
-        self::assertNull($client->articleSupplySources()->findByArticleNumber('zzz'));
+        self::assertSame([], $client->articleSupplySources()->findByArticleNumber('zzz'));
     }
 
     public function test_a_translation_hydrates_one_entry_per_locale(): void

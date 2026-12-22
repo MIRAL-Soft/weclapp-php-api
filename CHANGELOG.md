@@ -14,6 +14,57 @@ record was found there, so they follow the specification alone; the section on t
 (2.1.0 shipped 16 resources; three of them, `purchaseOrder`, `shipment` and `recurringInvoice`,
 address endpoints this tenant has no permission for, so its specification does not list them.)
 
+Everything added is new surface, and existing signatures only gain optional parameters. The section
+on fixes below lists four changes in behaviour, two of which concern data: read it if you share a
+cache between clients or rely on a failed `create()` being repeated.
+
+### Security: clients sharing a cache could read each other's data
+
+The cache key held the resource and the query, but neither the tenant nor the token. Two clients of
+different tenants, or of different users of one tenant, that were given the same PSR-16 cache could
+therefore be served each other's `listAll()` results for up to five minutes. Both are now part of
+the key, hashed. Entries written by an earlier version are not read any more and expire on their
+own. Clients that never shared a cache were not affected.
+
+`employees()`, `attendances()`, `timeRecords()`, `calendarEvents()`, `bankAccounts()`,
+`bankTransactions()` and `sepaDirectDebitMandates()`, all new in this release, are never cached.
+`withoutCache()` does the same for any other resource, one call at a time.
+
+### Fixed: behaviour that changes
+
+- **`create()` is no longer repeated after a server error.** A 5xx does not say whether weclapp had
+  already stored the record, so the automatic retry could store it twice. The same goes for document
+  uploads and `quotations()->convertToSalesOrder()`. Reads, updates and deletes are repeated as
+  before, and so is everything after a 429. The `ServerException` now reaches the caller at once.
+- **`clearCache()` without an argument drops every cached result of the endpoint.** It used to drop
+  only the unfiltered `listAll()`, and left the results of filtered queries and of lookup methods in
+  place.
+- **An HTTP 409 that is not a version conflict no longer raises `OptimisticLockException`.** weclapp
+  also answers 409 when an operation is not possible, for example "time booking disabled", where
+  fetching the record again does not help. It names the reason, and any reason other than
+  `optimistic_lock` now raises a `WeclappApiException` that carries it. An answer that names none is
+  treated as a version conflict, as before.
+- **`documents()->withDryRun()` really is a dry run.** `update()` and `delete()` ignored the setting
+  on this one resource and changed or deleted the document.
+
+`documents()->findByEntity()` now also honours the sort order of the query passed to it, which it
+silently dropped before.
+
+### Added: fields three existing DTOs left out
+
+- `SalesInvoiceDTO::$recurringInvoiceId`, the recurring invoice an invoice was generated from.
+- Thirty fields on `RecurringInvoiceDTO`, among them the currency, the terms and method of payment
+  and both addresses, read off live records because the specification has no schema for the entity.
+- Fourteen fields on `CustomAttributeDefinitionDTO`, taken from the specification.
+
+All are appended with defaults, so code that builds these DTOs positionally keeps working. A test now
+compares the DTO of every resource with the specification, so that a field weclapp adds is noticed.
+
+### Added: date accessors on the new DTOs
+
+Every date field of the DTOs added in this release has an accessor that returns a
+`DateTimeImmutable`, such as `PurchaseInvoiceDTO::getDueDate()`, next to the raw epoch milliseconds.
+
 ### Added: the seven lookup tables the DTOs already pointed at
 
 `companySize`, `customerCategory`, `leadRating`, `leadSource`, `legalForm`, `sector` and `title`.
@@ -76,7 +127,7 @@ hydrated along with their parent rather than left as raw arrays: `FinancialYearD
 `CashAccountSheetDTO::$cashCountItems`. `CashAccountDTO::$cashAccountSheets`, which the API sends
 as bare `[{id}]` references, stays a raw list, as the other id-reference fields in the library do.
 
-Seven lookups beyond the usual CRUD, each sending a filter that was checked against the live
+Ten lookups beyond the usual CRUD, each sending a filter that was checked against the live
 tenant to be honoured rather than silently dropped:
 
 - `salesOpenItems()->findOpen()` and `findBySalesInvoiceId()`
@@ -89,10 +140,10 @@ tenant to be honoured rather than silently dropped:
 
 Amounts stay decimal strings, exactly as weclapp sends them, rather than being cast to float.
 
-All nine were read against a real tenant. `purchaseInvoice`, `purchaseOpenItem`, `paymentRun`, `paymentRunItem`,
-`sepaDirectDebitMandate`, `costCenter` and `costType` are deliberately **not** in this batch:
-that tenant holds no record of any of them, so they are listed further down, with the entities
-mapped from the specification alone.
+All nine were read against a real tenant. `purchaseInvoice`, `purchaseOpenItem`, `paymentRun`,
+`paymentRunItem`, `sepaDirectDebitMandate`, `costCenter` and `costType` are deliberately **not** in
+this batch: that tenant holds no record of any of them, so they are listed further down, with the
+entities mapped from the specification alone.
 
 ### Added: nineteen more entities confirmed against live records
 
@@ -121,7 +172,8 @@ Thirteen lookups beyond the usual CRUD, each sending a filter that was checked a
 tenant to be honoured rather than silently dropped:
 
 - `articlePrices()->findByArticleId()`
-- `articleSupplySources()->findBySupplierId()` and `findByArticleNumber()`
+- `articleSupplySources()->findBySupplierId()` and `findByArticleNumber()`, which returns a list,
+  because several suppliers may use the same number
 - `translations()->findByKey()`
 - `taxDeterminationRules()->findForSales()` and `findForPurchasing()`
 - `notifications()->findUnread()` and `reminders()->findByUserId()`
