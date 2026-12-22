@@ -44,70 +44,15 @@ use miralsoft\weclapp\api\Util\ResponseParser;
  */
 class DocumentResource extends AbstractResource
 {
+    /** @use FindsByEntity<\miralsoft\weclapp\api\DTO\DocumentDTO> */
+    use FindsByEntity;
+
     protected string $endpoint = 'document';
     protected string $dtoClass = DocumentDTO::class;
 
     // -------------------------------------------------------------------------
     // Query
     // -------------------------------------------------------------------------
-
-    /**
-     * Find all documents attached to a specific weclapp entity.
-     *
-     * This is the primary way to retrieve documents. Documents cannot be found
-     * by listing all documents. They must be queried by entity.
-     *
-     * @param string            $entityId   The weclapp UUID of the parent entity.
-     * @param string            $entityName The entity type name, e.g. "salesInvoice", "salesOrder", "customer".
-     * @param QueryBuilder|null $extra      Optional additional filters (e.g. sort order).
-     * @return list<DocumentDTO>
-     *
-     * @throws WeclappApiException
-     *
-     * @example
-     * $docs = $client->documents()->findByEntity($invoiceId, 'salesInvoice');
-     */
-    public function findByEntity(
-        string $entityId,
-        string $entityName,
-        ?QueryBuilder $extra = null,
-    ): array {
-        $all      = [];
-        $page     = 1;
-        $pageSize = 100;
-
-        // Build the static filter portion from the optional QueryBuilder once
-        // (buildForCount() emits only filter keys, e.g. "type-eq=INVOICE", never
-        //  page/pageSize, so there is no risk of overriding the pagination params)
-        $extraFragment = $extra !== null ? ltrim($extra->buildForCount(), '?') : '';
-
-        do {
-            $baseParams = http_build_query([
-                'entityId'   => $entityId,
-                'entityName' => $entityName,
-                'page'       => $page,
-                'pageSize'   => $pageSize,
-            ]);
-
-            $queryString = '?' . $baseParams . ($extraFragment !== '' ? '&' . $extraFragment : '');
-
-            $data = $this->rateLimiter->execute(
-                fn () => $this->http->get($this->endpoint, $queryString)
-            );
-
-            $rawItems = ResponseParser::extractList($data);
-            $items    = array_map(
-                static fn (array $item): DocumentDTO => DocumentDTO::fromArray($item),
-                $rawItems,
-            );
-
-            $all     = array_merge($all, $items);
-            $hasMore = count($items) >= $pageSize;
-            $page++;
-        } while ($hasMore);
-
-        return $all;
-    }
 
     /**
      * Find all documents of a specific type attached to an entity.
@@ -287,7 +232,8 @@ class DocumentResource extends AbstractResource
                 $queryString,
                 $binary,
                 $contentType,
-            )
+            ),
+            retryServerErrors: false, // a repeat could store the file twice
         );
 
         // POST /document/upload wraps result in {"result": {...}}
@@ -332,7 +278,8 @@ class DocumentResource extends AbstractResource
                 $queryString,
                 $binary,
                 $contentType,
-            )
+            ),
+            retryServerErrors: false, // a repeat could add the version twice
         );
 
         // POST /document/id/{id}/upload wraps result in {"result": {...}}
@@ -372,14 +319,8 @@ class DocumentResource extends AbstractResource
      */
     public function update(string $id, array $data): DocumentDTO
     {
-        $response = $this->rateLimiter->execute(
-            fn () => $this->http->put(
-                $this->idPath($id),
-                $data,
-            )
-        );
-
-        return DocumentDTO::fromArray($response);
+        /** @var DocumentDTO */
+        return parent::update($id, $data);
     }
 
     /**
@@ -389,8 +330,6 @@ class DocumentResource extends AbstractResource
      */
     public function delete(string $id): void
     {
-        $this->rateLimiter->execute(
-            fn () => $this->http->delete($this->idPath($id))
-        );
+        parent::delete($id);
     }
 }

@@ -26,6 +26,9 @@ class TimeRecordResource extends AbstractResource
     protected string $endpoint = 'timeRecord';
     protected string $dtoClass = TimeRecordDTO::class;
 
+    /** Sensitive records: never written to the cache. */
+    protected bool $cacheable = false;
+
     /**
      * Every time record of one user.
      *

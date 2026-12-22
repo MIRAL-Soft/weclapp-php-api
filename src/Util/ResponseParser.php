@@ -38,7 +38,8 @@ final class ResponseParser
      * @throws AuthenticationException  On HTTP 401.
      * @throws NotFoundException        On HTTP 404.
      * @throws ValidationException      On HTTP 400 with validation errors.
-     * @throws OptimisticLockException  On HTTP 409 (version conflict).
+     * @throws OptimisticLockException  On HTTP 409, unless weclapp names another reason than a
+     *                                  version conflict; that raises a WeclappApiException.
      * @throws RateLimitException       On HTTP 429.
      * @throws ServerException          On HTTP 5xx.
      * @throws WeclappApiException      On any other error status.
@@ -78,6 +79,12 @@ final class ResponseParser
         }
 
         if ($statusCode === 409) {
+            $reason = self::otherConflictReason($body);
+
+            if ($reason !== null) {
+                throw new WeclappApiException($reason, 409, $url, $body);
+            }
+
             throw new OptimisticLockException(
                 'Optimistic lock conflict: the record was modified by another process. Re-fetch and retry.',
                 409,
@@ -122,6 +129,32 @@ final class ResponseParser
         }
 
         return self::decodeJson($body, $url);
+    }
+
+    /**
+     * What weclapp gives as the reason for an HTTP 409 that is not a version conflict, or null when
+     * it is one.
+     *
+     * weclapp answers 409 as well when an operation is not possible in the current context, for
+     * example "time booking disabled". It names the kind of problem in "type", as a URI whose last
+     * segment is the one to evaluate, and has one of its own for version conflicts:
+     * "optimistic_lock". An answer that names no type is taken for a version conflict.
+     */
+    private static function otherConflictReason(string $body): ?string
+    {
+        $problem = json_decode($body, true);
+        $type    = is_array($problem) ? ($problem['type'] ?? null) : null;
+
+        if (!is_string($type) || !str_contains($type, '/errors/') || str_ends_with($type, '/optimistic_lock')) {
+            return null;
+        }
+
+        $parts = array_filter(
+            [$problem['title'] ?? null, $problem['detail'] ?? null],
+            static fn (mixed $part): bool => is_string($part) && $part !== '',
+        );
+
+        return 'weclapp refused the request (HTTP 409)' . ($parts !== [] ? ': ' . implode(': ', $parts) : '') . '.';
     }
 
     /**

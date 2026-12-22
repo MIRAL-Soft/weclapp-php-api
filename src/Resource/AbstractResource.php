@@ -53,6 +53,18 @@ abstract class AbstractResource
      */
     private bool $dryRun = false;
 
+    /** How long a listAll() result stays in the cache, in seconds. */
+    private const CACHE_TTL = 300;
+
+    /**
+     * Whether listAll() may store its results in the cache.
+     *
+     * Off for resources whose records are too sensitive to be written to a shared or on-disk cache
+     * without the caller knowing. For any other resource a caller can switch it off with
+     * withoutCache().
+     */
+    protected bool $cacheable = true;
+
     /**
      * @param HttpClient        $http        HTTP client for making requests.
      * @param RateLimiter       $rateLimiter Handles HTTP 429 retry logic.
@@ -135,6 +147,23 @@ abstract class AbstractResource
     public function isDryRun(): bool
     {
         return $this->dryRun;
+    }
+
+    /**
+     * Return a copy of this resource that neither reads from nor writes to the cache.
+     *
+     * For records that must not be stored outside weclapp, or for a read that has to be current.
+     * The original resource instance is never mutated.
+     *
+     * @example
+     * $customers = $client->customers()->withoutCache()->listAll();
+     */
+    public function withoutCache(): static
+    {
+        $clone            = clone $this;
+        $clone->cacheable = false;
+
+        return $clone;
     }
 
     /**
@@ -283,8 +312,8 @@ abstract class AbstractResource
     /**
      * Retrieve ALL records matching the query, automatically paginating through all pages.
      *
-     * Results are cached in PSR-16 if a cache was injected.
-     * Cache TTL is 5 minutes by default; override cacheKey() for custom control.
+     * If a PSR-16 cache was injected, the result is kept there for 5 minutes, except for resources
+     * that hold sensitive records (see $cacheable). Cached results are separate per tenant and token.
      *
      * WARNING: For large datasets this can result in many API requests.
      * Prefer list() with explicit pagination for better control.
@@ -297,11 +326,17 @@ abstract class AbstractResource
      */
     public function listAll(?QueryBuilder $query = null): array
     {
-        $cacheKey = $this->buildCacheKey('listAll', $query);
+        $cache    = $this->cacheable ? $this->cache : null;
+        $cacheKey = $cache !== null ? $this->buildCacheKey('listAll', $query) : '';
 
-        if ($this->cache !== null && $this->cache->has($cacheKey)) {
-            /** @var list<T> */
-            return $this->cache->get($cacheKey);
+        if ($cache !== null && $cache->has($cacheKey)) {
+            /** @var list<T>|null $cached */
+            $cached = $cache->get($cacheKey);
+
+            // The entry may have expired since has() looked.
+            if ($cached !== null) {
+                return $cached;
+            }
         }
 
         $all      = [];
@@ -319,8 +354,8 @@ abstract class AbstractResource
             $page++;
         } while ($result->hasMore);
 
-        if ($this->cache !== null) {
-            $this->cache->set($cacheKey, $all, 300); // 5-minute TTL
+        if ($cache !== null) {
+            $cache->set($cacheKey, $all, self::CACHE_TTL);
         }
 
         return $all;
@@ -328,6 +363,9 @@ abstract class AbstractResource
 
     /**
      * Create a new record via the API.
+     *
+     * Not repeated after a server error (HTTP 5xx): weclapp may have stored the record before the error
+     * occurred, and a second attempt would store it twice. Check before trying again.
      *
      * @param array<string, mixed> $data The record data to create.
      * @return T
@@ -338,7 +376,8 @@ abstract class AbstractResource
     public function create(array $data): AbstractDTO
     {
         $response = $this->rateLimiter->execute(
-            fn () => $this->http->post($this->endpoint, $data, $this->dryRun)
+            fn () => $this->http->post($this->endpoint, $data, $this->dryRun),
+            retryServerErrors: $this->dryRun, // a dry run stores nothing, so repeating it is harmless
         );
 
         return ($this->dtoClass)::fromArray($response);
@@ -579,27 +618,41 @@ abstract class AbstractResource
     /**
      * Invalidate the PSR-16 cache for this resource's listAll() results.
      *
-     * Pass the same QueryBuilder you used in listAll() to clear that specific
-     * cached result. Pass null (default) to clear the unfiltered listAll() cache.
+     * Without an argument every cached result of this endpoint is dropped, filtered ones included,
+     * and with them the results of the lookup methods built on listAll(), such as findActive() or
+     * findOpen(). Pass the same QueryBuilder you used in listAll() to drop only that one result.
+     *
+     * Only results of this client's tenant and token are affected.
      *
      * @param QueryBuilder|null $query The query whose cache entry should be removed.
-     *                                 Defaults to null (clears the no-filter cache).
+     *                                 Defaults to null (drops every cached result of the endpoint).
      *
      * @throws \Psr\SimpleCache\InvalidArgumentException
      *
      * @example
-     * // Clear the unfiltered listAll() cache:
+     * // Clear everything cached for articles:
      * $client->articles()->clearCache();
      *
-     * // Clear a filtered cache:
+     * // Clear one filtered result only:
      * $query = QueryBuilder::new()->filterEq('active', true);
      * $client->articles()->clearCache($query);
      */
     public function clearCache(?QueryBuilder $query = null): void
     {
-        if ($this->cache !== null) {
-            $this->cache->delete($this->buildCacheKey('listAll', $query));
+        if ($this->cache === null) {
+            return;
         }
+
+        if ($query !== null) {
+            $this->cache->delete($this->buildCacheKey('listAll', $query));
+
+            return;
+        }
+
+        // PSR-16 cannot delete by prefix. A new generation goes into every key instead, so nothing
+        // stored before can be found any more; it expires on its own. The marker itself only has
+        // to outlive those entries.
+        $this->cache->set($this->cacheGenerationKey(), bin2hex(random_bytes(8)), 2 * self::CACHE_TTL);
     }
 
     /**
@@ -666,14 +719,41 @@ abstract class AbstractResource
      * resource types sharing the same API endpoint (e.g. CustomerResource
      * and SupplierResource both on /party) never produce colliding cache keys.
      *
+     * The tenant and the token are part of the key, because clients may share one cache and what
+     * weclapp returns depends on both. Everything is hashed: that keeps the token out of the cache
+     * and the key within the 64 characters PSR-16 guarantees.
+     *
      * @param string            $operation The operation name (e.g. "listAll").
      * @param QueryBuilder|null $query     The query builder (used for cache busting on different filters).
      */
     protected function buildCacheKey(string $operation, ?QueryBuilder $query): string
     {
-        $queryHash    = $query !== null ? md5($query->build()) : 'default';
-        $resourceName = substr(strrchr(static::class, '\\') ?: static::class, 1);
+        $generation = $this->cache?->get($this->cacheGenerationKey());
 
-        return sprintf('weclapp.%s.%s.%s', $resourceName, $operation, $queryHash);
+        return $this->hashedCacheKey([
+            static::class,
+            $operation,
+            $query !== null ? $query->build() : 'default',
+            is_string($generation) ? $generation : '',
+        ]);
+    }
+
+    /**
+     * Key of the marker that clearCache() renews. One per endpoint, so that clearing the customers
+     * also drops cached parties and suppliers, which are the same records.
+     */
+    private function cacheGenerationKey(): string
+    {
+        return $this->hashedCacheKey(['generation', $this->endpoint]);
+    }
+
+    /**
+     * @param list<string> $parts
+     */
+    private function hashedCacheKey(array $parts): string
+    {
+        array_unshift($parts, $this->http->cacheScope());
+
+        return 'weclapp.' . substr(hash('sha256', implode("\0", $parts)), 0, 48);
     }
 }

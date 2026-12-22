@@ -23,6 +23,9 @@ class BankAccountResource extends AbstractResource
     protected string $endpoint = 'bankAccount';
     protected string $dtoClass = BankAccountDTO::class;
 
+    /** Sensitive records: never written to the cache. */
+    protected bool $cacheable = false;
+
     /**
      * The account marked as primary, or null when none is.
      *

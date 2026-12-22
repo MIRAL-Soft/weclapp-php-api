@@ -99,6 +99,40 @@ class RateLimiterTest extends TestCase
         self::assertSame(2, $calls);
     }
 
+    public function test_a_server_error_is_not_retried_when_the_caller_rules_it_out(): void
+    {
+        $calls   = 0;
+        $limiter = new RateLimiter(maxRetries: 3, baseDelayMs: 0);
+
+        try {
+            $limiter->execute(function () use (&$calls): never {
+                $calls++;
+                throw new ServerException('server error', 502);
+            }, retryServerErrors: false);
+        } catch (ServerException) {
+            // Expected
+        }
+
+        self::assertSame(1, $calls);
+    }
+
+    public function test_a_rate_limit_is_retried_even_when_server_errors_are_not(): void
+    {
+        $calls   = 0;
+        $limiter = new RateLimiter(maxRetries: 3, baseDelayMs: 0);
+
+        $result = $limiter->execute(function () use (&$calls): string {
+            if (++$calls === 1) {
+                throw new RateLimitException('limited', 0);
+            }
+
+            return 'ok';
+        }, retryServerErrors: false);
+
+        self::assertSame('ok', $result);
+        self::assertSame(2, $calls);
+    }
+
     public function test_throws_server_exception_when_retries_exhausted(): void
     {
         $this->expectException(ServerException::class);

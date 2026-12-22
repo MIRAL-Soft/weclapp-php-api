@@ -22,6 +22,9 @@ class BankTransactionResource extends AbstractResource
     protected string $endpoint = 'bankTransaction';
     protected string $dtoClass = BankTransactionDTO::class;
 
+    /** Sensitive records: never written to the cache. */
+    protected bool $cacheable = false;
+
     /**
      * Every movement on one bank account, newest first.
      *

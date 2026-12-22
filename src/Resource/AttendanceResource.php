@@ -26,6 +26,9 @@ class AttendanceResource extends AbstractResource
     protected string $endpoint = 'attendance';
     protected string $dtoClass = AttendanceDTO::class;
 
+    /** Sensitive records: never written to the cache. */
+    protected bool $cacheable = false;
+
     /**
      * Every attendance of one employee.
      *

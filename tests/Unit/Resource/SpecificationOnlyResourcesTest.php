@@ -17,6 +17,7 @@ use miralsoft\weclapp\api\DTO\PurchaseInvoiceItemDTO;
 use miralsoft\weclapp\api\DTO\RecordAddressDTO;
 use miralsoft\weclapp\api\DTO\SalesChannelDTO;
 use miralsoft\weclapp\api\DTO\StatusChangeDTO;
+use miralsoft\weclapp\api\Query\QueryBuilder;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -361,6 +362,24 @@ class SpecificationOnlyResourcesTest extends TestCase
             self::assertContains('entityId=42', $parameters);
             self::assertContains('entityName=salesInvoice', $parameters);
             self::assertContains('page=' . ($i + 1), $parameters);
+        }
+    }
+
+    public function test_attachments_of_a_record_can_be_filtered_and_sorted(): void
+    {
+        foreach (['archivedEmails', 'comments', 'documents'] as $accessor) {
+            $history = [];
+            $client  = $this->clientFor([['result' => []]], $history);
+            $extra   = QueryBuilder::new()->filterEq('id', '9')->sort('createdDate', 'desc')->page(7)->pageSize(3);
+
+            $client->{$accessor}()->findByEntity('42', 'salesInvoice', $extra);
+
+            $parameters = explode('&', $this->query($history, 0));
+            self::assertContains('id-eq=9', $parameters, $accessor);
+            self::assertContains('sort=-createdDate', $parameters, $accessor);
+            self::assertContains('page=1', $parameters, "$accessor starts at the first page");
+            self::assertContains('pageSize=100', $parameters, $accessor);
+            self::assertSame(7, $extra->getPage(), 'the query passed in stays as it was');
         }
     }
 

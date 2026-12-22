@@ -26,6 +26,9 @@ class CalendarEventResource extends AbstractResource
     protected string $endpoint = 'calendarEvent';
     protected string $dtoClass = CalendarEventDTO::class;
 
+    /** Sensitive records: never written to the cache. */
+    protected bool $cacheable = false;
+
     /**
      * Every entry of one calendar.
      *

@@ -23,6 +23,10 @@ use miralsoft\weclapp\api\Exception\ServerException;
  * For 5xx errors (no Retry-After header), pure exponential backoff is used:
  *   1s → 2s → 4s → throws ServerException
  *
+ * A request that creates something must not be repeated after a 5xx: the error does not say whether
+ * weclapp had already stored the record. Such callers pass retryServerErrors: false. A 429 is safe to
+ * repeat in every case, because weclapp turned the request away unprocessed.
+ *
  * @example
  * $limiter = new RateLimiter(maxRetries: 3);
  * $result  = $limiter->execute(fn() => $httpClient->get('article'));
@@ -49,14 +53,17 @@ final class RateLimiter
      * Execute the given callable, retrying automatically on HTTP 429 or 5xx errors.
      *
      * @template T
-     * @param callable(): T $callable The API request to execute.
+     * @param callable(): T $callable          The API request to execute.
+     * @param bool          $retryServerErrors Whether to repeat after a 5xx. Pass false for a request
+     *                                         that would do harm if it were carried out twice.
      * @return T The return value of the callable.
      *
      * @throws RateLimitException If all retry attempts are exhausted after 429.
-     * @throws ServerException    If all retry attempts are exhausted after 5xx.
+     * @throws ServerException    If all retry attempts are exhausted after 5xx, or at once when
+     *                            $retryServerErrors is false.
      * @throws \Throwable         Any other exception is rethrown immediately.
      */
-    public function execute(callable $callable): mixed
+    public function execute(callable $callable, bool $retryServerErrors = true): mixed
     {
         $attempt = 0;
 
@@ -74,7 +81,7 @@ final class RateLimiter
             } catch (ServerException $e) {
                 $attempt++;
 
-                if ($attempt > $this->maxRetries) {
+                if (!$retryServerErrors || $attempt > $this->maxRetries) {
                     throw $e;
                 }
 

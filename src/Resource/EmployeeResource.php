@@ -23,6 +23,9 @@ class EmployeeResource extends AbstractResource
     protected string $endpoint = 'employee';
     protected string $dtoClass = EmployeeDTO::class;
 
+    /** Sensitive records: never written to the cache. */
+    protected bool $cacheable = false;
+
     /**
      * The employee behind one user account, or null when that user has no personnel record.
      *

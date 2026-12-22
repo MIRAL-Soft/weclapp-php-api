@@ -110,6 +110,38 @@ class ResponseParserTest extends TestCase
         ResponseParser::parse(409, '{"message":"Conflict"}');
     }
 
+    public function test_a_409_naming_an_optimistic_lock_is_a_version_conflict(): void
+    {
+        $this->expectException(OptimisticLockException::class);
+
+        ResponseParser::parse(409, (string) json_encode([
+            'type'  => '/webapp/view/api/errors.html#!/errors/optimistic_lock',
+            'title' => 'optimistic lock error',
+        ]));
+    }
+
+    /**
+     * The body is what the live API answered to attendance/currentAttendance in a tenant that has
+     * time booking switched off. Fetching the record again would not help there.
+     */
+    public function test_a_409_for_another_reason_is_not_reported_as_a_version_conflict(): void
+    {
+        try {
+            ResponseParser::parse(409, (string) json_encode([
+                'detail' => 'time booking disabled',
+                'error'  => 'time booking disabled',
+                'status' => 409,
+                'title'  => 'operation not possible in this context',
+                'type'   => '/webapp/view/api/errors.html#!/errors/context',
+            ]));
+            self::fail('no exception');
+        } catch (WeclappApiException $e) {
+            self::assertNotInstanceOf(OptimisticLockException::class, $e);
+            self::assertSame(409, $e->getStatusCode());
+            self::assertStringContainsString('time booking disabled', $e->getMessage());
+        }
+    }
+
     public function test_throws_on_invalid_json(): void
     {
         $this->expectException(WeclappApiException::class);

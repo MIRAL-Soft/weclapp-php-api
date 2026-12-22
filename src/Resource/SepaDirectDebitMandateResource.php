@@ -26,6 +26,9 @@ class SepaDirectDebitMandateResource extends AbstractResource
     protected string $endpoint = 'sepaDirectDebitMandate';
     protected string $dtoClass = SepaDirectDebitMandateDTO::class;
 
+    /** Sensitive records: never written to the cache. */
+    protected bool $cacheable = false;
+
     /**
      * The mandate with one reference, or null when there is none.
      *

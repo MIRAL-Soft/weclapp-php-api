@@ -57,7 +57,8 @@ class QuotationResource extends AbstractResource
             fn () => $this->http->post(
                 $this->idPath($id, '/createSalesOrder'),
                 []
-            )
+            ),
+            retryServerErrors: false, // a repeat could create a second order
         );
 
         return SalesOrderDTO::fromArray($response);

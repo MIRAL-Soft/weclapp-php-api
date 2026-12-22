@@ -253,6 +253,17 @@ final class HttpClient
     }
 
     /**
+     * Identifies whose data this client reads: a hash over the tenant's base URL and the token.
+     *
+     * Goes into cache keys, so that clients sharing a cache never read each other's entries. The
+     * token cannot be recovered from it.
+     */
+    public function cacheScope(): string
+    {
+        return hash('sha256', $this->config->getBaseUrl() . "\0" . $this->config->getToken());
+    }
+
+    /**
      * Build the full URL for a given API path and optional query string.
      */
     public function buildUrl(string $path, string $queryString = ''): string
