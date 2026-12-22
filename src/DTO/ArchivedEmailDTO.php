@@ -23,7 +23,8 @@ final class ArchivedEmailDTO extends AbstractDTO
      * @param int          $createdDate       Creation timestamp in epoch milliseconds (readOnly).
      * @param int          $lastModifiedDate  Last modification timestamp in epoch milliseconds (readOnly).
      * @param list<string> $bccAddresses      Bcc addresses.
-     * @param string|null  $body              Body.
+     * @param string|null  $body              Body, usually HTML. Written by the sender and therefore
+     *                                        untrusted: sanitise it before showing it in a page.
      * @param list<string> $ccAddresses       Cc addresses.
      * @param string|null  $fromAddress       From address.
      * @param string|null  $messageIdentifier Message identifier.
@@ -87,5 +88,13 @@ final class ArchivedEmailDTO extends AbstractDTO
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
+    }
+
+    /**
+     * Returns $receivedDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getReceivedDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['receivedDate' => $this->receivedDate], 'receivedDate');
     }
 }

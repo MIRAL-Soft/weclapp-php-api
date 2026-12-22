@@ -79,4 +79,12 @@ final class BusinessTimesDayOffDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $dayOffDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getDayOffDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['dayOffDate' => $this->dayOffDate], 'dayOffDate');
+    }
 }

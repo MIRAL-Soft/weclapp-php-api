@@ -333,4 +333,87 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $currencyConversionDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getCurrencyConversionDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['currencyConversionDate' => $this->currencyConversionDate],
+            'currencyConversionDate',
+        );
+    }
+
+    /**
+     * Returns $servicePeriodFrom as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodFrom(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['servicePeriodFrom' => $this->servicePeriodFrom], 'servicePeriodFrom');
+    }
+
+    /**
+     * Returns $servicePeriodTo as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodTo(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['servicePeriodTo' => $this->servicePeriodTo], 'servicePeriodTo');
+    }
+
+    /**
+     * Returns $bookingDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getBookingDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['bookingDate' => $this->bookingDate], 'bookingDate');
+    }
+
+    /**
+     * Returns $cancellationDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getCancellationDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['cancellationDate' => $this->cancellationDate], 'cancellationDate');
+    }
+
+    /**
+     * Returns $deliveryDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getDeliveryDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['deliveryDate' => $this->deliveryDate], 'deliveryDate');
+    }
+
+    /**
+     * Returns $dueDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getDueDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['dueDate' => $this->dueDate], 'dueDate');
+    }
+
+    /**
+     * Returns $invoiceDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getInvoiceDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['invoiceDate' => $this->invoiceDate], 'invoiceDate');
+    }
+
+    /**
+     * Returns $pricingDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getPricingDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['pricingDate' => $this->pricingDate], 'pricingDate');
+    }
+
+    /**
+     * Returns $shippingDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getShippingDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['shippingDate' => $this->shippingDate], 'shippingDate');
+    }
 }

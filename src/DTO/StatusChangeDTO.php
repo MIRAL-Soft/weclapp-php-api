@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace miralsoft\weclapp\api\DTO;
 
+use DateTimeImmutable;
+
 /**
  * One change of status of a record: the status, when it was set and by whom.
  *
@@ -42,5 +44,13 @@ final class StatusChangeDTO extends AbstractDTO
             statusDate: self::int($data, 'statusDate'),
             userId:     self::strOrNull($data, 'userId'),
         );
+    }
+
+    /**
+     * Returns $statusDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getStatusDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['statusDate' => $this->statusDate], 'statusDate');
     }
 }

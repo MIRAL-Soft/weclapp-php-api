@@ -54,6 +54,38 @@ final class RecurringInvoiceDTO extends AbstractDTO
      * @param bool         $sentToRecipient        Whether generated invoices are flagged as sent.
      * @param list<RecurringInvoiceItemDTO>  $recurringInvoiceItems Billed line items.
      * @param list<CustomAttributeDTO>       $customAttributes      Custom attribute values.
+     * @param list<CommissionSalesPartnerDTO> $commissionSalesPartners Commission assignments.
+     * @param string|null            $creatorId ID of the user who created it (readOnly).
+     * @param int|null               $currencyConversionDate Date of currency conversion in epoch ms (readOnly).
+     * @param bool                   $currencyConversionLocked True if the currency conversion rate is locked.
+     * @param string|null            $currencyConversionRate Currency conversion rate as a decimal string.
+     * @param RecordAddressDTO|null  $deliveryAddress Delivery address of the generated invoices.
+     * @param bool                   $disableRecordEmailingRule True if the automatic email rule is disabled.
+     * @param string|null            $dispatchCountryCode Country code used for dispatch (enum: country).
+     * @param bool                   $factoring Whether factoring is enabled.
+     * @param string|null            $grossAmountInCompanyCurrency Gross amount in company currency (readOnly).
+     * @param string|null            $grossAmountWithoutShippingCosts Gross amount excluding shipping costs (readOnly).
+     * @param string|null            $grossAmountWithoutShippingCostsInCompanyCurrency
+     *        Gross amount excluding shipping costs, in company currency (readOnly).
+     * @param string|null            $headerDiscount Header-level discount percentage.
+     * @param string|null            $headerSurcharge Header-level surcharge percentage.
+     * @param string|null            $netAmountInCompanyCurrency Net amount in company currency (readOnly).
+     * @param string|null            $netAmountWithoutShippingCosts Net amount excluding shipping costs (readOnly).
+     * @param string|null            $netAmountWithoutShippingCostsInCompanyCurrency
+     *        Net amount excluding shipping costs, in company currency (readOnly).
+     * @param string|null            $nonStandardTaxId ID of a non-standard tax rate.
+     * @param string|null            $paymentMethodId ID of the assigned payment method.
+     * @param int|null               $pricingDate Pricing date in epoch milliseconds.
+     * @param RecordAddressDTO|null  $recordAddress Record address of the generated invoices.
+     * @param string|null            $recordCurrencyId ID of the document currency.
+     * @param EmailAddressesDTO|null $recordEmailAddresses Record e-mail address overrides.
+     * @param string|null            $recordFreeText Free text on the record, as HTML.
+     * @param string|null            $salesChannel Assigned sales channel.
+     * @param list<ShippingCostItemDTO> $shippingCostItems Shipping cost items.
+     * @param list<array>            $tags Tags, as weclapp returns them.
+     * @param string|null            $termOfPaymentId ID of the term of payment.
+     * @param string|null            $vatAmount Total VAT amount as a decimal string (readOnly).
+     * @param string|null            $vatAmountInCompanyCurrency Total VAT amount in company currency (readOnly).
      */
     public function __construct(
         public readonly string $id,
@@ -77,6 +109,36 @@ final class RecurringInvoiceDTO extends AbstractDTO
         public readonly bool $sentToRecipient,
         public readonly array $recurringInvoiceItems,
         public readonly array $customAttributes,
+        public readonly array $commissionSalesPartners = [],
+        public readonly ?string $creatorId = null,
+        public readonly ?int $currencyConversionDate = null,
+        public readonly bool $currencyConversionLocked = false,
+        public readonly ?string $currencyConversionRate = null,
+        public readonly ?RecordAddressDTO $deliveryAddress = null,
+        public readonly bool $disableRecordEmailingRule = false,
+        public readonly ?string $dispatchCountryCode = null,
+        public readonly bool $factoring = false,
+        public readonly ?string $grossAmountInCompanyCurrency = null,
+        public readonly ?string $grossAmountWithoutShippingCosts = null,
+        public readonly ?string $grossAmountWithoutShippingCostsInCompanyCurrency = null,
+        public readonly ?string $headerDiscount = null,
+        public readonly ?string $headerSurcharge = null,
+        public readonly ?string $netAmountInCompanyCurrency = null,
+        public readonly ?string $netAmountWithoutShippingCosts = null,
+        public readonly ?string $netAmountWithoutShippingCostsInCompanyCurrency = null,
+        public readonly ?string $nonStandardTaxId = null,
+        public readonly ?string $paymentMethodId = null,
+        public readonly ?int $pricingDate = null,
+        public readonly ?RecordAddressDTO $recordAddress = null,
+        public readonly ?string $recordCurrencyId = null,
+        public readonly ?EmailAddressesDTO $recordEmailAddresses = null,
+        public readonly ?string $recordFreeText = null,
+        public readonly ?string $salesChannel = null,
+        public readonly array $shippingCostItems = [],
+        public readonly array $tags = [],
+        public readonly ?string $termOfPaymentId = null,
+        public readonly ?string $vatAmount = null,
+        public readonly ?string $vatAmountInCompanyCurrency = null,
     ) {
     }
 
@@ -88,33 +150,84 @@ final class RecurringInvoiceDTO extends AbstractDTO
     public static function fromArray(array $data): static
     {
         return new static(
-            id:                     self::str($data, 'id'),
-            version:                self::str($data, 'version'),
-            createdDate:            self::int($data, 'createdDate'),
-            lastModifiedDate:       self::int($data, 'lastModifiedDate'),
-            recurringInvoiceNumber: self::strOrNull($data, 'recurringInvoiceNumber'),
-            customerId:             self::str($data, 'customerId'),
-            interval:               self::intOrNull($data, 'interval'),
-            intervalType:           self::strOrNull($data, 'intervalType'),
-            intervalDayOfMonth:     self::intOrNull($data, 'intervalDayOfMonth'),
-            nextInvoiceDate:        self::intOrNull($data, 'nextInvoiceDate'),
-            desiredInvoiceStatus:   self::strOrNull($data, 'desiredInvoiceStatus'),
-            servicePeriodFromKey:   self::strOrNull($data, 'servicePeriodFromKey'),
-            servicePeriodToKey:     self::strOrNull($data, 'servicePeriodToKey'),
-            netAmount:              self::strOrNull($data, 'netAmount'),
-            grossAmount:            self::strOrNull($data, 'grossAmount'),
-            responsibleUserId:      self::strOrNull($data, 'responsibleUserId'),
-            mailTemplateId:         self::strOrNull($data, 'mailTemplateId'),
-            mailAccountId:          self::strOrNull($data, 'mailAccountId'),
-            sentToRecipient:        self::bool($data, 'sentToRecipient'),
-            recurringInvoiceItems:  array_map(
+            id:                                               self::str($data, 'id'),
+            version:                                          self::str($data, 'version'),
+            createdDate:                                      self::int($data, 'createdDate'),
+            lastModifiedDate:                                 self::int($data, 'lastModifiedDate'),
+            recurringInvoiceNumber:                           self::strOrNull($data, 'recurringInvoiceNumber'),
+            customerId:                                       self::str($data, 'customerId'),
+            interval:                                         self::intOrNull($data, 'interval'),
+            intervalType:                                     self::strOrNull($data, 'intervalType'),
+            intervalDayOfMonth:                               self::intOrNull($data, 'intervalDayOfMonth'),
+            nextInvoiceDate:                                  self::intOrNull($data, 'nextInvoiceDate'),
+            desiredInvoiceStatus:                             self::strOrNull($data, 'desiredInvoiceStatus'),
+            servicePeriodFromKey:                             self::strOrNull($data, 'servicePeriodFromKey'),
+            servicePeriodToKey:                               self::strOrNull($data, 'servicePeriodToKey'),
+            netAmount:                                        self::strOrNull($data, 'netAmount'),
+            grossAmount:                                      self::strOrNull($data, 'grossAmount'),
+            responsibleUserId:                                self::strOrNull($data, 'responsibleUserId'),
+            mailTemplateId:                                   self::strOrNull($data, 'mailTemplateId'),
+            mailAccountId:                                    self::strOrNull($data, 'mailAccountId'),
+            sentToRecipient:                                  self::bool($data, 'sentToRecipient'),
+            recurringInvoiceItems:                            array_map(
                 static fn (array $item) => RecurringInvoiceItemDTO::fromArray($item),
                 self::arr($data, 'recurringInvoiceItems'),
             ),
-            customAttributes:       array_map(
+            customAttributes:                                 array_map(
                 static fn (array $item) => CustomAttributeDTO::fromArray($item),
                 self::arr($data, 'customAttributes'),
             ),
+            commissionSalesPartners:                          array_map(
+                static fn (array $item) => CommissionSalesPartnerDTO::fromArray($item),
+                self::arr($data, 'commissionSalesPartners'),
+            ),
+            creatorId:                                        self::strOrNull($data, 'creatorId'),
+            currencyConversionDate:                           self::intOrNull($data, 'currencyConversionDate'),
+            currencyConversionLocked:                         self::bool($data, 'currencyConversionLocked'),
+            currencyConversionRate:                           self::strOrNull($data, 'currencyConversionRate'),
+            deliveryAddress:
+                isset($data['deliveryAddress']) && is_array($data['deliveryAddress'])
+                ? RecordAddressDTO::fromArray($data['deliveryAddress'])
+                : null,
+            disableRecordEmailingRule:                        self::bool($data, 'disableRecordEmailingRule'),
+            dispatchCountryCode:                              self::strOrNull($data, 'dispatchCountryCode'),
+            factoring:                                        self::bool($data, 'factoring'),
+            grossAmountInCompanyCurrency:                     self::strOrNull($data, 'grossAmountInCompanyCurrency'),
+            grossAmountWithoutShippingCosts:                  self::strOrNull($data, 'grossAmountWithoutShippingCosts'),
+            grossAmountWithoutShippingCostsInCompanyCurrency: self::strOrNull(
+                $data,
+                'grossAmountWithoutShippingCostsInCompanyCurrency',
+            ),
+            headerDiscount:                                   self::strOrNull($data, 'headerDiscount'),
+            headerSurcharge:                                  self::strOrNull($data, 'headerSurcharge'),
+            netAmountInCompanyCurrency:                       self::strOrNull($data, 'netAmountInCompanyCurrency'),
+            netAmountWithoutShippingCosts:                    self::strOrNull($data, 'netAmountWithoutShippingCosts'),
+            netAmountWithoutShippingCostsInCompanyCurrency:   self::strOrNull(
+                $data,
+                'netAmountWithoutShippingCostsInCompanyCurrency',
+            ),
+            nonStandardTaxId:                                 self::strOrNull($data, 'nonStandardTaxId'),
+            paymentMethodId:                                  self::strOrNull($data, 'paymentMethodId'),
+            pricingDate:                                      self::intOrNull($data, 'pricingDate'),
+            recordAddress:
+                isset($data['recordAddress']) && is_array($data['recordAddress'])
+                ? RecordAddressDTO::fromArray($data['recordAddress'])
+                : null,
+            recordCurrencyId:                                 self::strOrNull($data, 'recordCurrencyId'),
+            recordEmailAddresses:
+                isset($data['recordEmailAddresses']) && is_array($data['recordEmailAddresses'])
+                ? EmailAddressesDTO::fromArray($data['recordEmailAddresses'])
+                : null,
+            recordFreeText:                                   self::strOrNull($data, 'recordFreeText'),
+            salesChannel:                                     self::strOrNull($data, 'salesChannel'),
+            shippingCostItems:                                array_map(
+                static fn (array $item) => ShippingCostItemDTO::fromArray($item),
+                self::arr($data, 'shippingCostItems'),
+            ),
+            tags:                                             self::arr($data, 'tags'),
+            termOfPaymentId:                                  self::strOrNull($data, 'termOfPaymentId'),
+            vatAmount:                                        self::strOrNull($data, 'vatAmount'),
+            vatAmountInCompanyCurrency:                       self::strOrNull($data, 'vatAmountInCompanyCurrency'),
         );
     }
 
@@ -151,6 +264,14 @@ final class RecurringInvoiceDTO extends AbstractDTO
     public function getNextInvoiceDate(): ?DateTimeImmutable
     {
         return self::dateFromEpochMs(['nextInvoiceDate' => $this->nextInvoiceDate], 'nextInvoiceDate');
+    }
+
+    /**
+     * Returns $pricingDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getPricingDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['pricingDate' => $this->pricingDate], 'pricingDate');
     }
 
     /** Returns the total net amount per generated invoice as a float, or null. */

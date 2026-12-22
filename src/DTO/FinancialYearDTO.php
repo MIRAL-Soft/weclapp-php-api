@@ -78,4 +78,20 @@ final class FinancialYearDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $validFrom as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getValidFrom(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['validFrom' => $this->validFrom], 'validFrom');
+    }
+
+    /**
+     * Returns $validTo as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getValidTo(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['validTo' => $this->validTo], 'validTo');
+    }
 }

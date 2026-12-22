@@ -232,4 +232,50 @@ final class EmployeeDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $entryDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEntryDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['entryDate' => $this->entryDate], 'entryDate');
+    }
+
+    /**
+     * Returns $exitDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getExitDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['exitDate' => $this->exitDate], 'exitDate');
+    }
+
+    /**
+     * Returns $endOfProbationPeriodDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEndOfProbationPeriodDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['endOfProbationPeriodDate' => $this->endOfProbationPeriodDate],
+            'endOfProbationPeriodDate',
+        );
+    }
+
+    /**
+     * Returns $enrollmentCertValidUntilDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEnrollmentCertValidUntilDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['enrollmentCertValidUntilDate' => $this->enrollmentCertValidUntilDate],
+            'enrollmentCertValidUntilDate',
+        );
+    }
+
+    /**
+     * Returns $birthDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getBirthDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['birthDate' => $this->birthDate], 'birthDate');
+    }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace miralsoft\weclapp\api\DTO;
 
+use DateTimeImmutable;
+
 /**
  * The repeat pattern of a reminder that comes back on a schedule.
  *
@@ -45,5 +47,13 @@ final class ReminderRecurringEventDTO extends AbstractDTO
             endsOnDate:           self::intOrNull($data, 'endsOnDate'),
             repeatOn:             self::strOrNull($data, 'repeatOn'),
         );
+    }
+
+    /**
+     * Returns $endsOnDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEndsOnDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['endsOnDate' => $this->endsOnDate], 'endsOnDate');
     }
 }

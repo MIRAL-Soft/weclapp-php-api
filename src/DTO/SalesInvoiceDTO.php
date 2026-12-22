@@ -117,6 +117,7 @@ final class SalesInvoiceDTO extends AbstractDTO
      * @param string|null $grossAmountWithoutShippingCosts Gross amount excluding shipping costs (readOnly).
      * @param string|null $grossAmountWithoutShippingCostsInCompanyCurrency Gross amount excluding shipping costs, in company currency (readOnly).
      * @param string|null $lastStatusChangeUserId ID of the user who last changed the status (readOnly).
+     * @param string|null $recurringInvoiceId ID of the recurring invoice this one was generated from.
      */
     public function __construct(
         // Identity
@@ -228,6 +229,7 @@ final class SalesInvoiceDTO extends AbstractDTO
         public readonly ?string $grossAmountWithoutShippingCosts = null,
         public readonly ?string $grossAmountWithoutShippingCostsInCompanyCurrency = null,
         public readonly ?string $lastStatusChangeUserId = null,
+        public readonly ?string $recurringInvoiceId = null,
     ) {
     }
 
@@ -354,6 +356,7 @@ final class SalesInvoiceDTO extends AbstractDTO
             grossAmountWithoutShippingCosts:                   self::strOrNull($data, 'grossAmountWithoutShippingCosts'),
             grossAmountWithoutShippingCostsInCompanyCurrency:  self::strOrNull($data, 'grossAmountWithoutShippingCostsInCompanyCurrency'),
             lastStatusChangeUserId:                            self::strOrNull($data, 'lastStatusChangeUserId'),
+            recurringInvoiceId:                                self::strOrNull($data, 'recurringInvoiceId'),
         );
     }
 

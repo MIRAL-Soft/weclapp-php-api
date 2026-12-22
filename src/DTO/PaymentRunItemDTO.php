@@ -108,4 +108,12 @@ final class PaymentRunItemDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $conversionRateDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getConversionRateDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['conversionRateDate' => $this->conversionRateDate], 'conversionRateDate');
+    }
 }

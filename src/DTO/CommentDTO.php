@@ -30,7 +30,8 @@ final class CommentDTO extends AbstractDTO
      * @param string      $comment          Comment.
      * @param string|null $entityId         ID of the entity.
      * @param string|null $entityName       Entity name.
-     * @param string|null $htmlComment      Html comment.
+     * @param string|null $htmlComment      The comment as HTML. Untrusted: sanitise it before showing it
+     *                                      in a page.
      * @param int|null    $lastEditDate     Last edit date, in epoch milliseconds (readOnly).
      * @param string|null $parentCommentId  Parent comment, as the ID of a `comment` record.
      * @param bool        $privateComment   Private comment.
@@ -99,5 +100,13 @@ final class CommentDTO extends AbstractDTO
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
+    }
+
+    /**
+     * Returns $lastEditDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getLastEditDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['lastEditDate' => $this->lastEditDate], 'lastEditDate');
     }
 }

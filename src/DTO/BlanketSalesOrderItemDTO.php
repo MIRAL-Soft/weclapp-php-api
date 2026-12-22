@@ -80,4 +80,36 @@ final class BlanketSalesOrderItemDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $orderDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getOrderDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['orderDate' => $this->orderDate], 'orderDate');
+    }
+
+    /**
+     * Returns $plannedShippingDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getPlannedShippingDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['plannedShippingDate' => $this->plannedShippingDate], 'plannedShippingDate');
+    }
+
+    /**
+     * Returns $servicePeriodFrom as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodFrom(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['servicePeriodFrom' => $this->servicePeriodFrom], 'servicePeriodFrom');
+    }
+
+    /**
+     * Returns $servicePeriodTo as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodTo(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['servicePeriodTo' => $this->servicePeriodTo], 'servicePeriodTo');
+    }
 }

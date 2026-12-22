@@ -188,4 +188,39 @@ final class PurchaseInvoiceItemDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $deliveryDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getDeliveryDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['deliveryDate' => $this->deliveryDate], 'deliveryDate');
+    }
+
+    /**
+     * Returns $servicePeriodFromDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodFromDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['servicePeriodFromDate' => $this->servicePeriodFromDate],
+            'servicePeriodFromDate',
+        );
+    }
+
+    /**
+     * Returns $servicePeriodToDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodToDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['servicePeriodToDate' => $this->servicePeriodToDate], 'servicePeriodToDate');
+    }
+
+    /**
+     * Returns $shippingDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getShippingDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['shippingDate' => $this->shippingDate], 'shippingDate');
+    }
 }

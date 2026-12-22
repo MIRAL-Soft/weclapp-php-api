@@ -99,4 +99,12 @@ final class PurchaseOpenItemDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $clearanceDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getClearanceDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['clearanceDate' => $this->clearanceDate], 'clearanceDate');
+    }
 }

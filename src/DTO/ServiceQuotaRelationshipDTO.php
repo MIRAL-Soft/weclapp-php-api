@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace miralsoft\weclapp\api\DTO;
 
+use DateTimeImmutable;
+
 /**
  * One `serviceQuotaRelationship`, read as part of a `serviceQuota`.
  *
@@ -43,5 +45,24 @@ final class ServiceQuotaRelationshipDTO extends AbstractDTO
             servicePeriodToDate:   self::int($data, 'servicePeriodToDate'),
             serviceQuotaId:        self::str($data, 'serviceQuotaId'),
         );
+    }
+
+    /**
+     * Returns $servicePeriodFromDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodFromDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['servicePeriodFromDate' => $this->servicePeriodFromDate],
+            'servicePeriodFromDate',
+        );
+    }
+
+    /**
+     * Returns $servicePeriodToDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodToDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['servicePeriodToDate' => $this->servicePeriodToDate], 'servicePeriodToDate');
     }
 }

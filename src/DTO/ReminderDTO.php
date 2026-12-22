@@ -108,4 +108,20 @@ final class ReminderDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $reminderDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getReminderDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['reminderDate' => $this->reminderDate], 'reminderDate');
+    }
+
+    /**
+     * Returns $lastReminderSentDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getLastReminderSentDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['lastReminderSentDate' => $this->lastReminderSentDate], 'lastReminderSentDate');
+    }
 }

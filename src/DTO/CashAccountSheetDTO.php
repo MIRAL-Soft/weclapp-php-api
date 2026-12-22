@@ -93,4 +93,12 @@ final class CashAccountSheetDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $openingDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getOpeningDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['openingDate' => $this->openingDate], 'openingDate');
+    }
 }

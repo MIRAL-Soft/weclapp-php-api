@@ -196,4 +196,53 @@ final class PerformanceRecordDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $customerSignatureDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getCustomerSignatureDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['customerSignatureDate' => $this->customerSignatureDate],
+            'customerSignatureDate',
+        );
+    }
+
+    /**
+     * Returns $performanceRecordDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getPerformanceRecordDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['performanceRecordDate' => $this->performanceRecordDate],
+            'performanceRecordDate',
+        );
+    }
+
+    /**
+     * Returns $servicePeriodFrom as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodFrom(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['servicePeriodFrom' => $this->servicePeriodFrom], 'servicePeriodFrom');
+    }
+
+    /**
+     * Returns $servicePeriodTo as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServicePeriodTo(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['servicePeriodTo' => $this->servicePeriodTo], 'servicePeriodTo');
+    }
+
+    /**
+     * Returns $serviceProviderSignatureDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getServiceProviderSignatureDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['serviceProviderSignatureDate' => $this->serviceProviderSignatureDate],
+            'serviceProviderSignatureDate',
+        );
+    }
 }

@@ -69,4 +69,20 @@ final class WorkScheduleProfileAssignmentDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $startDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getStartDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['startDate' => $this->startDate], 'startDate');
+    }
+
+    /**
+     * Returns $endDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEndDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['endDate' => $this->endDate], 'endDate');
+    }
 }

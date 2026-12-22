@@ -78,4 +78,20 @@ final class AttendanceDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $endTime as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEndTime(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['endTime' => $this->endTime], 'endTime');
+    }
+
+    /**
+     * Returns $startTime as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getStartTime(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['startTime' => $this->startTime], 'startTime');
+    }
 }

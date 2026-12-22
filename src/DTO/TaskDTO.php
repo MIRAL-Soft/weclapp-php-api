@@ -187,4 +187,31 @@ final class TaskDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $dateFrom as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getDateFrom(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['dateFrom' => $this->dateFrom], 'dateFrom');
+    }
+
+    /**
+     * Returns $dateTo as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getDateTo(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['dateTo' => $this->dateTo], 'dateTo');
+    }
+
+    /**
+     * Returns $lastReminderDateForOverdue as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getLastReminderDateForOverdue(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['lastReminderDateForOverdue' => $this->lastReminderDateForOverdue],
+            'lastReminderDateForOverdue',
+        );
+    }
 }

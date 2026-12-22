@@ -57,6 +57,7 @@ class AddedFieldsFromSpecRefreshTest extends TestCase
                 'grossAmountWithoutShippingCosts' => null,
                 'grossAmountWithoutShippingCostsInCompanyCurrency' => null,
                 'lastStatusChangeUserId' => null,
+                'recurringInvoiceId' => null,
             ],
             QuotationDTO::class => [
                 'cost' => null,

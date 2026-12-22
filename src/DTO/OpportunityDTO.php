@@ -138,4 +138,39 @@ final class OpportunityDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $expectedDeliveryDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getExpectedDeliveryDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['expectedDeliveryDate' => $this->expectedDeliveryDate], 'expectedDeliveryDate');
+    }
+
+    /**
+     * Returns $expectedSignatureDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getExpectedSignatureDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['expectedSignatureDate' => $this->expectedSignatureDate],
+            'expectedSignatureDate',
+        );
+    }
+
+    /**
+     * Returns $nextCallDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getNextCallDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['nextCallDate' => $this->nextCallDate], 'nextCallDate');
+    }
+
+    /**
+     * Returns $startDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getStartDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['startDate' => $this->startDate], 'startDate');
+    }
 }

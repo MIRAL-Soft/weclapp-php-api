@@ -81,4 +81,12 @@ final class PaymentRunDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $paymentRunDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getPaymentRunDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['paymentRunDate' => $this->paymentRunDate], 'paymentRunDate');
+    }
 }

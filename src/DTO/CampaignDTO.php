@@ -109,4 +109,20 @@ final class CampaignDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $campaignEndDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getCampaignEndDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['campaignEndDate' => $this->campaignEndDate], 'campaignEndDate');
+    }
+
+    /**
+     * Returns $campaignStartDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getCampaignStartDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['campaignStartDate' => $this->campaignStartDate], 'campaignStartDate');
+    }
 }

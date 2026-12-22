@@ -111,4 +111,20 @@ final class ServiceQuotaDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $validFromDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getValidFromDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['validFromDate' => $this->validFromDate], 'validFromDate');
+    }
+
+    /**
+     * Returns $validUntilDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getValidUntilDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['validUntilDate' => $this->validUntilDate], 'validUntilDate');
+    }
 }

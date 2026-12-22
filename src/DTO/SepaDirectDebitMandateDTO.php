@@ -93,4 +93,20 @@ final class SepaDirectDebitMandateDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $cancellationDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getCancellationDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['cancellationDate' => $this->cancellationDate], 'cancellationDate');
+    }
+
+    /**
+     * Returns $signatureDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getSignatureDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['signatureDate' => $this->signatureDate], 'signatureDate');
+    }
 }

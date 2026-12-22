@@ -74,4 +74,12 @@ final class RecurringEventDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $endsOn as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEndsOn(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['endsOn' => $this->endsOn], 'endsOn');
+    }
 }

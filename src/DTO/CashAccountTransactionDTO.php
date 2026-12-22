@@ -100,4 +100,12 @@ final class CashAccountTransactionDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $effectiveDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEffectiveDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['effectiveDate' => $this->effectiveDate], 'effectiveDate');
+    }
 }

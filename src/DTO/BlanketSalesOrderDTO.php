@@ -272,4 +272,39 @@ final class BlanketSalesOrderDTO extends AbstractDTO
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
     }
+
+    /**
+     * Returns $currencyConversionDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getCurrencyConversionDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['currencyConversionDate' => $this->currencyConversionDate],
+            'currencyConversionDate',
+        );
+    }
+
+    /**
+     * Returns $endDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getEndDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['endDate' => $this->endDate], 'endDate');
+    }
+
+    /**
+     * Returns $orderDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getOrderDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['orderDate' => $this->orderDate], 'orderDate');
+    }
+
+    /**
+     * Returns $startDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getStartDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['startDate' => $this->startDate], 'startDate');
+    }
 }

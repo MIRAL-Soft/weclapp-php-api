@@ -47,8 +47,9 @@ final class AccountingTransactionDTO extends AbstractDTO
      *                                                                       accounting, in epoch milliseconds.
      * @param int|null                             $transactionEstablishDate When the transaction was established, in
      *                                                                       epoch milliseconds.
-     * @param list<AccountingTransactionDetailDTO> $transactionDetails       The posting lines. Debit and credit lines
-     *                                                                       together, so they sum to zero.
+     * @param list<AccountingTransactionDetailDTO> $transactionDetails       The posting lines. Amounts are positive;
+     *                                                                       $debitCredit gives the side. The debit
+     *                                                                       total equals the credit total.
      */
     public function __construct(
         public readonly string $id,
@@ -118,5 +119,40 @@ final class AccountingTransactionDTO extends AbstractDTO
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');
+    }
+
+    /**
+     * Returns $transactionDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getTransactionDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['transactionDate' => $this->transactionDate], 'transactionDate');
+    }
+
+    /**
+     * Returns $conversionRateDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getConversionRateDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['conversionRateDate' => $this->conversionRateDate], 'conversionRateDate');
+    }
+
+    /**
+     * Returns $accountingImportDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getAccountingImportDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(['accountingImportDate' => $this->accountingImportDate], 'accountingImportDate');
+    }
+
+    /**
+     * Returns $transactionEstablishDate as a DateTimeImmutable object, or null when it is not set.
+     */
+    public function getTransactionEstablishDate(): ?DateTimeImmutable
+    {
+        return self::dateFromEpochMs(
+            ['transactionEstablishDate' => $this->transactionEstablishDate],
+            'transactionEstablishDate',
+        );
     }
 }
