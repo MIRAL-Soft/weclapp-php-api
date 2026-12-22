@@ -17,7 +17,11 @@ use miralsoft\weclapp\api\Enum\CustomAttributeType;
  * Maps to the `customAttributeDefinition` schema: `/api/v2/customAttributeDefinition`.
  *
  * **Entity scoping:** weclapp scopes a definition through the `entities` array
- * (e.g. `["salesOrder"]`), not through a separate `attributeEntityType` field.
+ * (e.g. `["salesOrder"]`), not through `attributeEntityType`.
+ *
+ * **Unconfirmed fields:** the specification names the fields from `$attributeEntityType` on, with their
+ * types, but does not explain them. Those marked "meaning unconfirmed" were empty on every definition in
+ * the reference tenant, so what they stand for is not known.
  *
  * @see \miralsoft\weclapp\api\Resource\CustomAttributeDefinitionResource
  * @see \miralsoft\weclapp\api\DTO\CustomAttributeDTO
@@ -41,20 +45,22 @@ final class CustomAttributeDefinitionDTO extends AbstractDTO
      * @param bool          $systemCustomAttribute Whether this is a system-managed attribute (readOnly).
      * @param string|null   $groupName            Optional UI grouping name.
      * @param list<array<string,mixed>> $selectableValues Option list for LIST/MULTISELECT_LIST types.
-     * @param string|null $attributeEntityType Entity type a reference attribute points to.
-     * @param list<array<string,mixed>> $attributeLabels Translated labels.
-     * @param array<string,mixed> $conditions Conditions under which the attribute is offered.
-     * @param bool|null   $defaultBooleanValue Default of a boolean attribute, null when there is none.
-     * @param int|null    $defaultDateValue Default of a date attribute in epoch milliseconds.
-     * @param string|null $defaultNumberValue Default of a number attribute as a decimal string.
-     * @param string|null $defaultStringValue Default of a text attribute.
-     * @param bool        $inheritOnCopy Whether the value is taken along when a record is copied.
-     * @param list<string> $legacyEntities Entity types under their former names.
-     * @param list<array<string,mixed>> $permissions Who may read and change the attribute.
-     * @param list<string> $publicPageTypes Public pages the attribute is shown on.
-     * @param bool        $showAttributeEntityType Whether the entity type is shown.
-     * @param bool        $showInOverview Whether the attribute is offered in overviews.
-     * @param bool        $showOnCreationDialog Whether the attribute is offered when a record is created.
+     * @param string|null $attributeEntityType One of the entity types of the schema; meaning unconfirmed.
+     * @param list<array<string,mixed>> $attributeLabels Labels, each with `locale` and `labelText`.
+     * @param array<string,mixed> $conditions Holds `conditionsForEntityType` and
+     *                                       `ignoreConditionsIfValueIsSet`; meaning unconfirmed.
+     * @param bool|null   $defaultBooleanValue Default value, null when the API sends none.
+     * @param int|null    $defaultDateValue Default value, in epoch milliseconds.
+     * @param string|null $defaultNumberValue Default value, as a decimal string.
+     * @param string|null $defaultStringValue Default value, as text.
+     * @param bool        $inheritOnCopy The flag `inheritOnCopy`, as weclapp sends it.
+     * @param list<string> $legacyEntities List of strings; meaning unconfirmed.
+     * @param list<array<string,mixed>> $permissions Entries with `permissionType` and
+     *                                       `userRoleId`; meaning unconfirmed.
+     * @param list<string> $publicPageTypes "PURCHASE_ORDER_REQUEST" or "QUOTATION"; meaning unconfirmed.
+     * @param bool        $showAttributeEntityType The flag `showAttributeEntityType`, as weclapp sends it.
+     * @param bool        $showInOverview The flag `showInOverview`, as weclapp sends it.
+     * @param bool        $showOnCreationDialog The flag `showOnCreationDialog`, as weclapp sends it.
      */
     public function __construct(
         public readonly string $id,
@@ -151,7 +157,7 @@ final class CustomAttributeDefinitionDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -159,7 +165,7 @@ final class CustomAttributeDefinitionDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {

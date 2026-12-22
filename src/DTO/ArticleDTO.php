@@ -371,7 +371,7 @@ final class ArticleDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -379,7 +379,7 @@ final class ArticleDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -387,7 +387,7 @@ final class ArticleDTO extends AbstractDTO
     }
 
     /**
-     * Returns the product launch date as a DateTimeImmutable object.
+     * Returns the product launch date as a DateTimeImmutable object in UTC.
      */
     public function getLaunchDate(): ?DateTimeImmutable
     {
@@ -395,7 +395,7 @@ final class ArticleDTO extends AbstractDTO
     }
 
     /**
-     * Returns the sell-from date as a DateTimeImmutable object.
+     * Returns the sell-from date as a DateTimeImmutable object in UTC.
      */
     public function getSellFromDate(): ?DateTimeImmutable
     {
@@ -403,7 +403,7 @@ final class ArticleDTO extends AbstractDTO
     }
 
     /**
-     * Returns the sell-by (best-before) date as a DateTimeImmutable object.
+     * Returns the sell-by (best-before) date as a DateTimeImmutable object in UTC.
      */
     public function getSellByDate(): ?DateTimeImmutable
     {
@@ -411,7 +411,7 @@ final class ArticleDTO extends AbstractDTO
     }
 
     /**
-     * Returns the end-of-support date as a DateTimeImmutable object.
+     * Returns the end-of-support date as a DateTimeImmutable object in UTC.
      */
     public function getSupportUntilDate(): ?DateTimeImmutable
     {

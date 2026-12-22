@@ -67,7 +67,7 @@ final class PaymentRunDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -75,7 +75,7 @@ final class PaymentRunDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -83,7 +83,7 @@ final class PaymentRunDTO extends AbstractDTO
     }
 
     /**
-     * Returns $paymentRunDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $paymentRunDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getPaymentRunDate(): ?DateTimeImmutable
     {

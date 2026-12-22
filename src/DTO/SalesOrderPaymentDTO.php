@@ -74,7 +74,7 @@ final class SalesOrderPaymentDTO extends AbstractDTO
     }
 
     /**
-     * Returns the due date as a DateTimeImmutable object, or null if not set.
+     * Returns the due date as a DateTimeImmutable object in UTC, or null if not set.
      */
     public function getDueDate(): ?DateTimeImmutable
     {

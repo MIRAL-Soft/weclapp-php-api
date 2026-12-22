@@ -47,7 +47,7 @@ final class StatusHistoryDTO extends AbstractDTO
     }
 
     /**
-     * Returns the status change date as a DateTimeImmutable object, or null if not set.
+     * Returns the status change date as a DateTimeImmutable object in UTC, or null if not set.
      */
     public function getStatusDate(): ?DateTimeImmutable
     {

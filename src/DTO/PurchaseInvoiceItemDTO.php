@@ -174,7 +174,7 @@ final class PurchaseInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -182,7 +182,7 @@ final class PurchaseInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -190,7 +190,7 @@ final class PurchaseInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns $deliveryDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $deliveryDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getDeliveryDate(): ?DateTimeImmutable
     {
@@ -198,7 +198,7 @@ final class PurchaseInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns $servicePeriodFromDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $servicePeriodFromDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServicePeriodFromDate(): ?DateTimeImmutable
     {
@@ -209,7 +209,7 @@ final class PurchaseInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns $servicePeriodToDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $servicePeriodToDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServicePeriodToDate(): ?DateTimeImmutable
     {
@@ -217,7 +217,7 @@ final class PurchaseInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns $shippingDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $shippingDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getShippingDate(): ?DateTimeImmutable
     {

@@ -203,7 +203,7 @@ final class SalesInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -211,7 +211,7 @@ final class SalesInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -219,7 +219,7 @@ final class SalesInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the service period start as a DateTimeImmutable object.
+     * Returns the service period start as a DateTimeImmutable object in UTC.
      */
     public function getServicePeriodFrom(): ?DateTimeImmutable
     {
@@ -227,7 +227,7 @@ final class SalesInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the service period end as a DateTimeImmutable object.
+     * Returns the service period end as a DateTimeImmutable object in UTC.
      */
     public function getServicePeriodTo(): ?DateTimeImmutable
     {
@@ -235,7 +235,7 @@ final class SalesInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the delivery date as a DateTimeImmutable object.
+     * Returns the delivery date as a DateTimeImmutable object in UTC.
      */
     public function getDeliveryDate(): ?DateTimeImmutable
     {
@@ -243,7 +243,7 @@ final class SalesInvoiceItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the shipping date as a DateTimeImmutable object.
+     * Returns the shipping date as a DateTimeImmutable object in UTC.
      */
     public function getShippingDate(): ?DateTimeImmutable
     {

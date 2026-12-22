@@ -106,7 +106,7 @@ final class AccountingTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -114,7 +114,7 @@ final class AccountingTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -122,7 +122,7 @@ final class AccountingTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns $transactionDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $transactionDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getTransactionDate(): ?DateTimeImmutable
     {
@@ -130,7 +130,7 @@ final class AccountingTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns $conversionRateDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $conversionRateDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getConversionRateDate(): ?DateTimeImmutable
     {
@@ -138,7 +138,7 @@ final class AccountingTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns $accountingImportDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $accountingImportDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getAccountingImportDate(): ?DateTimeImmutable
     {
@@ -146,7 +146,7 @@ final class AccountingTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns $transactionEstablishDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $transactionEstablishDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getTransactionEstablishDate(): ?DateTimeImmutable
     {

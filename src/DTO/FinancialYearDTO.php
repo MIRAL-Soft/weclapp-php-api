@@ -64,7 +64,7 @@ final class FinancialYearDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -72,7 +72,7 @@ final class FinancialYearDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -80,7 +80,7 @@ final class FinancialYearDTO extends AbstractDTO
     }
 
     /**
-     * Returns $validFrom as a DateTimeImmutable object, or null when it is not set.
+     * Returns $validFrom as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getValidFrom(): ?DateTimeImmutable
     {
@@ -88,7 +88,7 @@ final class FinancialYearDTO extends AbstractDTO
     }
 
     /**
-     * Returns $validTo as a DateTimeImmutable object, or null when it is not set.
+     * Returns $validTo as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getValidTo(): ?DateTimeImmutable
     {

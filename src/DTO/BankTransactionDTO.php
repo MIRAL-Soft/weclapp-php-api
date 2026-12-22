@@ -113,7 +113,7 @@ final class BankTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -121,7 +121,7 @@ final class BankTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -129,7 +129,7 @@ final class BankTransactionDTO extends AbstractDTO
     }
 
     /**
-     * Returns $effectiveDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $effectiveDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getEffectiveDate(): ?DateTimeImmutable
     {

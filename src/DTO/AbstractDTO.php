@@ -234,6 +234,11 @@ abstract class AbstractDTO
      * Epoch zero (1970-01-01) is treated as absent because weclapp never
      * uses it as a real business date: it indicates a field that was not set.
      *
+     * The result is in UTC. weclapp stores most calendar dates, such as an invoice date, as midnight in
+     * the tenant's time zone, so in UTC they still read as the evening before. Convert with
+     * setTimezone() before formatting a day. Not done here, because the API does not name the zone and
+     * some dates, such as a bank transaction's effective date, are stored as midnight UTC.
+     *
      * @param array<string, mixed> $data
      */
     protected static function dateFromEpochMs(array $data, string $key): ?DateTimeImmutable

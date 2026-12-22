@@ -482,7 +482,7 @@ final class CustomerDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -490,7 +490,7 @@ final class CustomerDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      *
      * Use this for delta-sync: compare against your last sync timestamp
      * to determine if this record needs to be updated in an external system.
@@ -501,7 +501,7 @@ final class CustomerDTO extends AbstractDTO
     }
 
     /**
-     * Returns the date of birth as a DateTimeImmutable object.
+     * Returns the date of birth as a DateTimeImmutable object in UTC.
      */
     public function getBirthDate(): ?DateTimeImmutable
     {

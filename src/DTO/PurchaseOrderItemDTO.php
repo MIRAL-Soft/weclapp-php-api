@@ -200,7 +200,7 @@ final class PurchaseOrderItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the service period start date as a DateTimeImmutable object.
+     * Returns the service period start date as a DateTimeImmutable object in UTC.
      */
     public function getServicePeriodFromDate(): ?DateTimeImmutable
     {
@@ -208,7 +208,7 @@ final class PurchaseOrderItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the service period end date as a DateTimeImmutable object.
+     * Returns the service period end date as a DateTimeImmutable object in UTC.
      */
     public function getServicePeriodToDate(): ?DateTimeImmutable
     {

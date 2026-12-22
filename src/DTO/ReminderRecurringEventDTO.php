@@ -50,7 +50,7 @@ final class ReminderRecurringEventDTO extends AbstractDTO
     }
 
     /**
-     * Returns $endsOnDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $endsOnDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getEndsOnDate(): ?DateTimeImmutable
     {

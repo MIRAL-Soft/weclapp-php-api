@@ -54,7 +54,7 @@ final class WorkingTimeRuleAssignmentDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -62,7 +62,7 @@ final class WorkingTimeRuleAssignmentDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -70,7 +70,7 @@ final class WorkingTimeRuleAssignmentDTO extends AbstractDTO
     }
 
     /**
-     * Returns $startDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $startDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getStartDate(): ?DateTimeImmutable
     {
@@ -78,7 +78,7 @@ final class WorkingTimeRuleAssignmentDTO extends AbstractDTO
     }
 
     /**
-     * Returns $endDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $endDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getEndDate(): ?DateTimeImmutable
     {

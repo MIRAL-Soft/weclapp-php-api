@@ -102,7 +102,7 @@ final class ArticlePriceDTO extends AbstractDTO
     }
 
     /**
-     * Returns the start date as a DateTimeImmutable object.
+     * Returns the start date as a DateTimeImmutable object in UTC.
      */
     public function getStartDate(): ?DateTimeImmutable
     {
@@ -110,7 +110,7 @@ final class ArticlePriceDTO extends AbstractDTO
     }
 
     /**
-     * Returns the end date as a DateTimeImmutable object.
+     * Returns the end date as a DateTimeImmutable object in UTC.
      */
     public function getEndDate(): ?DateTimeImmutable
     {
@@ -118,7 +118,7 @@ final class ArticlePriceDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -126,7 +126,7 @@ final class ArticlePriceDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {

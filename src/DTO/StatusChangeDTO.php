@@ -47,7 +47,7 @@ final class StatusChangeDTO extends AbstractDTO
     }
 
     /**
-     * Returns $statusDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $statusDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getStatusDate(): ?DateTimeImmutable
     {

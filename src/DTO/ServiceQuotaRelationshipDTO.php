@@ -48,7 +48,7 @@ final class ServiceQuotaRelationshipDTO extends AbstractDTO
     }
 
     /**
-     * Returns $servicePeriodFromDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $servicePeriodFromDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServicePeriodFromDate(): ?DateTimeImmutable
     {
@@ -59,7 +59,7 @@ final class ServiceQuotaRelationshipDTO extends AbstractDTO
     }
 
     /**
-     * Returns $servicePeriodToDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $servicePeriodToDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServicePeriodToDate(): ?DateTimeImmutable
     {

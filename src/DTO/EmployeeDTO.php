@@ -218,7 +218,7 @@ final class EmployeeDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -226,7 +226,7 @@ final class EmployeeDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -234,7 +234,7 @@ final class EmployeeDTO extends AbstractDTO
     }
 
     /**
-     * Returns $entryDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $entryDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getEntryDate(): ?DateTimeImmutable
     {
@@ -242,7 +242,7 @@ final class EmployeeDTO extends AbstractDTO
     }
 
     /**
-     * Returns $exitDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $exitDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getExitDate(): ?DateTimeImmutable
     {
@@ -250,7 +250,7 @@ final class EmployeeDTO extends AbstractDTO
     }
 
     /**
-     * Returns $endOfProbationPeriodDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $endOfProbationPeriodDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getEndOfProbationPeriodDate(): ?DateTimeImmutable
     {
@@ -261,7 +261,7 @@ final class EmployeeDTO extends AbstractDTO
     }
 
     /**
-     * Returns $enrollmentCertValidUntilDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $enrollmentCertValidUntilDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getEnrollmentCertValidUntilDate(): ?DateTimeImmutable
     {
@@ -272,7 +272,7 @@ final class EmployeeDTO extends AbstractDTO
     }
 
     /**
-     * Returns $birthDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $birthDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getBirthDate(): ?DateTimeImmutable
     {

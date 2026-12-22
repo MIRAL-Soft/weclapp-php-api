@@ -315,7 +315,7 @@ final class PurchaseOrderDTO extends AbstractDTO
     }
 
     /**
-     * Returns the order date as a DateTimeImmutable object.
+     * Returns the order date as a DateTimeImmutable object in UTC.
      */
     public function getOrderDate(): ?DateTimeImmutable
     {
@@ -323,7 +323,7 @@ final class PurchaseOrderDTO extends AbstractDTO
     }
 
     /**
-     * Returns the planned delivery date as a DateTimeImmutable object.
+     * Returns the planned delivery date as a DateTimeImmutable object in UTC.
      */
     public function getPlannedDeliveryDate(): ?DateTimeImmutable
     {
@@ -331,7 +331,7 @@ final class PurchaseOrderDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -339,7 +339,7 @@ final class PurchaseOrderDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {

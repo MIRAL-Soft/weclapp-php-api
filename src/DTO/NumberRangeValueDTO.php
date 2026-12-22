@@ -115,7 +115,7 @@ final class NumberRangeValueDTO extends AbstractDTO
     }
 
     /**
-     * Returns the validity start date as a DateTimeImmutable object.
+     * Returns the validity start date as a DateTimeImmutable object in UTC.
      */
     public function getValidFrom(): ?DateTimeImmutable
     {
@@ -123,7 +123,7 @@ final class NumberRangeValueDTO extends AbstractDTO
     }
 
     /**
-     * Returns the validity end date as a DateTimeImmutable object.
+     * Returns the validity end date as a DateTimeImmutable object in UTC.
      */
     public function getValidTo(): ?DateTimeImmutable
     {
@@ -131,7 +131,7 @@ final class NumberRangeValueDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {

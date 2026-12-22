@@ -319,7 +319,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -327,7 +327,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -335,7 +335,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $currencyConversionDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $currencyConversionDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getCurrencyConversionDate(): ?DateTimeImmutable
     {
@@ -346,7 +346,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $servicePeriodFrom as a DateTimeImmutable object, or null when it is not set.
+     * Returns $servicePeriodFrom as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServicePeriodFrom(): ?DateTimeImmutable
     {
@@ -354,7 +354,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $servicePeriodTo as a DateTimeImmutable object, or null when it is not set.
+     * Returns $servicePeriodTo as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServicePeriodTo(): ?DateTimeImmutable
     {
@@ -362,7 +362,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $bookingDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $bookingDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getBookingDate(): ?DateTimeImmutable
     {
@@ -370,7 +370,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $cancellationDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $cancellationDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getCancellationDate(): ?DateTimeImmutable
     {
@@ -378,7 +378,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $deliveryDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $deliveryDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getDeliveryDate(): ?DateTimeImmutable
     {
@@ -386,7 +386,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $dueDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $dueDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getDueDate(): ?DateTimeImmutable
     {
@@ -394,7 +394,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $invoiceDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $invoiceDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getInvoiceDate(): ?DateTimeImmutable
     {
@@ -402,7 +402,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $pricingDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $pricingDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getPricingDate(): ?DateTimeImmutable
     {
@@ -410,7 +410,7 @@ final class PurchaseInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $shippingDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $shippingDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getShippingDate(): ?DateTimeImmutable
     {

@@ -15,7 +15,7 @@ use DateTimeImmutable;
  *
  * The document ID uses a compound dot-notation format:
  *   {entityName}.{entityId}.{docId}
- *   e.g. "salesInvoice.926104.926166"
+ *   e.g. "salesInvoice.7000002.7000003"
  *
  * Important document types for invoice processing:
  *   - SALES_INVOICE              → regular invoice PDF
@@ -27,7 +27,7 @@ use DateTimeImmutable;
 final class DocumentDTO extends AbstractDTO
 {
     /**
-     * @param string                    $id               Compound document ID (e.g. "salesInvoice.926104.926166").
+     * @param string                    $id               Compound document ID (e.g. "salesInvoice.7000002.7000003").
      * @param string                    $version          Optimistic locking version string.
      * @param int                       $createdDate      Creation timestamp in epoch milliseconds.
      * @param int                       $lastModifiedDate Last modification timestamp in epoch milliseconds.
@@ -82,7 +82,7 @@ final class DocumentDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -90,7 +90,7 @@ final class DocumentDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {

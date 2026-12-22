@@ -13,7 +13,7 @@ use miralsoft\weclapp\api\Enum\WebhookEventAction;
  * Live-confirmed structure (logged delivery from a real tenant, 2026-06-11):
  *
  * ```json
- * {"entityId":"975300","entityName":"contact","type":"UPDATE"}
+ * {"entityId":"7000001","entityName":"contact","type":"UPDATE"}
  * ```
  *
  * weclapp POSTs this JSON body to the subscribed URL. **The requests are NOT
@@ -44,7 +44,7 @@ use miralsoft\weclapp\api\Enum\WebhookEventAction;
 final class WebhookEventDTO extends AbstractDTO
 {
     /**
-     * @param string $entityId   ID of the affected entity (e.g. "975300").
+     * @param string $entityId   ID of the affected entity (e.g. "7000001").
      * @param string $entityName Entity type, matches the subscription's entityName (e.g. "contact").
      * @param string $type       Action: "CREATE" | "UPDATE" | "DELETE". See WebhookEventAction.
      */

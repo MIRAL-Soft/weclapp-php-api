@@ -65,7 +65,7 @@ final class CustomAttributeDTO extends AbstractDTO
     }
 
     /**
-     * Returns the date value as a DateTimeImmutable object, or null if not set.
+     * Returns the date value as a DateTimeImmutable object in UTC, or null if not set.
      */
     public function getDateValue(): ?DateTimeImmutable
     {

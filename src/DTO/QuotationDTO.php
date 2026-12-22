@@ -373,7 +373,7 @@ final class QuotationDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -381,7 +381,7 @@ final class QuotationDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -389,7 +389,7 @@ final class QuotationDTO extends AbstractDTO
     }
 
     /**
-     * Returns the quotation date as a DateTimeImmutable object.
+     * Returns the quotation date as a DateTimeImmutable object in UTC.
      */
     public function getQuotationDate(): ?DateTimeImmutable
     {
@@ -397,7 +397,7 @@ final class QuotationDTO extends AbstractDTO
     }
 
     /**
-     * Returns the validity start date as a DateTimeImmutable object, or null if not set.
+     * Returns the validity start date as a DateTimeImmutable object in UTC, or null if not set.
      */
     public function getValidFrom(): ?DateTimeImmutable
     {
@@ -405,7 +405,7 @@ final class QuotationDTO extends AbstractDTO
     }
 
     /**
-     * Returns the validity end date as a DateTimeImmutable object, or null if not set.
+     * Returns the validity end date as a DateTimeImmutable object in UTC, or null if not set.
      */
     public function getValidTo(): ?DateTimeImmutable
     {
@@ -413,14 +413,14 @@ final class QuotationDTO extends AbstractDTO
     }
 
     /**
-     * Returns the planned delivery date as a DateTimeImmutable object.
+     * Returns the planned delivery date as a DateTimeImmutable object in UTC.
      */
     public function getPlannedDeliveryDate(): ?DateTimeImmutable
     {
         return self::dateFromEpochMs(['plannedDeliveryDate' => $this->plannedDeliveryDate], 'plannedDeliveryDate');
     }
     /**
-     * Returns the follow-up reminder date as a DateTimeImmutable object, or null if not set.
+     * Returns the follow-up reminder date as a DateTimeImmutable object in UTC, or null if not set.
      *
      * @since 2.1.0
      */

@@ -173,7 +173,7 @@ final class TaskDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -181,7 +181,7 @@ final class TaskDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -189,7 +189,7 @@ final class TaskDTO extends AbstractDTO
     }
 
     /**
-     * Returns $dateFrom as a DateTimeImmutable object, or null when it is not set.
+     * Returns $dateFrom as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getDateFrom(): ?DateTimeImmutable
     {
@@ -197,7 +197,7 @@ final class TaskDTO extends AbstractDTO
     }
 
     /**
-     * Returns $dateTo as a DateTimeImmutable object, or null when it is not set.
+     * Returns $dateTo as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getDateTo(): ?DateTimeImmutable
     {
@@ -205,7 +205,7 @@ final class TaskDTO extends AbstractDTO
     }
 
     /**
-     * Returns $lastReminderDateForOverdue as a DateTimeImmutable object, or null when it is not set.
+     * Returns $lastReminderDateForOverdue as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getLastReminderDateForOverdue(): ?DateTimeImmutable
     {

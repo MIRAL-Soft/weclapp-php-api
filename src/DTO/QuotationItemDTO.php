@@ -242,7 +242,7 @@ final class QuotationItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the service period start as a DateTimeImmutable object.
+     * Returns the service period start as a DateTimeImmutable object in UTC.
      */
     public function getServicePeriodFrom(): ?DateTimeImmutable
     {
@@ -250,7 +250,7 @@ final class QuotationItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the service period end as a DateTimeImmutable object.
+     * Returns the service period end as a DateTimeImmutable object in UTC.
      */
     public function getServicePeriodTo(): ?DateTimeImmutable
     {
@@ -258,7 +258,7 @@ final class QuotationItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the planned delivery date as a DateTimeImmutable object.
+     * Returns the planned delivery date as a DateTimeImmutable object in UTC.
      */
     public function getPlannedDeliveryDate(): ?DateTimeImmutable
     {
@@ -266,7 +266,7 @@ final class QuotationItemDTO extends AbstractDTO
     }
 
     /**
-     * Returns the planned shipping date as a DateTimeImmutable object.
+     * Returns the planned shipping date as a DateTimeImmutable object in UTC.
      */
     public function getPlannedShippingDate(): ?DateTimeImmutable
     {

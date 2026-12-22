@@ -79,7 +79,7 @@ final class SepaDirectDebitMandateDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -87,7 +87,7 @@ final class SepaDirectDebitMandateDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -95,7 +95,7 @@ final class SepaDirectDebitMandateDTO extends AbstractDTO
     }
 
     /**
-     * Returns $cancellationDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $cancellationDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getCancellationDate(): ?DateTimeImmutable
     {
@@ -103,7 +103,7 @@ final class SepaDirectDebitMandateDTO extends AbstractDTO
     }
 
     /**
-     * Returns $signatureDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $signatureDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getSignatureDate(): ?DateTimeImmutable
     {

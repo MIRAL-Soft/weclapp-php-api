@@ -182,7 +182,7 @@ final class PerformanceRecordDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -190,7 +190,7 @@ final class PerformanceRecordDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -198,7 +198,7 @@ final class PerformanceRecordDTO extends AbstractDTO
     }
 
     /**
-     * Returns $customerSignatureDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $customerSignatureDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getCustomerSignatureDate(): ?DateTimeImmutable
     {
@@ -209,7 +209,7 @@ final class PerformanceRecordDTO extends AbstractDTO
     }
 
     /**
-     * Returns $performanceRecordDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $performanceRecordDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getPerformanceRecordDate(): ?DateTimeImmutable
     {
@@ -220,7 +220,7 @@ final class PerformanceRecordDTO extends AbstractDTO
     }
 
     /**
-     * Returns $servicePeriodFrom as a DateTimeImmutable object, or null when it is not set.
+     * Returns $servicePeriodFrom as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServicePeriodFrom(): ?DateTimeImmutable
     {
@@ -228,7 +228,7 @@ final class PerformanceRecordDTO extends AbstractDTO
     }
 
     /**
-     * Returns $servicePeriodTo as a DateTimeImmutable object, or null when it is not set.
+     * Returns $servicePeriodTo as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServicePeriodTo(): ?DateTimeImmutable
     {
@@ -236,7 +236,7 @@ final class PerformanceRecordDTO extends AbstractDTO
     }
 
     /**
-     * Returns $serviceProviderSignatureDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $serviceProviderSignatureDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getServiceProviderSignatureDate(): ?DateTimeImmutable
     {

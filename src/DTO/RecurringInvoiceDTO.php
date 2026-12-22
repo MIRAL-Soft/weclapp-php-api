@@ -267,7 +267,7 @@ final class RecurringInvoiceDTO extends AbstractDTO
     }
 
     /**
-     * Returns $pricingDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $pricingDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getPricingDate(): ?DateTimeImmutable
     {
@@ -286,13 +286,13 @@ final class RecurringInvoiceDTO extends AbstractDTO
         return $this->grossAmount !== null ? (float) $this->grossAmount : null;
     }
 
-    /** Returns the creation date as a DateTimeImmutable object. */
+    /** Returns the creation date as a DateTimeImmutable object in UTC. */
     public function getCreatedAt(): ?DateTimeImmutable
     {
         return self::dateFromEpochMs(['createdDate' => $this->createdDate], 'createdDate');
     }
 
-    /** Returns the last modification date as a DateTimeImmutable object. */
+    /** Returns the last modification date as a DateTimeImmutable object in UTC. */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
         return self::dateFromEpochMs(['lastModifiedDate' => $this->lastModifiedDate], 'lastModifiedDate');

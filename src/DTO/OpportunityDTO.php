@@ -124,7 +124,7 @@ final class OpportunityDTO extends AbstractDTO
     }
 
     /**
-     * Returns the creation date as a DateTimeImmutable object.
+     * Returns the creation date as a DateTimeImmutable object in UTC.
      */
     public function getCreatedAt(): ?DateTimeImmutable
     {
@@ -132,7 +132,7 @@ final class OpportunityDTO extends AbstractDTO
     }
 
     /**
-     * Returns the last modification date as a DateTimeImmutable object.
+     * Returns the last modification date as a DateTimeImmutable object in UTC.
      */
     public function getLastModifiedAt(): ?DateTimeImmutable
     {
@@ -140,7 +140,7 @@ final class OpportunityDTO extends AbstractDTO
     }
 
     /**
-     * Returns $expectedDeliveryDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $expectedDeliveryDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getExpectedDeliveryDate(): ?DateTimeImmutable
     {
@@ -148,7 +148,7 @@ final class OpportunityDTO extends AbstractDTO
     }
 
     /**
-     * Returns $expectedSignatureDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $expectedSignatureDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getExpectedSignatureDate(): ?DateTimeImmutable
     {
@@ -159,7 +159,7 @@ final class OpportunityDTO extends AbstractDTO
     }
 
     /**
-     * Returns $nextCallDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $nextCallDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getNextCallDate(): ?DateTimeImmutable
     {
@@ -167,7 +167,7 @@ final class OpportunityDTO extends AbstractDTO
     }
 
     /**
-     * Returns $startDate as a DateTimeImmutable object, or null when it is not set.
+     * Returns $startDate as a DateTimeImmutable object in UTC, or null when it is not set.
      */
     public function getStartDate(): ?DateTimeImmutable
     {
